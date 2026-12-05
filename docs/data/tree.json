@@ -1,0 +1,14 @@
+{
+  "site": {
+    "title": "Knowledge Pages",
+    "tagline": "A tree of notes, grown one node at a time.",
+    "repo": "https://github.com/xavierdpt/knowledge-pages"
+  },
+  "root_id": 1,
+  "nodes": 1,
+  "outline": {
+    "id": 1,
+    "title": "Git",
+    "children": []
+  }
+}

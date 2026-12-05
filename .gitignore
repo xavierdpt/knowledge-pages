@@ -1,0 +1,15 @@
+node_modules/
+dist/
+
+# The database IS committed: it is the source of truth for the tree.
+# Only its transient WAL sidecars and the working folders are not.
+data/knowledge.db-wal
+data/knowledge.db-shm
+data/edit/
+data/snapshots/
+
+# Upstream package sources, fetched with `apt source` for fact-checking (see CLAUDE.md).
+/src/
+
+.claude/settings.local.json
+*.local.json

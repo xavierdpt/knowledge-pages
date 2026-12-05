@@ -1,0 +1,15 @@
+{
+  "id": 1,
+  "title": "Git",
+  "path": [
+    {
+      "id": 1,
+      "title": "Git"
+    }
+  ],
+  "content": "Git names a piece of content by a hash of that content, and stores it under that name. The same\nbytes therefore produce the same object whatever commit, branch or repository they arrive in, and\na one-byte change produces an unrelated name with nothing shared. Commits, directories and tags\nare objects in the same store, addressed the same way, so the commit graph is a graph of hashes\nrather than of files on disk.\n\n## The header git hashes\n\nThe name is not the hash of the file. Git prepends a header — the object type, a space, the\nlength in bytes, and a NUL — and hashes that together with the content. A file holding `hello`\nand a newline is six bytes, so the header is `blob 6\\0`:\n\n```sh\n$ echo hello > f.txt\n$ git hash-object f.txt\nce013625030ba8dba906f756967f9e9ca394464a\n$ printf 'blob 6\\0hello\\n' | sha1sum\nce013625030ba8dba906f756967f9e9ca394464a  -\n```\n\nThe two agree, which is what makes the type and the length part of the identity: the same six\nbytes stored as a different object type hash to a different name. `git cat-file -t` and\n`git cat-file -s` read that header back, reporting `blob` and `6` for this object.\n\n## Where the object lands\n\nA new object is written as its own file under `.git/objects`, with the first two characters of the\nhash as the directory name and the remaining 38 as the file name — splitting the directory so one\ndirectory does not accumulate every object in the repository. The committed example above left\nthree objects, one each for the blob, the tree and the commit:\n\n```\n.git/objects/a9/398dbbfe1dc0a591713a67e205972450c0f139\n.git/objects/b4/ed918248039b78f24383523fa4e51f80994fac\n.git/objects/ce/013625030ba8dba906f756967f9e9ca394464a\n```\n\nThe file is zlib-compressed, so it begins with the zlib header rather than the object header:\n`od -An -tx1 -N2` on the blob gives `78 01`. Writing every object as a separate file keeps a\ncommit cheap, but a repository with a million objects then holds a million small files, which is\nwhat `git gc` addresses by rewriting them into pack files.\n\n## What a branch actually is\n\nA branch is a file under `.git/refs/heads` containing one hash and a newline — the commit the\nbranch points at. Moving a branch rewrites those 41 bytes, which is why creating and deleting\nbranches costs nothing regardless of how much history they cover.\n\n`HEAD` is one level of indirection above that: a text file holding not a hash but the name of a\nref. In the example repository `.git/HEAD` contains `ref: refs/heads/master`, and\n`.git/refs/heads/master` contains `a9398dbbfe1dc0a591713a67e205972450c0f139`.\n\n## Sources\n\nChecked against git 2.43.0 on Ubuntu (2026-12-05) by running the commands shown: the hashes,\npaths, byte counts and file contents above are that run's real output. The header format was\nconfirmed by reproducing `git hash-object` with `sha1sum` over `blob 6\\0hello\\n`.\n",
+  "children": [],
+  "links_out": [],
+  "links_in": [],
+  "updated_at": "2026-12-05 21:12:42"
+}

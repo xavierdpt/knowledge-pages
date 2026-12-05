@@ -1,0 +1,166 @@
+/* The published viewer. Same palette and type as the pre-rendered pages (docs/style.css,
+   written by scripts/build-site.js), in a two-pane layout: outline left, node right. */
+:root {
+  --bg: #fbfaf7;
+  --fg: #1d1c1a;
+  --muted: #6a675f;
+  --rule: #e2ded4;
+  --accent: #8a3324;
+  --code-bg: #f1eee6;
+  --card-bg: #ffffff;
+  --sidebar-bg: #f6f4ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16171a;
+    --fg: #e6e4df;
+    --muted: #9b978c;
+    --rule: #2e3035;
+    --accent: #e4926f;
+    --code-bg: #212327;
+    --card-bg: #1c1e22;
+    --sidebar-bg: #191b1e;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; background: none; border: 0; }
+
+header.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .4em 1em;
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+}
+header.site .brand {
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+}
+header.site .brand:hover { color: var(--accent); }
+header.site .perma { color: var(--accent); text-decoration: none; font-size: 13px; }
+header.site .perma:hover { text-decoration: underline; }
+
+.layout { display: flex; align-items: flex-start; }
+aside {
+  flex: 0 0 19rem;
+  align-self: stretch;
+  min-height: calc(100vh - 59px);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--rule);
+  padding: 24px 12px 64px;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 40px 16px 64px;
+}
+
+nav.outline ul { list-style: none; margin: 0; padding-left: 0; }
+nav.outline ul ul { padding-left: .85em; border-left: 1px solid var(--rule); margin: .15em 0; }
+nav.outline li { margin: .1em 0; }
+nav.outline .row { display: flex; align-items: baseline; gap: .2em; border-radius: 5px; padding: .1em .2em; }
+nav.outline .row.current { background: var(--card-bg); box-shadow: inset 0 0 0 1px var(--rule); }
+nav.outline .twisty {
+  flex: 0 0 1.1em;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+nav.outline .twisty:disabled { cursor: default; opacity: .45; }
+nav.outline .title {
+  flex: 1 1 auto;
+  text-align: left;
+  cursor: pointer;
+  font-size: .92rem;
+  line-height: 1.35;
+  padding: 0;
+}
+nav.outline .row.current .title { font-weight: 600; }
+nav.outline .title:hover { color: var(--accent); }
+
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5em; }
+h2 { font-size: 1.25rem; margin-top: 2.2em; border-bottom: 1px solid var(--rule); padding-bottom: .2em; }
+h3 { font-size: 1.05rem; margin-top: 1.8em; }
+section h2 { font-size: 1.05rem; }
+a { color: var(--accent); }
+.muted { color: var(--muted); font-style: italic; }
+.error { color: var(--accent); }
+
+nav.crumbs {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: 1.6em;
+}
+nav.crumbs a { text-decoration: none; }
+nav.crumbs a:hover { text-decoration: underline; }
+nav.crumbs .sep { padding: 0 .4em; }
+
+ul.cards { list-style: none; padding: 0; margin: 1em 0 0; }
+ul.cards li {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--card-bg);
+  padding: .8em 1em;
+  margin-bottom: .8em;
+}
+ul.cards a { font-size: 1.05rem; text-decoration: none; font-weight: 600; }
+ul.cards a:hover { text-decoration: underline; }
+ul.cards p.note { margin: .4em 0 0; font-size: .9rem; color: var(--muted); }
+
+.content > :first-child { margin-top: 0; }
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+code { background: var(--code-bg); padding: .1em .35em; border-radius: 3px; font-size: .85em; }
+pre {
+  background: var(--code-bg);
+  padding: 14px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote {
+  margin: 1.4em 0;
+  padding: .2em 0 .2em 1.1em;
+  border-left: 3px solid var(--rule);
+  color: var(--muted);
+}
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { border: 1px solid var(--rule); padding: .4em .6em; text-align: left; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
+
+/* On a phone the outline goes above the content instead of beside it. */
+@media (max-width: 46rem) {
+  .layout { display: block; }
+  aside {
+    position: static;
+    max-height: 17rem;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 16px;
+  }
+  main { padding: 28px 16px 56px; }
+}

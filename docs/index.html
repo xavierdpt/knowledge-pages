@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Pages</title>
+<meta name="description" content="Git names a piece of content by a hash of that content, and stores it under that name. The same bytes therefore produce the same object whatever commit, branch or repository they arrive in, and a one byte change produces an unrelated name with nothing shared.">
+<link rel="canonical" href="https://xavierdpt.github.io/knowledge-pages/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Knowledge Pages">
+<meta property="og:title" content="Git">
+<meta property="og:description" content="Git names a piece of content by a hash of that content, and stores it under that name. The same bytes therefore produce the same object whatever commit, branch or repository they arrive in, and a one byte change produces an unrelated name with nothing shared.">
+<meta property="og:url" content="https://xavierdpt.github.io/knowledge-pages/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Knowledge Pages","description":"A tree of notes, grown one node at a time.","url":"https://xavierdpt.github.io/knowledge-pages/","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"}}</script>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="./">Knowledge Pages</a>
+  <a class="app-link" href="./app/">Browse the tree &rarr;</a>
+</header>
+<main>
+
+<article>
+<h1>Git</h1>
+<p>Git names a piece of content by a hash of that content, and stores it under that name. The same
+bytes therefore produce the same object whatever commit, branch or repository they arrive in, and
+a one-byte change produces an unrelated name with nothing shared. Commits, directories and tags
+are objects in the same store, addressed the same way, so the commit graph is a graph of hashes
+rather than of files on disk.</p>
+<h2>The header git hashes</h2>
+<p>The name is not the hash of the file. Git prepends a header — the object type, a space, the
+length in bytes, and a NUL — and hashes that together with the content. A file holding <code>hello</code>
+and a newline is six bytes, so the header is <code>blob 6\0</code>:</p>
+<pre><code class="language-sh">$ echo hello &gt; f.txt
+$ git hash-object f.txt
+ce013625030ba8dba906f756967f9e9ca394464a
+$ printf &#39;blob 6\0hello\n&#39; | sha1sum
+ce013625030ba8dba906f756967f9e9ca394464a  -
+</code></pre>
+<p>The two agree, which is what makes the type and the length part of the identity: the same six
+bytes stored as a different object type hash to a different name. <code>git cat-file -t</code> and
+<code>git cat-file -s</code> read that header back, reporting <code>blob</code> and <code>6</code> for this object.</p>
+<h2>Where the object lands</h2>
+<p>A new object is written as its own file under <code>.git/objects</code>, with the first two characters of the
+hash as the directory name and the remaining 38 as the file name — splitting the directory so one
+directory does not accumulate every object in the repository. The committed example above left
+three objects, one each for the blob, the tree and the commit:</p>
+<pre><code>.git/objects/a9/398dbbfe1dc0a591713a67e205972450c0f139
+.git/objects/b4/ed918248039b78f24383523fa4e51f80994fac
+.git/objects/ce/013625030ba8dba906f756967f9e9ca394464a
+</code></pre>
+<p>The file is zlib-compressed, so it begins with the zlib header rather than the object header:
+<code>od -An -tx1 -N2</code> on the blob gives <code>78 01</code>. Writing every object as a separate file keeps a
+commit cheap, but a repository with a million objects then holds a million small files, which is
+what <code>git gc</code> addresses by rewriting them into pack files.</p>
+<h2>What a branch actually is</h2>
+<p>A branch is a file under <code>.git/refs/heads</code> containing one hash and a newline — the commit the
+branch points at. Moving a branch rewrites those 41 bytes, which is why creating and deleting
+branches costs nothing regardless of how much history they cover.</p>
+<p><code>HEAD</code> is one level of indirection above that: a text file holding not a hash but the name of a
+ref. In the example repository <code>.git/HEAD</code> contains <code>ref: refs/heads/master</code>, and
+<code>.git/refs/heads/master</code> contains <code>a9398dbbfe1dc0a591713a67e205972450c0f139</code>.</p>
+<h2>Sources</h2>
+<p>Checked against git 2.43.0 on Ubuntu (2026-12-05) by running the commands shown: the hashes,
+paths, byte counts and file contents above are that run&#39;s real output. The header format was
+confirmed by reproducing <code>git hash-object</code> with <code>sha1sum</code> over <code>blob 6\0hello\n</code>.</p>
+</article>
+
+<p class="tagline">A tree of notes, grown one node at a time.</p>
+
+<section class="children">
+<h2>The whole tree</h2>
+<ul class="outline">
+<li><strong>Git</strong></li>
+</ul>
+</section>
+
+</main>
+<footer>
+  <p>1 nodes.</p>
+  <p class="note">Written with the help of an AI, checked against package sources, and read by a human before publication — <a href="https://github.com/xavierdpt/knowledge-pages/issues">feedback is welcome</a>.</p>
+</footer>
+</body>
+</html>
