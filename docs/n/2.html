@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resetting out of an unfinished merge – Knowledge Pages</title>
-<meta name="description" content="git reset has five modes, and two of them refuse to run while a merge is unfinished: The two are soft and keep ; mixed (the default), hard and merge run. The mode name in the message is interpolated, so keep gives the same sentence with keep in it.">
+<meta name="description" content="Two of git reset &#39;s five modes, soft and keep , refuse to run while a merge is unfinished: mixed (the default), hard and merge run. The mode name in the message is interpolated, so keep gives the same sentence with keep in it.">
 <link rel="canonical" href="https://xavierdpt.github.io/knowledge-pages/n/2.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Knowledge Pages">
 <meta property="og:title" content="Resetting out of an unfinished merge">
-<meta property="og:description" content="git reset has five modes, and two of them refuse to run while a merge is unfinished: The two are soft and keep ; mixed (the default), hard and merge run. The mode name in the message is interpolated, so keep gives the same sentence with keep in it.">
+<meta property="og:description" content="Two of git reset &#39;s five modes, soft and keep , refuse to run while a merge is unfinished: mixed (the default), hard and merge run. The mode name in the message is interpolated, so keep gives the same sentence with keep in it.">
 <meta property="og:url" content="https://xavierdpt.github.io/knowledge-pages/n/2.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Resetting out of an unfinished merge","description":"git reset has five modes, and two of them refuse to run while a merge is unfinished: The two are soft and keep ; mixed (the default), hard and merge run. The mode name in the message is interpolated, so keep gives the same sentence with keep in it.","url":"https://xavierdpt.github.io/knowledge-pages/n/2.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Resetting out of an unfinished merge","description":"Two of git reset 's five modes, soft and keep , refuse to run while a merge is unfinished: mixed (the default), hard and merge run. The mode name in the message is interpolated, so keep gives the same sentence with keep in it.","url":"https://xavierdpt.github.io/knowledge-pages/n/2.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -24,15 +24,15 @@
 
 <article>
 <h1>Resetting out of an unfinished merge</h1>
-<p><code>git reset</code> has five modes, and two of them refuse to run while a merge is unfinished:</p>
+<p>Two of <code>git reset</code>&#39;s five modes, <code>--soft</code> and <code>--keep</code>, refuse to run while a merge is unfinished:</p>
 <pre><code class="language-sh">$ git reset --soft HEAD
 fatal: Cannot do a soft reset in the middle of a merge.
 </code></pre>
-<p>The two are <code>--soft</code> and <code>--keep</code>; <code>--mixed</code> (the default), <code>--hard</code> and <code>--merge</code> run. The mode
-name in the message is interpolated, so <code>--keep</code> gives the same sentence with <code>keep</code> in it. The
-refusal exits 128, and it happens before the index is written and before the merge state is
-cleared, so <code>HEAD</code>, the index and the working tree stay where they were and the merge is still in
-progress.</p>
+<p><code>--mixed</code> (the default), <code>--hard</code> and <code>--merge</code> run. The mode name in the message is interpolated,
+so <code>--keep</code> gives the same sentence with <code>keep</code> in it. The refusal exits 128, and it happens before
+the index is written and before the merge state is cleared, so <code>HEAD</code>, the index and the working
+tree stay where they were and the merge is still in progress. Resolving and staging every conflict
+does not lift it, because the test also covers the existence of <code>.git/MERGE_HEAD</code>.</p>
 <h2><code>MERGE_HEAD</code>, or an unmerged index</h2>
 <p>The test is <code>die_if_unmerged_cache()</code> in <code>builtin/reset.c</code>, which <code>cmd_reset()</code> calls only for
 those two modes:</p>
@@ -44,38 +44,37 @@ those two modes:</p>
 }
 </code></pre>
 <p><code>is_merge()</code> is <code>!access(git_path_merge_head(the_repository), F_OK)</code>: the existence of
-<code>.git/MERGE_HEAD</code>. Either condition alone is enough, so staging a resolution for every conflicted
-path does not make <code>--soft</code> work: <code>git merge</code> writes <code>.git/MERGE_HEAD</code> and leaves it until a
-commit or an allowed reset removes it, so the index can be fully merged, with <code>git ls-files -u</code>
-printing nothing, and the reset is still refused. The reverse case gives the same message: with
-<code>.git/MERGE_HEAD</code> deleted by hand and the conflict stages still in the index, <code>unmerged_index()</code>
-catches it.</p>
-<p><code>.git/MERGE_HEAD</code> holds one hash per line, and <code>git commit</code> reads it to make those commits the
-parents of the commit it writes, beyond the first (<code>builtin/commit.c:1769-1778</code>); it then unlinks
-the file. So it is that file, rather than the conflict stages in the index, that decides whether
-the next commit is a merge.</p>
+<code>.git/MERGE_HEAD</code>. Either condition alone is enough. <code>git merge</code> writes <code>.git/MERGE_HEAD</code> when it
+starts and leaves it until a commit or an allowed reset removes it, so the index can be fully
+merged, with <code>git ls-files -u</code> printing nothing, and the reset is still refused. The reverse case
+gives the same message: with <code>.git/MERGE_HEAD</code> deleted by hand and the conflict stages still in the
+index, <code>unmerged_index()</code> catches it.</p>
+<p><code>.git/MERGE_HEAD</code> holds one hash per line, and <code>git commit</code> reads it for the parents of the commit
+it writes beyond the first (<code>builtin/commit.c:1769-1778</code>), then unlinks the file. So it is that
+file, rather than the conflict stages in the index, that decides whether the next commit is a
+merge.</p>
 <p><code>git merge --squash</code> never writes <code>MERGE_HEAD</code> — it writes <code>.git/SQUASH_MSG</code> — so once its
 conflicts are staged, neither condition holds and a soft reset is allowed.</p>
-<p><code>git-reset(1)</code>&#39;s state tables mark both <code>--soft</code> and <code>--keep</code> as disallowed when the index holds
-unmerged entries, and give the reason for <code>--keep</code>: it refuses when the changes it would remove
-could conflict with the local changes it is keeping, and &quot;to be safe, it is also disallowed when
-there are unmerged entries&quot;. For <code>--soft</code>, the comment above the call states the requirement: a
-soft reset &quot;does not touch the index file nor the working tree at all, but requires them in a good
-order.&quot;</p>
+<p><code>git-reset(1)</code> marks both modes as disallowed in the state tables it gives for an unmerged index,
+and the prose after those tables gives the reason for <code>--keep</code>: it refuses when the changes it
+would remove could conflict with the local changes it is keeping, and &quot;to be safe, it is also
+disallowed when there are unmerged entries&quot;. For <code>--soft</code>, the comment above the call states the
+requirement: a soft reset &quot;does not touch the index file nor the working tree at all, but requires
+them in a good order.&quot;</p>
 <h2>What an allowed reset does to the merge</h2>
-<p>A reset that runs and has no pathspec ends in <code>remove_branch_state()</code> (<code>builtin/reset.c:514</code>).
-That calls <code>remove_merge_branch_state()</code> in <code>branch.c</code>, which unlinks <code>MERGE_HEAD</code>, <code>MERGE_RR</code>,
+<p>A reset that runs and has no pathspec ends in <code>remove_branch_state()</code> (<code>builtin/reset.c:514</code>),
+which calls <code>remove_merge_branch_state()</code> in <code>branch.c</code>: that unlinks <code>MERGE_HEAD</code>, <code>MERGE_RR</code>,
 <code>MERGE_MSG</code>, <code>MERGE_MODE</code> and <code>AUTO_MERGE</code>, and moves a merge autostash aside with
-<code>save_autostash()</code>. So a plain <code>git reset</code> in a conflicted merge is a way out that keeps the files
-on disk: the index goes back to <code>HEAD</code>, the working tree keeps whatever is in it, and the merge is
-over. <code>git merge --abort</code> is the way out that restores the pre-merge state instead, discarding the
-resolution.</p>
+<code>save_autostash()</code>. A plain <code>git reset</code> in a conflicted merge therefore ends the merge and keeps
+the files: the index goes back to <code>HEAD</code>, and the working tree is left as it is, resolutions
+included. <code>git merge --abort</code> ends the merge the other way, restoring the pre-merge state and
+discarding the resolution.</p>
 <h2>Sources</h2>
-<p>Code read in git 2.43.0 as packaged by Ubuntu (<code>git_2.43.0-1ubuntu7.5</code>):
-<code>builtin/reset.c:235-240</code> for the check, <code>:454-458</code> for the comment and the call, <code>:514</code> for
-<code>remove_branch_state()</code>, <code>branch.c:814</code> for <code>remove_merge_branch_state()</code>,
-<code>builtin/commit.c:1769-1778</code> and <code>:1858</code> for the parents read out of <code>MERGE_HEAD</code>, and
-<code>Documentation/git-reset.txt</code> for the mode descriptions and the state tables.</p>
+<p>Code read in git 2.43.0 as packaged by Ubuntu (<code>git_2.43.0-1ubuntu7.5</code>): <code>builtin/reset.c:235-240</code>
+for the check, <code>:454-458</code> for the comment and the call, <code>:514</code> for <code>remove_branch_state()</code>,
+<code>branch.c:814</code> for <code>remove_merge_branch_state()</code>, <code>builtin/commit.c:1769-1778</code> and <code>:1858</code> for the
+parents read out of <code>MERGE_HEAD</code>, and <code>Documentation/git-reset.txt</code> for the mode descriptions, the
+state tables and the reason given for <code>--keep</code>.</p>
 <p>Behaviour verified by running git 2.43.0 on 2026-12-05: the message and its exit status 128 for
 both modes, the refusal with a fully staged resolution and no unmerged entries, the refusal with
 <code>.git/MERGE_HEAD</code> removed and unmerged entries left, the merge state files disappearing after a

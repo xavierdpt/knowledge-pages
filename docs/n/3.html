@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The alerts rework lands as one commit – Knowledge Pages</title>
-<meta name="description" content="The alerts rework had been open for three weeks, and it could not be merged without a hand resolution: the branch and main had both edited alerts/rules.conf . Mirela fetched the branch to do it locally.">
+<meta name="description" content="The alerts rework had been open for three weeks, and the branch and main had both edited alerts/rules.conf , so somebody had to resolve it by hand. Mirela fetched the branch and did it locally.">
 <link rel="canonical" href="https://xavierdpt.github.io/knowledge-pages/n/3.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Knowledge Pages">
 <meta property="og:title" content="The alerts rework lands as one commit">
-<meta property="og:description" content="The alerts rework had been open for three weeks, and it could not be merged without a hand resolution: the branch and main had both edited alerts/rules.conf . Mirela fetched the branch to do it locally.">
+<meta property="og:description" content="The alerts rework had been open for three weeks, and the branch and main had both edited alerts/rules.conf , so somebody had to resolve it by hand. Mirela fetched the branch and did it locally.">
 <meta property="og:url" content="https://xavierdpt.github.io/knowledge-pages/n/3.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The alerts rework lands as one commit","description":"The alerts rework had been open for three weeks, and it could not be merged without a hand resolution: the branch and main had both edited alerts/rules.conf . Mirela fetched the branch to do it locally.","url":"https://xavierdpt.github.io/knowledge-pages/n/3.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The alerts rework lands as one commit","description":"The alerts rework had been open for three weeks, and the branch and main had both edited alerts/rules.conf , so somebody had to resolve it by hand. Mirela fetched the branch and did it locally.","url":"https://xavierdpt.github.io/knowledge-pages/n/3.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -24,21 +24,20 @@
 
 <article>
 <h1>The alerts rework lands as one commit</h1>
-<p>The alerts rework had been open for three weeks, and it could not be merged without a hand
-resolution: the branch and <code>main</code> had both edited <code>alerts/rules.conf</code>. Mirela fetched the branch
-to do it locally. The rule for <code>main</code> is one commit per change, so what she
-needed at the end was a single commit holding the reworked rules, not a merge commit with the
-branch hanging off it.</p>
+<p>The alerts rework had been open for three weeks, and the branch and <code>main</code> had both edited
+<code>alerts/rules.conf</code>, so somebody had to resolve it by hand. Mirela fetched the branch and did it
+locally. The rule for <code>main</code> is one commit per change, so what she needed at the end was a single
+commit holding the reworked rules, not a merge commit with the branch hanging off it.</p>
 <p>She started it as an ordinary merge:</p>
 <pre><code class="language-sh">$ git merge feature/alerts-rework
 Auto-merging alerts/rules.conf
 CONFLICT (content): Merge conflict in alerts/rules.conf
 Automatic merge failed; fix conflicts and then commit the result.
 </code></pre>
-<p>The file is three lines long. The branch had widened the window to 15 minutes and added chat to
-the notify list; <code>main</code> had dropped the threshold to 80 after November&#39;s incident, on the line
-above. All three changes belonged in the file, so she wrote out the three lines she wanted and
-staged them:</p>
+<p><code>alerts/rules.conf</code> is three lines. The branch had widened the window to 15 minutes and added chat
+to the notify list; <code>main</code> had dropped the threshold to 80 after November&#39;s incident, on the line
+above the window. Every one of those belonged in the file, so she wrote the version that had all
+of them and staged it:</p>
 <pre><code class="language-sh">$ git add alerts/rules.conf
 $ git status -sb
 ## main
@@ -50,26 +49,26 @@ wanted the index exactly as it stood and the merge gone, so she reached for the 
 <pre><code class="language-sh">$ git reset --soft HEAD
 fatal: Cannot do a soft reset in the middle of a merge.
 </code></pre>
-<p><code>git-reset(1)</code> describes <code>--keep</code> as resetting <code>HEAD</code> but keeping local changes, which was close
-to how she was thinking about the staged file, so she tried that and got the same sentence with
-<code>keep</code> in place of <code>soft</code>:</p>
+<p><code>git reset -h</code> lists <code>--keep</code> as &quot;reset HEAD but keep local changes&quot;, which was close to how she
+was thinking about the staged file, so she tried that and got the same sentence with <code>keep</code> in
+place of <code>soft</code>:</p>
 <pre><code class="language-sh">$ git reset --keep main
 fatal: Cannot do a keep reset in the middle of a merge.
 </code></pre>
 <p>Both exited 128, and neither had moved anything: <code>git log --oneline -1</code> still printed the November
-commit as the tip, <code>git status -sb</code> still printed the staged resolution, and <code>git ls-files -u</code>
-still printed nothing. That last one is what sent her to the source. Her index had no unmerged
-entries left — she had staged a resolution for the only conflicted path — but <code>die_if_unmerged_cache()</code>
-in <code>builtin/reset.c</code> tests for two things, an unmerged index <em>or</em> the existence of
-<code>.git/MERGE_HEAD</code>, and <code>git merge</code> had written that file when it started:</p>
+commit as the tip, and <code>git status -sb</code> still printed the staged resolution. The index had no
+unmerged entries left either — she had staged a resolution for the only conflicted path, and
+<code>git ls-files -u</code> printed nothing — which is what sent her to the source.
+<code>die_if_unmerged_cache()</code> in <code>builtin/reset.c</code> tests for two things, an unmerged index <em>or</em> the
+existence of <code>.git/MERGE_HEAD</code>, and <code>git merge</code> had written that second file when it started:</p>
 <pre><code class="language-sh">$ wc -c .git/MERGE_HEAD
 41 .git/MERGE_HEAD
 $ cat .git/MERGE_HEAD
 e18677ac895823a5b2b35c00df039559bd871025
 </code></pre>
 <p>Forty-one bytes holding the tip of <code>feature/alerts-rework</code>. <code>git commit</code> reads that file for the
-parents after the first, so for as long as it sat there the next commit would be a merge. The mode
-she had skipped past was the default one:</p>
+parents after the first, so for as long as it sat there the next commit would be a merge. The
+default mode never reaches the check:</p>
 <pre><code class="language-sh">$ git reset
 Unstaged changes after reset:
 M	alerts/rules.conf
@@ -77,25 +76,26 @@ M	alerts/rules.conf
 <p>A mixed reset runs during a merge, and since it was given no pathspec it finished by clearing the
 merge state: <code>MERGE_HEAD</code>, <code>MERGE_MSG</code>, <code>MERGE_MODE</code> and <code>AUTO_MERGE</code> were all gone from <code>.git</code>
 afterwards. It reset the index to <code>HEAD</code> — the same commit <code>HEAD</code> already pointed at — and left
-her three lines in the working tree as an unstaged modification. Staging them again cost one
-command:</p>
+her three lines in the working tree as an unstaged modification. She staged them again and
+committed:</p>
 <pre><code class="language-sh">$ git add alerts/rules.conf
 $ git commit -m &quot;alerts: land the alerts rework as one commit&quot;
 $ git log --pretty=&#39;%h %p %s&#39; -2
 0b8eb1b 92259d4 alerts: land the alerts rework as one commit
 92259d4 6f58430 alerts: drop threshold to 80 after the November incident
 </code></pre>
-<p>Both of those commits have a single parent. <code>git merge --squash feature/alerts-rework</code> would have
-reached the same index without the detour, because it writes <code>.git/SQUASH_MSG</code> and no <code>MERGE_HEAD</code>
-at all, so a soft reset after its conflicts are staged is allowed. Either way the two commits of
-<code>feature/alerts-rework</code> are still reachable only from the branch: <code>git branch --contains</code> on its
-tip lists the branch and not <code>main</code>.</p>
+<p>Both of those commits have a single parent. The two commits of <code>feature/alerts-rework</code> are
+reachable only from the branch itself:</p>
+<pre><code class="language-sh">$ git branch --contains e18677ac895823a5b2b35c00df039559bd871025
+  feature/alerts-rework
+</code></pre>
 <h2>Sources</h2>
-<p>Mirela, the repository and the three-week-old branch are invented. Everything in the transcripts
-is real output from git 2.43.0, run on 2026-12-05 in a repository built for this story with the
-history and the conflict described above; the hashes are that run&#39;s. The behaviour of the check
-and of the merge state files is in &quot;Resetting out of an unfinished merge&quot;, which cites the lines
-of <code>builtin/reset.c</code> and <code>branch.c</code> it comes from.</p>
+<p>Mirela, the repository and the three-week-old branch are invented. The transcripts are real output
+from git 2.43.0, run on 2026-12-05 in a repository built for this story with the history and the
+conflict described above, and the hashes are that run&#39;s; the <code>--keep</code> description is that version&#39;s
+<code>git reset -h</code>. Where the check lives and what it tests is in &quot;Resetting out of an unfinished
+merge&quot;, which cites the lines of <code>builtin/reset.c</code>, <code>branch.c</code> and <code>builtin/commit.c</code> it comes
+from.</p>
 </article>
 
 <section class="links">
