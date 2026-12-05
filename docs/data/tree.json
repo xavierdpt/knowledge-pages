@@ -5,10 +5,22 @@
     "repo": "https://github.com/xavierdpt/knowledge-pages"
   },
   "root_id": 1,
-  "nodes": 1,
+  "nodes": 3,
   "outline": {
     "id": 1,
     "title": "Git",
-    "children": []
+    "children": [
+      {
+        "id": 2,
+        "title": "Resetting out of an unfinished merge",
+        "children": [
+          {
+            "id": 3,
+            "title": "The alerts rework lands as one commit",
+            "children": []
+          }
+        ]
+      }
+    ]
   }
 }
