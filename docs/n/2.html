@@ -30,9 +30,9 @@ fatal: Cannot do a soft reset in the middle of a merge.
 </code></pre>
 <p>The two are <code>--soft</code> and <code>--keep</code>; <code>--mixed</code> (the default), <code>--hard</code> and <code>--merge</code> run. The mode
 name in the message is interpolated, so <code>--keep</code> gives the same sentence with <code>keep</code> in it. The
-refusal exits 128 and changes nothing: it happens before the index is written and before the merge
-state is cleared, so <code>HEAD</code>, the index and the working tree stay where they were and the merge is
-still in progress.</p>
+refusal exits 128, and it happens before the index is written and before the merge state is
+cleared, so <code>HEAD</code>, the index and the working tree stay where they were and the merge is still in
+progress.</p>
 <h2><code>MERGE_HEAD</code>, or an unmerged index</h2>
 <p>The test is <code>die_if_unmerged_cache()</code> in <code>builtin/reset.c</code>, which <code>cmd_reset()</code> calls only for
 those two modes:</p>
@@ -44,18 +44,24 @@ those two modes:</p>
 }
 </code></pre>
 <p><code>is_merge()</code> is <code>!access(git_path_merge_head(the_repository), F_OK)</code>: the existence of
-<code>.git/MERGE_HEAD</code>. Either condition alone is enough, which has a consequence worth knowing —
-staging a resolution for every conflicted path does not make <code>--soft</code> work. <code>git merge</code> writes
-<code>.git/MERGE_HEAD</code> and leaves it until a commit or an allowed reset removes it, so the index can be
-fully merged, with <code>git ls-files -u</code> printing nothing, and the reset is still refused. The reverse
-case gives the same message: with <code>.git/MERGE_HEAD</code> deleted by hand and the conflict stages still
-in the index, <code>unmerged_index()</code> catches it.</p>
+<code>.git/MERGE_HEAD</code>. Either condition alone is enough, so staging a resolution for every conflicted
+path does not make <code>--soft</code> work: <code>git merge</code> writes <code>.git/MERGE_HEAD</code> and leaves it until a
+commit or an allowed reset removes it, so the index can be fully merged, with <code>git ls-files -u</code>
+printing nothing, and the reset is still refused. The reverse case gives the same message: with
+<code>.git/MERGE_HEAD</code> deleted by hand and the conflict stages still in the index, <code>unmerged_index()</code>
+catches it.</p>
 <p><code>.git/MERGE_HEAD</code> holds one hash per line, and <code>git commit</code> reads it to make those commits the
 parents of the commit it writes, beyond the first (<code>builtin/commit.c:1769-1778</code>); it then unlinks
-the file. That is what makes the file, rather than the conflict stages, the thing that decides
-whether the next commit is a merge.</p>
+the file. So it is that file, rather than the conflict stages in the index, that decides whether
+the next commit is a merge.</p>
 <p><code>git merge --squash</code> never writes <code>MERGE_HEAD</code> — it writes <code>.git/SQUASH_MSG</code> — so once its
 conflicts are staged, neither condition holds and a soft reset is allowed.</p>
+<p><code>git-reset(1)</code>&#39;s state tables mark both <code>--soft</code> and <code>--keep</code> as disallowed when the index holds
+unmerged entries, and give the reason for <code>--keep</code>: it refuses when the changes it would remove
+could conflict with the local changes it is keeping, and &quot;to be safe, it is also disallowed when
+there are unmerged entries&quot;. For <code>--soft</code>, the comment above the call states the requirement: a
+soft reset &quot;does not touch the index file nor the working tree at all, but requires them in a good
+order.&quot;</p>
 <h2>What an allowed reset does to the merge</h2>
 <p>A reset that runs and has no pathspec ends in <code>remove_branch_state()</code> (<code>builtin/reset.c:514</code>).
 That calls <code>remove_merge_branch_state()</code> in <code>branch.c</code>, which unlinks <code>MERGE_HEAD</code>, <code>MERGE_RR</code>,
@@ -64,15 +70,8 @@ That calls <code>remove_merge_branch_state()</code> in <code>branch.c</code>, wh
 on disk: the index goes back to <code>HEAD</code>, the working tree keeps whatever is in it, and the merge is
 over. <code>git merge --abort</code> is the way out that restores the pre-merge state instead, discarding the
 resolution.</p>
-<p>The reason the two modes are singled out is in the sources rather than in the message.
-<code>git-reset(1)</code>&#39;s state tables mark both <code>--soft</code> and <code>--keep</code> as disallowed when the index holds
-unmerged entries, and give the reason for <code>--keep</code>: it refuses when the changes it would remove
-could conflict with the local changes it is keeping, and &quot;to be safe, it is also disallowed when
-there are unmerged entries&quot;. For <code>--soft</code>, the comment above the call states the requirement it
-cannot meet — a soft reset &quot;does not touch the index file nor the working tree at all, but
-requires them in a good order.&quot;</p>
 <h2>Sources</h2>
-<p>Code read in <code>git 2.43.0</code> as packaged by Ubuntu (<code>git_2.43.0-1ubuntu7.5</code>):
+<p>Code read in git 2.43.0 as packaged by Ubuntu (<code>git_2.43.0-1ubuntu7.5</code>):
 <code>builtin/reset.c:235-240</code> for the check, <code>:454-458</code> for the comment and the call, <code>:514</code> for
 <code>remove_branch_state()</code>, <code>branch.c:814</code> for <code>remove_merge_branch_state()</code>,
 <code>builtin/commit.c:1769-1778</code> and <code>:1858</code> for the parents read out of <code>MERGE_HEAD</code>, and
