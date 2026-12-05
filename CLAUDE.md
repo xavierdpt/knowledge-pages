@@ -19,6 +19,7 @@ How the project is built and run is in `README.md`. How node content is written 
 | `data/knowledge.db` | **yes** | the tree itself: the source of truth. Its `-wal`/`-shm` sidecars are not committed |
 | `docs/` | **yes** | the published site, written by `npm run site`. Generated: never edit by hand |
 | `src/` | no | upstream package sources fetched with `apt source`, for checking facts |
+| `data/reference/` | **yes** | material collected from `src/` by a script in `scripts/`, kept so it outlives the fetched sources. Regenerated, not edited by hand |
 | `data/edit/`, `data/snapshots/` | no | working folders of the editing session and the snapshots |
 
 The database is a binary file, so a content change shows nothing useful in its diff. The readable

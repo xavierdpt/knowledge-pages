@@ -1,0 +1,2945 @@
+The fatal error messages of git: every die() and die_errno() call site
+==============================================================================
+
+Read from the C sources of git-2.43.0, the Ubuntu source package unpacked in
+src/, by scripts/extract-die-messages.py. Every *.c outside .pc/ and debian/
+was scanned: 2912 call sites carry a message.
+
+One line per call site:
+
+    <file>:<line> <TAB> <call> <TAB> <message>
+
+The message is the format string as git compiles it, with the adjacent
+literals of a multi-line call joined: %s, %d and friends are filled in at
+run time. An embedded newline or tab is written \n or \t, so that one call
+site stays on one line. git prefixes the message with "fatal: " when it
+prints it, and translates it where the call wraps the format in _().
+
+Where the format argument is a named constant or a local variable rather
+than a literal, the message was read from its definition and the line
+carries a trailing <TAB> [via <expression>].
+
+------------------------------------------------------------------------------
+
+abspath.c:91	die	The empty string is not a valid path
+abspath.c:103	die_errno	unable to get current working directory
+abspath.c:133	die_errno	Invalid path '%s'
+abspath.c:146	die	More than %d nested symlinks on path '%s'
+abspath.c:156	die_errno	Invalid symlink '%s'
+abspath.c:296	die	The empty string is not a valid path
+add-interactive.c:749	die	make_cache_entry failed for path '%s'
+advice.c:212	die	Exiting because of an unresolved conflict.
+advice.c:220	die	Exiting because of unfinished merge.
+advice.c:233	die	Not possible to fast-forward, aborting.
+apply.c:3515	die	unable to read blob object %s
+apply.c:4617	die	internal error
+archive-tar.c:456	die	deflate error (%d)
+archive-tar.c:509	die_errno	unable to start '%s' filter
+archive-tar.c:512	die_errno	unable to redirect descriptor
+archive-tar.c:519	die	'%s' filter reported error
+archive-zip.c:474	die	deflate error (%d)
+archive-zip.c:493	die	deflate error (%d)
+archive-zip.c:608	die	timestamp too large for this system: %
+archive.c:470	die	pathspec '%s' matches files outside the current directory
+archive.c:493	die	pathspec '%s' did not match any files
+archive.c:516	die	no such ref: %.*s
+archive.c:523	die	not a valid object name: %s
+archive.c:538	die	not a tree object: %s
+archive.c:579	die	File not found: %s
+archive.c:581	die	Not a regular file: %s
+archive.c:590	die	unclosed quote: '%s'
+archive.c:593	die	missing colon: '%s'
+archive.c:596	die	empty file name: '%s'
+archive.c:676	die	Unexpected option --remote
+archive.c:678	die	the option '%s' requires '%s'
+archive.c:680	die	Unexpected option --output
+archive.c:682	die	options '%s' and '%s' cannot be used together
+archive.c:704	die	Unknown archive format '%s'
+archive.c:713	die	Argument not supported for format '%s': -%d
+attr.c:237	die	unable to add additional attribute
+attr.c:1229	die	bad --attr-source or GIT_ATTR_SOURCE
+bisect.c:491	die	Badly quoted content in file '%s': %s
+bisect.c:684	die	revision walk setup failed
+bisect.c:773	die	Not a valid commit name %s
+bisect.c:999	die_errno	could not read file '%s'
+bisect.c:1040	die	reading bisect refs failed
+blame.c:57	die	internal error in blame_origin_decref
+blame.c:125	die	no such path '%s' in HEAD
+blame.c:136	die	no such commit %s
+blame.c:150	die	cannot open '%s' for reading
+blame.c:157	die	unknown line in '%s': %s
+blame.c:240	die_errno	Cannot stat '%s'
+blame.c:245	die_errno	Cannot lstat '%s'
+blame.c:256	die_errno	cannot open or read '%s'
+blame.c:260	die_errno	cannot readlink '%s'
+blame.c:263	die	unsupported file type %s
+blame.c:270	die_errno	failed to read from stdin
+blame.c:1045	die	Cannot read blob %s for path %s
+blame.c:1389	die	internal error in blame::find_origin
+blame.c:1392	die	internal error in blame::find_origin (%c)
+blame.c:1922	die	internal error in blame::blame_chunk_cb
+blame.c:1959	die	unable to generate diff (%s -> %s)
+blame.c:2112	die	unable to generate diff (%s)
+blame.c:2667	die	Non commit %s?
+blame.c:2669	die	More than one commit to dig from %s and %s?
+blame.c:2734	die	Non commit %s?
+blame.c:2736	die	More than one commit to dig up from, %s and %s?
+blame.c:2745	die	No commit to dig up from?
+blame.c:2770	die	--contents and --reverse do not blend well.
+blame.c:2805	die	no such ref: HEAD
+blame.c:2822	die	--reverse and --first-parent together require specified latest commit
+blame.c:2831	die	revision walk setup failed
+blame.c:2849	die	--reverse --first-parent together require range along first-parent chain
+blame.c:2860	die	no such path %s in %s
+blame.c:2873	die	cannot read blob %s for path %s
+branch.c:100	die	cannot inherit upstream tracking configuration of multiple refs when rebasing is requested
+branch.c:374	die	'%s' is not a valid branch name
+branch.c:469	die	a branch named '%s' already exists
+branch.c:473	die	cannot force update the branch '%s' used by worktree at '%s'
+branch.c:550	die	not a valid object name: '%s'
+branch.c:558	die	cannot set up tracking information; starting point '%s' is not a branch	[via _(upstream_not_branch)]
+branch.c:565	die	cannot set up tracking information; starting point '%s' is not a branch	[via _(upstream_not_branch)]
+branch.c:571	die	ambiguous object name: '%s'
+branch.c:576	die	not a valid branch point: '%s'
+branch.c:628	die	%s
+branch.c:781	die	submodule '%s': cannot create branch '%s'
+branch.c:807	die	submodule '%s': cannot create branch '%s'
+branch.c:841	die	'%s' is already used by worktree at '%s'
+builtin/add.c:136	die	pathspec '%s' did not match any files
+builtin/add.c:185	die	could not read the index
+builtin/add.c:200	die	editing patch failed
+builtin/add.c:203	die_errno	could not stat '%s'
+builtin/add.c:205	die	empty patch. aborted
+builtin/add.c:211	die	could not apply '%s'
+builtin/add.c:350	die	adding files failed
+builtin/add.c:386	die	options '%s' and '%s' cannot be used together
+builtin/add.c:388	die	options '%s' and '%s' cannot be used together
+builtin/add.c:394	die	options '%s' and '%s' cannot be used together
+builtin/add.c:406	die	options '%s' and '%s' cannot be used together
+builtin/add.c:409	die	the option '%s' requires '%s'
+builtin/add.c:413	die	--chmod param '%s' must be either -x or +x
+builtin/add.c:434	die	'%s' and pathspec arguments cannot be used together
+builtin/add.c:441	die	the option '%s' requires '%s'
+builtin/add.c:465	die	index file corrupt
+builtin/add.c:536	die	pathspec '%s' did not match any files
+builtin/add.c:571	die	unable to write new index file
+builtin/am.c:307	die_errno	could not read '%s'
+builtin/am.c:410	die	could not parse author script
+builtin/am.c:417	die	could not parse %s
+builtin/am.c:462	die	could not parse %s
+builtin/am.c:467	die	could not parse %s
+builtin/am.c:502	die	'%s' was deleted by the applypatch-msg hook
+builtin/am.c:596	die_errno	fseek failed
+builtin/am.c:599	die	invalid pattern: %s
+builtin/am.c:1007	die_errno	failed to create directory '%s'
+builtin/am.c:1012	die	Failed to split patches.
+builtin/am.c:1258	die	could not parse patch
+builtin/am.c:1353	die	missing author line in commit %s
+builtin/am.c:1356	die	invalid ident line: %.*s
+builtin/am.c:1378	die	unable to parse commit %s
+builtin/am.c:1459	die	could not parse %s
+builtin/am.c:1507	die	unknown option passed through to git apply
+builtin/am.c:1664	die	git write-tree failed to write a tree
+builtin/am.c:1691	die	failed to write commit object
+builtin/am.c:1724	die	cannot resume: %s does not exist.
+builtin/am.c:1728	die	cannot resume: %s does not exist.
+builtin/am.c:1758	die	unable to read from stdin; aborting
+builtin/am.c:1803	die	unable to write index file
+builtin/am.c:1807	die	Dirty index: cannot apply patches (dirty: %s)
+builtin/am.c:2010	die	unable to write new index file
+builtin/am.c:2044	die	unable to write new index file
+builtin/am.c:2112	die	failed to clean index
+builtin/am.c:2145	die	could not parse %s
+builtin/am.c:2188	die	failed to clean index
+builtin/am.c:2229	die_errno	failed to read '%s'
+builtin/am.c:2427	die	failed to read the index
+builtin/am.c:2442	die	previous rebase directory %s still exists but mbox given.
+builtin/am.c:2466	die	Stray %s directory found.\nUse "git am --abort" to remove it.
+builtin/am.c:2472	die	Resolve operation not in progress, we are not resuming.
+builtin/am.c:2482	die	interactive mode requires patches on the command line
+builtin/archive.c:19	die_errno	could not redirect output
+builtin/archive.c:36	die	git archive: Remote with no URL
+builtin/archive.c:60	die	git archive: expected ACK/NAK, got a flush packet
+builtin/archive.c:63	die	git archive: NACK %s
+builtin/archive.c:64	die	git archive: protocol error
+builtin/archive.c:68	die	git archive: expected a flush
+builtin/bisect.c:757	die	'%s' does not appear to be a valid revision
+builtin/bisect.c:974	die	Bad rev input (not a commit): %s
+builtin/bisect.c:1109	die	revision walk setup failed\n
+builtin/blame.c:421	die	expecting a color: %s
+builtin/blame.c:428	die	must end with a color
+builtin/blame.c:679	die	Baa %d!
+builtin/blame.c:859	die	cannot find revision %s to ignore
+builtin/blame.c:970	die	--progress can't be used with --incremental or porcelain formats
+builtin/blame.c:982	die_errno	reading graft file '%s' failed
+builtin/blame.c:1083	die	missing <path> to blame
+builtin/blame.c:1099	die	no such ref: HEAD
+builtin/blame.c:1137	die	file %s has only %lu linefile %s has only %lu lines
+builtin/branch.c:245	die	cannot use -a with -d
+builtin/branch.c:467	die	unable to parse format string
+builtin/branch.c:476	die	%s
+builtin/branch.c:500	die	could not resolve HEAD
+builtin/branch.c:506	die	HEAD (%s) points outside of refs/heads/
+builtin/branch.c:521	die	branch %s is being rebased at %s
+builtin/branch.c:525	die	branch %s is being bisected at %s
+builtin/branch.c:581	die	invalid branch name: '%s'
+builtin/branch.c:597	die	no commit on branch '%s' yet
+builtin/branch.c:599	die	no branch named '%s'
+builtin/branch.c:627	die	branch rename failed
+builtin/branch.c:629	die	branch copy failed
+builtin/branch.c:643	die	branch renamed to %s, but HEAD is not updated
+builtin/branch.c:650	die	branch is renamed, but update of config-file failed
+builtin/branch.c:652	die	branch is copied, but update of config-file failed
+builtin/branch.c:776	die	failed to resolve HEAD as a valid ref
+builtin/branch.c:780	die	HEAD not found below refs/heads!
+builtin/branch.c:801	die	branch with --recurse-submodules can only be used if submodule.propagateBranches is enabled
+builtin/branch.c:803	die	--recurse-submodules can only be used to create branches
+builtin/branch.c:817	die	options '%s' and '%s' cannot be used together
+builtin/branch.c:834	die	branch name required
+builtin/branch.c:869	die	cannot give description to detached HEAD
+builtin/branch.c:875	die	cannot edit description of more than one branch
+builtin/branch.c:893	die	branch name required
+builtin/branch.c:895	die	cannot copy the current branch while not on anycannot rename the current branch while not on any
+builtin/branch.c:902	die	too many branches for a copy operationtoo many arguments for a rename operation
+builtin/branch.c:914	die	too many arguments to set new upstream
+builtin/branch.c:918	die	could not set upstream of HEAD to %s when it does not point to any branch
+builtin/branch.c:921	die	no such branch '%s'
+builtin/branch.c:926	die	no commit on branch '%s' yet
+builtin/branch.c:927	die	branch '%s' does not exist
+builtin/branch.c:944	die	too many arguments to unset upstream
+builtin/branch.c:948	die	could not unset upstream of HEAD when it does not point to any branch
+builtin/branch.c:950	die	no such branch '%s'
+builtin/branch.c:954	die	branch '%s' has no upstream information
+builtin/branch.c:968	die	the -a, and -r, options to 'git branch' do not take a branch name.\nDid you mean to use: -a|-r --list <pattern>?
+builtin/branch.c:972	die	the '--set-upstream' option is no longer supported. Please use '--track' or '--set-upstream-to' instead
+builtin/bugreport.c:150	die	could not create leading directories for '%s'
+builtin/bugreport.c:163	die_errno	unable to create diagnostics archive %s
+builtin/bugreport.c:181	die_errno	unable to write to %s
+builtin/bundle.c:102	die	Need a repository to create a bundle.
+builtin/bundle.c:210	die	Need a repository to unbundle.
+builtin/cat-file.c:94	die	unable to stream %s to stdout
+builtin/cat-file.c:121	die	Not a valid object name %s
+builtin/cat-file.c:133	die	git cat-file: could not get object info
+builtin/cat-file.c:151	die	git cat-file: could not get object info
+builtin/cat-file.c:184	die	Not a valid object name %s
+builtin/cat-file.c:202	die	Cannot read object %s
+builtin/cat-file.c:227	die	%s not a valid tag
+builtin/cat-file.c:254	die	git cat-file: unknown option: %s
+builtin/cat-file.c:258	die	git cat-file %s: bad file
+builtin/cat-file.c:343	die	unknown format element: %.*s
+builtin/cat-file.c:355	die	format element '%s' does not end in ')'
+builtin/cat-file.c:367	die_errno	unable to write to stdout
+builtin/cat-file.c:386	die	missing path for '%s'
+builtin/cat-file.c:391	die	could not convert '%s' %s
+builtin/cat-file.c:403	die	could not convert '%s' %s
+builtin/cat-file.c:428	die	object %s disappeared
+builtin/cat-file.c:430	die	object %s changed type!?
+builtin/cat-file.c:432	die	object %s changed size!?
+builtin/cat-file.c:663	die	flush is only for --buffer mode
+builtin/cat-file.c:707	die	empty command in input
+builtin/cat-file.c:709	die	whitespace before command: '%s'
+builtin/cat-file.c:718	die	%s requires arguments
+builtin/cat-file.c:723	die	%s takes no arguments
+builtin/cat-file.c:731	die	unknown command: '%s'
+builtin/cat-file.c:1073	die	git cat-file --allow-unknown-type: use with -s or -t
+builtin/check-attr.c:95	die	line is badly quoted
+builtin/check-attr.c:129	die	invalid cache
+builtin/check-attr.c:191	die	%s: not a valid tree-ish source
+builtin/check-ignore.c:142	die	line is badly quoted
+builtin/check-ignore.c:167	die	cannot specify pathnames with --stdin
+builtin/check-ignore.c:170	die	-z only makes sense with --stdin
+builtin/check-ignore.c:172	die	no path specified
+builtin/check-ignore.c:176	die	--quiet is only valid with a single pathname
+builtin/check-ignore.c:178	die	cannot have both --quiet and --verbose
+builtin/check-ignore.c:181	die	--non-matching is only valid with --verbose
+builtin/check-ignore.c:185	die	index file corrupt
+builtin/check-mailmap.c:29	die	unable to parse contact: %s
+builtin/check-mailmap.c:52	die	no contacts specified
+builtin/check-ref-format.c:48	die	'%s' is not a valid branch name
+builtin/checkout-index.c:207	die	stage should be between 1 and 3 or all
+builtin/checkout-index.c:259	die	invalid cache
+builtin/checkout-index.c:276	die	options '%s' and '%s' cannot be used together
+builtin/checkout-index.c:299	die	git checkout-index: don't mix '--all' and explicit filenames
+builtin/checkout-index.c:301	die	git checkout-index: don't mix '--stdin' and explicit filenames
+builtin/checkout-index.c:313	die	git checkout-index: don't mix '--all' and '--stdin'
+builtin/checkout-index.c:321	die	line is badly quoted
+builtin/checkout-index.c:344	die	Unable to write new index file
+builtin/checkout.c:320	die	Unable to add merge result for '%s'
+builtin/checkout.c:324	die	make_cache_entry failed for path '%s'
+builtin/checkout.c:472	die	'%s' cannot be used with updating paths
+builtin/checkout.c:475	die	'%s' cannot be used with updating paths
+builtin/checkout.c:478	die	'%s' cannot be used with updating paths
+builtin/checkout.c:482	die	'%s' cannot be used with updating paths
+builtin/checkout.c:485	die	options '%s' and '%s' cannot be used together
+builtin/checkout.c:488	die	options '%s' and '%s' cannot be used together
+builtin/checkout.c:492	die	Cannot update paths and switch to branch '%s' at the same time.
+builtin/checkout.c:496	die	neither '%s' or '%s' is specified
+builtin/checkout.c:500	die	'%s' must be used when '%s' is not specified
+builtin/checkout.c:518	die	'%s' or '%s' cannot be used with %s
+builtin/checkout.c:522	die	'%s' or '%s' cannot be used with %s
+builtin/checkout.c:532	die	'%s', '%s', or '%s' cannot be used when checking out of a tree
+builtin/checkout.c:637	die	unable to write new index file
+builtin/checkout.c:822	die	unable to parse commit %s
+builtin/checkout.c:857	die	cannot continue with staged changes in the following files:\n%s
+builtin/checkout.c:913	die	unable to write new index file
+builtin/checkout.c:999	die	unable to update HEAD
+builtin/checkout.c:1125	die	internal error in revision walk
+builtin/checkout.c:1173	die	You are on a branch yet to be born
+builtin/checkout.c:1257	die	'%s' could be both a local file and a tracking branch.\nPlease use -- (and optionally --no-guess) to disambiguate
+builtin/checkout.c:1274	die	'%s' matched multiple (%d) remote tracking branches
+builtin/checkout.c:1340	die	only one reference expected
+builtin/checkout.c:1357	die	only one reference expected, %d given.
+builtin/checkout.c:1403	die	invalid reference: %s
+builtin/checkout.c:1416	die	reference is not a tree: %s
+builtin/checkout.c:1444	die	You are on a branch yet to be born
+builtin/checkout.c:1494	die	cannot switch branch while merging\nConsider "git merge --quit" or "git worktree add".
+builtin/checkout.c:1498	die	cannot switch branch in the middle of an am session\nConsider "git am --quit" or "git worktree add".
+builtin/checkout.c:1502	die	cannot switch branch while rebasing\nConsider "git rebase --quit" or "git worktree add".
+builtin/checkout.c:1506	die	cannot switch branch while cherry-picking\nConsider "git cherry-pick --quit" or "git worktree add".
+builtin/checkout.c:1510	die	cannot switch branch while reverting\nConsider "git revert --quit" or "git worktree add".
+builtin/checkout.c:1523	die	paths cannot be used with switching branches
+builtin/checkout.c:1526	die	'%s' cannot be used with switching branches
+builtin/checkout.c:1530	die	'%s' cannot be used with switching branches
+builtin/checkout.c:1534	die	'%s' cannot be used with switching branches
+builtin/checkout.c:1538	die	'%s' cannot be used with '%s'
+builtin/checkout.c:1541	die	'%s' cannot be used with '%s'
+builtin/checkout.c:1544	die	'%s' cannot be used with '%s'
+builtin/checkout.c:1549	die	'%s' cannot be used with '%s'
+builtin/checkout.c:1551	die	'%s' cannot take <start-point>
+builtin/checkout.c:1554	die	'%s' cannot be used with '%s'
+builtin/checkout.c:1559	die	Cannot switch branch to a non-commit '%s'
+builtin/checkout.c:1566	die	missing branch or commit argument
+builtin/checkout.c:1718	die	options '-%c', '-%c', and '%s' cannot be used together
+builtin/checkout.c:1722	die	options '%s' and '%s' cannot be used together
+builtin/checkout.c:1759	die	--track needs a branch name
+builtin/checkout.c:1764	die	missing branch name; try -%c
+builtin/checkout.c:1796	die	could not resolve %s
+builtin/checkout.c:1803	die	reference is not a tree: %s
+builtin/checkout.c:1812	die	invalid path specification
+builtin/checkout.c:1819	die	'%s' is not a commit and a branch '%s' cannot be created from it
+builtin/checkout.c:1823	die	git checkout: --detach does not take a path argument '%s'
+builtin/checkout.c:1829	die	'%s' and pathspec arguments cannot be used together
+builtin/checkout.c:1832	die	options '%s' and '%s' cannot be used together
+builtin/checkout.c:1835	die	options '%s' and '%s' cannot be used together
+builtin/checkout.c:1841	die	the option '%s' requires '%s'
+builtin/checkout.c:1848	die	git checkout: --ours/--theirs, --force and --merge are incompatible when\nchecking out of the index.
+builtin/checkout.c:1853	die	you must specify path(s) to restore
+builtin/clean.c:362	die	Bad type of menu_stuff when print menu
+builtin/clean.c:416	die	Bad type of menu_stuff when parse choice
+builtin/clean.c:959	die	clean.requireForce set to true and neither -i, -n, nor -f given; refusing to clean
+builtin/clean.c:962	die	clean.requireForce defaults to true and neither -i, -n, nor -f given; refusing to clean
+builtin/clean.c:974	die	-x and -X cannot be used together
+builtin/clean.c:1024	die	index file corrupt
+builtin/clean.c:1046	die_errno	Cannot lstat '%s'
+builtin/clone.c:245	die	%s
+builtin/clone.c:317	die_errno	failed to create directory '%s'
+builtin/clone.c:319	die_errno	failed to stat '%s'
+builtin/clone.c:321	die	%s exists and is not a directory
+builtin/clone.c:356	die	'%s' is a symlink, refusing to clone with --local
+builtin/clone.c:360	die_errno	failed to start iterator over '%s'
+builtin/clone.c:375	die	symlink '%s' exists, refusing to clone with --local
+builtin/clone.c:390	die_errno	failed to unlink '%s'
+builtin/clone.c:403	die	hardlink cannot be checked at '%s'
+builtin/clone.c:410	die	hardlink different from source at '%s'
+builtin/clone.c:415	die_errno	failed to create link '%s'
+builtin/clone.c:419	die_errno	failed to copy file to '%s'
+builtin/clone.c:424	die	failed to iterate over '%s'
+builtin/clone.c:575	die	%s
+builtin/clone.c:582	die	%s
+builtin/clone.c:586	die	%s
+builtin/clone.c:644	die	remote did not send all necessary objects
+builtin/clone.c:660	die	unable to update %s
+builtin/clone.c:672	die	unable to update HEAD
+builtin/clone.c:698	die	unable to update HEAD
+builtin/clone.c:750	die	HEAD not found below refs/heads!
+builtin/clone.c:771	die	unable to parse commit %s
+builtin/clone.c:775	die	unable to checkout working tree
+builtin/clone.c:780	die	unable to write new index file
+builtin/clone.c:863	die	unable to write parameters to config file
+builtin/clone.c:930	die	cannot repack to clean up
+builtin/clone.c:932	die_errno	cannot unlink temporary alternates file
+builtin/clone.c:996	die	options '%s' and '%s' cannot be used together
+builtin/clone.c:1001	die	--bundle-uri is incompatible with --depth, --shallow-since, and --shallow-exclude
+builtin/clone.c:1013	die	repository '%s' does not exist
+builtin/clone.c:1017	die	depth %s is not a positive number
+builtin/clone.c:1027	die	destination path '%s' already exists and is not an empty directory.
+builtin/clone.c:1033	die	repository path '%s' already exists and is not an empty directory.
+builtin/clone.c:1047	die	working tree '%s' already exists.
+builtin/clone.c:1062	die_errno	could not create leading directories of '%s'
+builtin/clone.c:1067	die_errno	could not create work tree dir '%s'
+builtin/clone.c:1083	die	could not create leading directories of '%s'
+builtin/clone.c:1118	die	clone --recursive is not compatible with both --reference and --reference-if-able
+builtin/clone.c:1177	die	the option '%s' requires '%s'
+builtin/clone.c:1180	die	the option '%s' requires '%s'
+builtin/clone.c:1196	die	'%s' is not a valid remote name
+builtin/clone.c:1242	die	source repository is shallow, reject to clone.
+builtin/clone.c:1265	die	cannot clone from filtered bundle
+builtin/clone.c:1382	die	remote transport reported error
+builtin/clone.c:1392	die	Remote branch %s not found in upstream %s
+builtin/clone.c:1439	die	remote transport reported error
+builtin/column.c:52	die	--command must be the first argument
+builtin/commit-graph.c:111	die_errno	Could not open commit-graph '%s'
+builtin/commit-graph.c:115	die_errno	could not open commit-graph chain '%s'
+builtin/commit-graph.c:162	die	unrecognized --split argument, %s
+builtin/commit-graph.c:277	die	use at most one of --reachable, --stdin-commits, or --stdin-packs
+builtin/commit-tree.c:51	die	not a valid object name %s
+builtin/commit-tree.c:89	die_errno	git commit-tree: failed to read '%s'
+builtin/commit-tree.c:91	die_errno	git commit-tree: failed to close '%s'
+builtin/commit-tree.c:126	die	must give exactly one tree
+builtin/commit-tree.c:129	die	not a valid object name %s
+builtin/commit-tree.c:133	die_errno	git commit-tree: failed to read
+builtin/commit.c:173	die	unsupported porcelain version '%s'
+builtin/commit.c:314	die	updating files failed
+builtin/commit.c:341	die	failed to unpack HEAD tree object
+builtin/commit.c:374	die	options '%s' and '%s' cannot be used together
+builtin/commit.c:377	die	options '%s' and '%s' cannot be used together
+builtin/commit.c:380	die	'%s' and pathspec arguments cannot be used together
+builtin/commit.c:386	die	the option '%s' requires '%s'
+builtin/commit.c:391	die	No paths with --include/--only does not make sense.
+builtin/commit.c:394	die	index file corrupt
+builtin/commit.c:404	die	unable to create temporary index
+builtin/commit.c:413	die	interactive add failed
+builtin/commit.c:427	die	unable to write index file
+builtin/commit.c:429	die	unable to update temporary index
+builtin/commit.c:458	die	unable to write new index file
+builtin/commit.c:482	die	unable to write new index file
+builtin/commit.c:511	die	cannot do a partial commit during a merge.
+builtin/commit.c:513	die	cannot do a partial commit during a cherry-pick.
+builtin/commit.c:515	die	cannot do a partial commit during a rebase.
+builtin/commit.c:523	die	cannot read the index
+builtin/commit.c:530	die	unable to write new index file
+builtin/commit.c:542	die	unable to write temporary index file
+builtin/commit.c:640	die	commit '%s' lacks author header
+builtin/commit.c:642	die	commit '%s' has malformed author line
+builtin/commit.c:661	die	malformed --author parameter
+builtin/commit.c:669	die	invalid date format: %s
+builtin/commit.c:714	die	unable to select a comment character that is not used\nin the current commit message
+builtin/commit.c:770	die	could not lookup commit '%s'
+builtin/commit.c:785	die_errno	could not read log from standard input
+builtin/commit.c:789	die_errno	could not read log file '%s'
+builtin/commit.c:805	die	could not lookup commit '%s'
+builtin/commit.c:827	die	options '%s' and '%s:%s' cannot be used together
+builtin/commit.c:839	die_errno	could not read SQUASH_MSG
+builtin/commit.c:846	die_errno	could not read MERGE_MSG
+builtin/commit.c:855	die_errno	could not read SQUASH_MSG
+builtin/commit.c:859	die_errno	could not read '%s'
+builtin/commit.c:887	die_errno	could not open '%s'
+builtin/commit.c:906	die_errno	could not write commit template
+builtin/commit.c:1006	die	Cannot read index
+builtin/commit.c:1052	die	unable to pass trailers to --trailers
+builtin/commit.c:1141	die	revision walk setup failed
+builtin/commit.c:1152	die	--author '%s' is not 'Name <email>' and matches no existing author
+builtin/commit.c:1166	die	Invalid ignored mode '%s'
+builtin/commit.c:1184	die	Invalid untracked files mode '%s'
+builtin/commit.c:1194	die	could not lookup commit '%s'
+builtin/commit.c:1224	die	options '%s' and '%s' cannot be used together
+builtin/commit.c:1255	die	You are in the middle of a merge -- cannot reword.
+builtin/commit.c:1257	die	You are in the middle of a cherry-pick -- cannot reword.
+builtin/commit.c:1260	die	reword option of '%s' and path '%s' cannot be used together
+builtin/commit.c:1262	die	reword option of '%s' and '%s' cannot be used together
+builtin/commit.c:1280	die	options '%s' and '%s' cannot be used together
+builtin/commit.c:1287	die	You have nothing to amend.
+builtin/commit.c:1290	die	You are in the middle of a merge -- cannot amend.
+builtin/commit.c:1292	die	You are in the middle of a cherry-pick -- cannot amend.
+builtin/commit.c:1294	die	You are in the middle of a rebase -- cannot amend.
+builtin/commit.c:1297	die	options '%s' and '%s' cannot be used together
+builtin/commit.c:1314	die	--reset-author can be used only with -C, -c or --amend.
+builtin/commit.c:1361	die	unknown option: --fixup=%s:%s
+builtin/commit.c:1378	die	paths '%s ...' with -a does not make sense
+builtin/commit.c:1563	die	Unsupported combination of ignored and untracked-files arguments
+builtin/commit.c:1732	die	could not parse HEAD commit
+builtin/commit.c:1778	die	Corrupt MERGE_HEAD file (%s)
+builtin/commit.c:1785	die_errno	could not read MERGE_MODE
+builtin/commit.c:1806	die	could not read commit message: %s
+builtin/commit.c:1847	die	failed to write commit object
+builtin/commit.c:1854	die	%s
+builtin/commit.c:1864	die	repository has been updated, but unable to write\nnew index file. Check that disk is not full and quota is\nnot exceeded, and then "git restore --staged :/" to recover.
+builtin/config.c:117	die	unrecognized --type argument, %s
+builtin/config.c:399	die	failed to format default config value: %s
+builtin/config.c:464	die	cannot parse color '%s'
+builtin/config.c:509	die	unable to parse default color value
+builtin/config.c:564	die	not in a git directory
+builtin/config.c:567	die	writing to stdin is not supported
+builtin/config.c:570	die	writing config blobs is not supported
+builtin/config.c:619	die	%s
+builtin/config.c:695	die	--local can only be used inside a git repository
+builtin/config.c:697	die	--blob can only be used inside a git repository
+builtin/config.c:699	die	--worktree can only be used inside a git repository
+builtin/config.c:721	die	$HOME not set
+builtin/config.c:745	die	--worktree cannot be used with multiple working trees unless the config\nextension worktreeConfig is enabled. Please read "CONFIGURATION FILE"\nsection in "git help worktree" for details
+builtin/config.c:859	die_errno	unable to read config file '%s'
+builtin/config.c:862	die	error processing config file(s)
+builtin/config.c:870	die	not in a git directory
+builtin/config.c:872	die	editing stdin is not supported
+builtin/config.c:874	die	editing blobs is not supported
+builtin/config.c:888	die_errno	cannot create configuration file %s
+builtin/config.c:973	die	no such section: %s
+builtin/config.c:985	die	no such section: %s
+builtin/credential-cache--daemon.c:187	die_errno	poll failed
+builtin/credential-cache--daemon.c:223	die_errno	unable to bind to '%s'
+builtin/credential-cache--daemon.c:229	die_errno	unable to point stderr to /dev/null
+builtin/credential-cache--daemon.c:251	die	The permissions on your socket directory are too loose; other\nusers may be able to read your cached credentials. Consider running:\n\n\tchmod 0700 %s	[via _(permissions_advice)]
+builtin/credential-cache--daemon.c:260	die_errno	unable to create directories for '%s'
+builtin/credential-cache--daemon.c:262	die_errno	unable to mkdir '%s'
+builtin/credential-cache--daemon.c:301	die	socket directory must be an absolute path
+builtin/credential-cache--daemon.c:328	die	credential-cache--daemon unavailable; no unix socket support
+builtin/credential-cache.c:53	die_errno	unable to write to cache daemon
+builtin/credential-cache.c:64	die_errno	read error from cache daemon
+builtin/credential-cache.c:86	die_errno	unable to start cache daemon
+builtin/credential-cache.c:89	die_errno	unable to read result code from cache daemon
+builtin/credential-cache.c:91	die	cache daemon did not start: %.*s
+builtin/credential-cache.c:104	die_errno	unable to relay credential
+builtin/credential-cache.c:109	die_errno	unable to connect to cache daemon
+builtin/credential-cache.c:113	die_errno	unable to connect to cache daemon
+builtin/credential-cache.c:157	die	unable to find a suitable socket path; use --socket
+builtin/credential-cache.c:184	die	credential-cache unavailable; no unix socket support
+builtin/credential-store.c:27	die_errno	unable to open %s
+builtin/credential-store.c:70	die_errno	unable to get credential storage lock in %d ms
+builtin/credential-store.c:75	die_errno	unable to write credential store
+builtin/credential-store.c:206	die	unable to set up default path; use --file
+builtin/credential-store.c:209	die	unable to read credential
+builtin/credential.c:21	die	unable to read credential from stdin
+builtin/describe.c:286	die	annotated tag %s not available
+builtin/describe.c:338	die	no tag exactly matches '%s'
+builtin/describe.c:434	die	No annotated tags can describe '%s'.\nHowever, there were unannotated tags: try --tags.
+builtin/describe.c:438	die	No tags can describe '%s'.\nTry --always, or create some tags.
+builtin/describe.c:526	die	revision walk setup failed
+builtin/describe.c:543	die	Not a valid object name %s
+builtin/describe.c:551	die	%s is neither a commit nor blob
+builtin/describe.c:616	die	options '%s' and '%s' cannot be used together
+builtin/describe.c:645	die	No names found, cannot describe anything.
+builtin/describe.c:700	die	option '%s' and commit-ishes cannot be used together
+builtin/describe.c:702	die	option '%s' and commit-ishes cannot be used together
+builtin/diagnose.c:53	die_errno	could not create leading directories for '%s'
+builtin/diagnose.c:59	die_errno	unable to create diagnostics archive %s
+builtin/diff-files.c:84	die_errno	repo_read_index_preload
+builtin/diff-tree.c:132	die	index file corrupt
+builtin/diff-tree.c:165	die	options '%s' and '%s' cannot be used together
+builtin/diff-tree.c:167	die	--merge-base only works with two commits
+builtin/diff.c:95	die_errno	failed to stat '%s'
+builtin/diff.c:97	die	'%s': not a regular file or symlink
+builtin/diff.c:164	die_errno	repo_read_index_preload
+builtin/diff.c:167	die_errno	repo_read_cache
+builtin/diff.c:222	die	no merge given, only parents.
+builtin/diff.c:286	die_errno	repo_read_index_preload
+builtin/diff.c:386	die	%s...%s: no merge base
+builtin/diff.c:501	die	Not a git repository
+builtin/diff.c:547	die	invalid object '%s' given.
+builtin/diff.c:563	die	more than two blobs given: '%s'
+builtin/diff.c:568	die	unhandled object '%s' given.
+builtin/difftool.c:247	die	could not obtain raw diff
+builtin/difftool.c:257	die	diff-files did not exit properly
+builtin/difftool.c:299	die	could not read symlink %s
+builtin/difftool.c:301	die	could not read symlink file %s
+builtin/difftool.c:310	die	could not read object %s for symlink %s
+builtin/difftool.c:420	die	could not obtain raw diff
+builtin/difftool.c:432	die	combined diff formats ('-c' and '--cc') are not supported in\ndirectory diff mode ('-d' and '--dir-diff').
+builtin/difftool.c:738	die	difftool requires worktree or --no-index
+builtin/difftool.c:745	die	options '%s' and '%s' cannot be used together
+builtin/difftool.c:765	die	no <tool> given for --tool=<tool>
+builtin/difftool.c:772	die	no <cmd> given for --extcmd=<cmd>
+builtin/fast-export.c:322	die	could not read blob %s
+builtin/fast-export.c:325	die	oid mismatch in blob %s
+builtin/fast-export.c:331	die	Could not read blob %s
+builtin/fast-export.c:340	die_errno	could not write blob '%s'
+builtin/fast-export.c:503	die	Unexpected comparison status '%c' for %s, %s
+builtin/fast-export.c:645	die	could not find author in commit %s
+builtin/fast-export.c:651	die	could not find committer in commit %s
+builtin/fast-export.c:702	die	Encountered commit-specific encoding %s in commit %s; use --reencode=[yes|no] to handle it
+builtin/fast-export.c:793	die	could not read tag %s
+builtin/fast-export.c:831	die	encountered signed tag %s; use --signed-tags=<mode> to handle it
+builtin/fast-export.c:856	die	tag %s tags unexported object; use --tag-of-filtered-object=<mode> to handle it
+builtin/fast-export.c:865	die	Error: Cannot export nested tags unless --mark-tags is specified.
+builtin/fast-export.c:921	die	Tag %s points nowhere?
+builtin/fast-export.c:1063	die_errno	Unable to open marks file %s for writing.
+builtin/fast-export.c:1103	die	corrupt mark line: %s
+builtin/fast-export.c:1109	die	corrupt mark line: %s
+builtin/fast-export.c:1116	die	object not found: %s
+builtin/fast-export.c:1124	die	not a commit? can't happen: %s
+builtin/fast-export.c:1249	die	the option '%s' requires '%s'
+builtin/fast-export.c:1264	die	options '%s' and '%s' cannot be used together
+builtin/fast-export.c:1277	die	revision walk setup failed
+builtin/fast-import.c:583	die	mark :% not declared
+builtin/fast-import.c:623	die	Invalid attempt to create duplicate branch: %s
+builtin/fast-import.c:625	die	Branch name doesn't conform to GIT standards: %s
+builtin/fast-import.c:794	die	internal consistency error creating the index
+builtin/fast-import.c:811	die_errno	cannot create keep file
+builtin/fast-import.c:814	die_errno	failed to write keep file
+builtin/fast-import.c:818	die	cannot store pack file
+builtin/fast-import.c:822	die	cannot store index file
+builtin/fast-import.c:845	die_errno	Failed seeking to start of '%s'
+builtin/fast-import.c:893	die	core git rejected index %s
+builtin/fast-import.c:1081	die_errno	cannot truncate pack to skip duplicate
+builtin/fast-import.c:1128	die	EOF in data (% bytes remaining)
+builtin/fast-import.c:1152	die	unexpected deflate failure: %d
+builtin/fast-import.c:1269	die	Not a tree: %s
+builtin/fast-import.c:1273	die	Can't load tree %s
+builtin/fast-import.c:1278	die	Can't load tree %s
+builtin/fast-import.c:1292	die	Corrupt mode in %s
+builtin/fast-import.c:1402	die	Root cannot be a non-directory
+builtin/fast-import.c:1425	die	Empty path component found in input
+builtin/fast-import.c:1427	die	Non-directories cannot have subtrees
+builtin/fast-import.c:1578	die	Empty path component found in input
+builtin/fast-import.c:1747	die	object not found: %s
+builtin/fast-import.c:1774	die	corrupt mark line: %s
+builtin/fast-import.c:1780	die	corrupt mark line: %s
+builtin/fast-import.c:1793	die_errno	cannot read '%s'
+builtin/fast-import.c:1879	die	Expected 'data n' command, found: %s
+builtin/fast-import.c:1887	die	EOF in data (terminator '%s' not found)
+builtin/fast-import.c:1905	die	data is too large to use in this context
+builtin/fast-import.c:1910	die	EOF in data (%lu bytes remaining)
+builtin/fast-import.c:1967	die	Missing < in ident string: %s
+builtin/fast-import.c:1969	die	Missing space before < in ident string: %s
+builtin/fast-import.c:1972	die	Missing > in ident string: %s
+builtin/fast-import.c:1975	die	Missing space after > in ident string: %s
+builtin/fast-import.c:1983	die	Invalid raw date "%s" in ident: %s
+builtin/fast-import.c:1987	die	Invalid raw date "%s" in ident: %s
+builtin/fast-import.c:1991	die	Invalid rfc2822 date "%s" in ident: %s
+builtin/fast-import.c:1995	die	Date in ident must be 'now': %s
+builtin/fast-import.c:2089	die	Too large fanout (%u)
+builtin/fast-import.c:2163	die	Failed to remove path %s
+builtin/fast-import.c:2236	die	No value after ':' in mark: %s
+builtin/fast-import.c:2251	die	Garbage after mark: %s
+builtin/fast-import.c:2266	die	Missing space after mark: %s
+builtin/fast-import.c:2281	die	Corrupt mode: %s
+builtin/fast-import.c:2294	die	Corrupt mode: %s
+builtin/fast-import.c:2305	die	Invalid dataref: %s
+builtin/fast-import.c:2308	die	Missing space after SHA1: %s
+builtin/fast-import.c:2314	die	Garbage after path in: %s
+builtin/fast-import.c:2326	die	Git links cannot be specified 'inline': %s
+builtin/fast-import.c:2330	die	Not a commit (actually a %s): %s
+builtin/fast-import.c:2339	die	Directories cannot be specified 'inline': %s
+builtin/fast-import.c:2361	die	%s not found: %s
+builtin/fast-import.c:2365	die	Not a %s (actually a %s): %s
+builtin/fast-import.c:2385	die	Garbage after path in: %s
+builtin/fast-import.c:2402	die	Missing space after source: %s
+builtin/fast-import.c:2406	die	Missing space after source: %s
+builtin/fast-import.c:2413	die	Missing dest: %s
+builtin/fast-import.c:2419	die	Garbage after dest in: %s
+builtin/fast-import.c:2429	die	Path %s not in branch
+builtin/fast-import.c:2479	die	Invalid dataref: %s
+builtin/fast-import.c:2482	die	Missing space after SHA1: %s
+builtin/fast-import.c:2489	die	Can't add a note on empty branch.
+builtin/fast-import.c:2495	die	Mark :% not a commit
+builtin/fast-import.c:2504	die	Not a valid commit: %s
+builtin/fast-import.c:2507	die	Invalid ref name or SHA1 expression: %s
+builtin/fast-import.c:2518	die	Not a blob (actually a %s): %s
+builtin/fast-import.c:2524	die	Blob not found: %s
+builtin/fast-import.c:2526	die	Not a blob (actually a %s): %s
+builtin/fast-import.c:2555	die	Not a valid commit: %s
+builtin/fast-import.c:2558	die	The commit %s is corrupt
+builtin/fast-import.c:2589	die	Can't create a branch from itself: %s
+builtin/fast-import.c:2599	die	Mark :% not a commit
+builtin/fast-import.c:2616	die	Invalid ref name or SHA1 expression: %s
+builtin/fast-import.c:2663	die	Mark :% not a commit
+builtin/fast-import.c:2672	die	Not a valid commit: %s
+builtin/fast-import.c:2675	die	Invalid ref name or SHA1 expression: %s
+builtin/fast-import.c:2715	die	Expected committer but didn't get one
+builtin/fast-import.c:2825	die	Expected from command, got %s
+builtin/fast-import.c:2829	die	Can't tag an empty branch.
+builtin/fast-import.c:2843	die	Not a valid object: %s
+builtin/fast-import.c:2847	die	Invalid ref name or SHA1 expression: %s
+builtin/fast-import.c:2936	die_errno	Write to frontend failed
+builtin/fast-import.c:2965	die	Can't read object %s
+builtin/fast-import.c:2967	die	Object %s is a %s but a blob was expected.
+builtin/fast-import.c:2991	die	Not a mark: %s
+builtin/fast-import.c:2995	die	Unknown mark: %s
+builtin/fast-import.c:3010	die	Unknown mark: %s
+builtin/fast-import.c:3014	die	Invalid dataref: %s
+builtin/fast-import.c:3016	die	Garbage after SHA1: %s
+builtin/fast-import.c:3034	die	object not found: %s
+builtin/fast-import.c:3048	die	Not a tree-ish: %s
+builtin/fast-import.c:3059	die	Can't load object %s
+builtin/fast-import.c:3066	die	Invalid SHA1 in tag: %s
+builtin/fast-import.c:3071	die	Invalid SHA1 in commit: %s
+builtin/fast-import.c:3106	die	Missing from marks for submodule '%s'
+builtin/fast-import.c:3108	die	Missing to marks for submodule '%s'
+builtin/fast-import.c:3122	die	Unknown mark: %s
+builtin/fast-import.c:3126	die	Invalid dataref: %s
+builtin/fast-import.c:3129	die	Missing space after tree-ish: %s
+builtin/fast-import.c:3172	die	Not in a commit: %s
+builtin/fast-import.c:3187	die	Invalid path: %s
+builtin/fast-import.c:3189	die	Garbage after path in: %s
+builtin/fast-import.c:3243	die	Expected 'mark' command, got %s
+builtin/fast-import.c:3248	die	Expected 'to' command, got %s
+builtin/fast-import.c:3266	die	Only one import-marks command allowed per stream
+builtin/fast-import.c:3289	die	unknown --date-format argument %s
+builtin/fast-import.c:3297	die	%s: argument must be a non-negative integer
+builtin/fast-import.c:3305	die	--depth cannot exceed %u
+builtin/fast-import.c:3322	die	--cat-blob-fd cannot exceed %d
+builtin/fast-import.c:3342	die	Expected format name:filename for submodule rewrite option
+builtin/fast-import.c:3350	die_errno	cannot read '%s'
+builtin/fast-import.c:3399	die	feature '%s' forbidden in input without --allow-unsafe-features
+builtin/fast-import.c:3448	die	Got feature command '%s' after data command
+builtin/fast-import.c:3453	die	This version of fast-import does not support feature %s.
+builtin/fast-import.c:3459	die	Got option command '%s' after data command
+builtin/fast-import.c:3464	die	This version of fast-import does not support option: %s
+builtin/fast-import.c:3508	die	unknown option %s
+builtin/fast-import.c:3521	die	unknown option --%s
+builtin/fast-import.c:3608	die	Unsupported command: %s
+builtin/fast-import.c:3619	die	stream ends early
+builtin/fetch.c:150	die	fetch.parallel cannot be negative
+builtin/fetch.c:164	die	invalid value for '%s': '%s'
+builtin/fetch.c:543	die	--refmap option is only meaningful with command-line refspec(s)
+builtin/fetch.c:574	die	couldn't find remote ref HEAD
+builtin/fetch.c:902	die	object %s not found
+builtin/fetch.c:1420	die	refusing to fetch into branch '%s' checked out at '%s'
+builtin/fetch.c:1440	die	option "%s" value "%s" is not valid for %s
+builtin/fetch.c:1469	die	%s is not a valid object
+builtin/fetch.c:1471	die	the object %s does not exist
+builtin/fetch.c:2050	die	no remote repository specified; please specify either a URL or a\nremote name from which new revisions should be fetched
+builtin/fetch.c:2086	die	you need to specify a tag name
+builtin/fetch.c:2266	die	options '%s' and '%s' cannot be used together
+builtin/fetch.c:2293	die	options '%s' and '%s' cannot be used together
+builtin/fetch.c:2301	die	--negotiate-only needs one or more --negotiation-tip=*
+builtin/fetch.c:2305	die	negative depth in --deepen is not supported
+builtin/fetch.c:2307	die	options '%s' and '%s' cannot be used together
+builtin/fetch.c:2312	die	options '%s' and '%s' cannot be used together
+builtin/fetch.c:2314	die	--unshallow on a complete repository does not make sense
+builtin/fetch.c:2321	die	depth %s is not a positive number
+builtin/fetch.c:2338	die	fetch --all does not take a repository argument
+builtin/fetch.c:2340	die	fetch --all does not make sense with refspecs
+builtin/fetch.c:2353	die	no such remote or remote group: %s
+builtin/fetch.c:2361	die	fetching a group and specifying refspecs does not make sense
+builtin/fetch.c:2378	die	must supply remote when using --negotiate-only
+builtin/fetch.c:2404	die	--filter can only be used with the remote configured in extensions.partialclone
+builtin/fetch.c:2408	die	--atomic can only be used when fetching from one remote
+builtin/fetch.c:2412	die	--stdin can only be used when fetching from one remote
+builtin/fmt-merge-msg.c:50	die_errno	cannot open '%s'
+builtin/fmt-merge-msg.c:54	die_errno	could not read input file
+builtin/for-each-ref.c:90	die	unknown arguments supplied with --stdin
+builtin/for-each-ref.c:115	die	%s
+builtin/for-each-repo.c:49	die	missing --config=<config>
+builtin/fsck.c:341	die_errno	could not write '%s'
+builtin/fsck.c:345	die_errno	could not finish '%s'
+builtin/fsmonitor--daemon.c:1394	die_errno	could not cd home '%s'
+builtin/fsmonitor--daemon.c:1427	die	fsmonitor--daemon is already running '%s'
+builtin/fsmonitor--daemon.c:1483	die	fsmonitor--daemon is already running '%s'
+builtin/fsmonitor--daemon.c:1550	die	invalid 'ipc-threads' value (%d)
+builtin/fsmonitor--daemon.c:1566	die	%s
+builtin/fsmonitor--daemon.c:1582	die	Unhandled subcommand '%s'
+builtin/fsmonitor--daemon.c:1595	die	fsmonitor--daemon not supported on this platform
+builtin/gc.c:142	die	failed to parse '%s' value '%s'
+builtin/gc.c:562	die	failed to run %s	[via FAILED_RUN]
+builtin/gc.c:570	die	failed to run %s	[via FAILED_RUN]
+builtin/gc.c:618	die	failed to parse gc.logExpiry value %s
+builtin/gc.c:629	die	failed to parse prune expiry value %s
+builtin/gc.c:693	die	gc is already running on machine '%s' pid % (use --force if not)
+builtin/gc.c:715	die	failed to run %s	[via FAILED_RUN]
+builtin/gc.c:730	die	failed to run %s	[via FAILED_RUN]
+builtin/gc.c:741	die	failed to run %s	[via FAILED_RUN]
+builtin/gc.c:747	die	failed to run %s	[via FAILED_RUN]
+builtin/gc.c:802	die	--no-schedule is not allowed
+builtin/gc.c:807	die	unrecognized --schedule argument '%s'
+builtin/gc.c:1484	die	use at most one of --auto and --schedule=<frequency>
+builtin/gc.c:1552	die	$HOME not set
+builtin/gc.c:1561	die	unable to add '%s' value of '%s'
+builtin/gc.c:1620	die	$HOME not set
+builtin/gc.c:1630	die	unable to unset '%s' value of '%s'
+builtin/gc.c:1633	die	repository '%s' is not registered
+builtin/gc.c:1766	die	failed to expand path '%s'
+builtin/gc.c:1793	die	failed to start launchctl
+builtin/gc.c:1831	die	failed to start launchctl
+builtin/gc.c:1908	die	failed to create directories for '%s'
+builtin/gc.c:1930	die_errno	could not write '%s'
+builtin/gc.c:1935	die	failed to bootstrap service %s
+builtin/gc.c:2025	die	failed to create temp xml file
+builtin/gc.c:2118	die	failed to start schtasks
+builtin/gc.c:2673	die	neither systemd timers nor crontab are available
+builtin/gc.c:2688	die	%s scheduler is not available
+builtin/gc.c:2749	die	failed to set up maintenance schedule
+builtin/get-tar-commit-id.c:33	die_errno	git get-tar-commit-id: read error
+builtin/get-tar-commit-id.c:35	die_errno	git get-tar-commit-id: EOF before reading tar header
+builtin/get-tar-commit-id.c:50	die_errno	git get-tar-commit-id: write error
+builtin/grep.c:249	die	grep: failed to create thread: %s
+builtin/grep.c:307	die	invalid number of threads specified (%d) for %s
+builtin/grep.c:529	die	unable to read tree (%s)
+builtin/grep.c:560	die	index file corrupt
+builtin/grep.c:670	die	unable to read tree (%s)
+builtin/grep.c:710	die	unable to read tree (%s)
+builtin/grep.c:725	die	unable to grep from object of type %s
+builtin/grep.c:751	die	invalid object '%s' given.
+builtin/grep.c:831	die_errno	cannot open '%s'
+builtin/grep.c:1093	die	no pattern given
+builtin/grep.c:1129	die	--no-index or --untracked cannot be used with revs
+builtin/grep.c:1137	die	unable to resolve revision: %s
+builtin/grep.c:1167	die	--untracked not supported with --recurse-submodules
+builtin/grep.c:1184	die	invalid number of threads specified (%d)
+builtin/grep.c:1218	die	--open-files-in-pager only works on the worktree
+builtin/grep.c:1251	die	--[no-]exclude-standard cannot be used for tracked contents
+builtin/grep.c:1259	die	both --cached and trees are given
+builtin/hash-object.c:53	die	Unable to add %s to databaseUnable to hash %s
+builtin/hash-object.c:78	die	line is badly quoted
+builtin/help.c:214	die	unrecognized help format '%s'
+builtin/help.c:503	die	no man viewer handled the request
+builtin/help.c:510	die	no info viewer handled the request
+builtin/help.c:527	die	'%s/%s.html': documentation file not found.
+builtin/help.c:585	die	bad alias.%s string: %s
+builtin/index-pack.c:231	die	object type mismatch at %s
+builtin/index-pack.c:251	die	did not receive expected object %s
+builtin/index-pack.c:254	die	object %s: expected type %s, found %s
+builtin/index-pack.c:304	die	cannot fill %d bytecannot fill %d bytes
+builtin/index-pack.c:314	die	early EOF
+builtin/index-pack.c:315	die_errno	read error on input
+builtin/index-pack.c:327	die	used more bytes than were available
+builtin/index-pack.c:334	die	pack too large for current definition of off_t
+builtin/index-pack.c:339	die	pack exceeds maximum allowed size (%s)
+builtin/index-pack.c:372	die	pack signature mismatch
+builtin/index-pack.c:374	die	pack version % unsupported
+builtin/index-pack.c:390	die	pack has bad object at offset %: %s
+builtin/index-pack.c:591	die_errno	cannot pread pack file
+builtin/index-pack.c:593	die	premature end of pack file, % byte missingpremature end of pack file, % bytes missing
+builtin/index-pack.c:619	die	serious inflate inconsistency
+builtin/index-pack.c:764	die	SHA1 COLLISION FOUND WITH %s !
+builtin/index-pack.c:767	die	unable to read %s
+builtin/index-pack.c:770	die	SHA1 COLLISION FOUND WITH %s !
+builtin/index-pack.c:794	die	SHA1 COLLISION FOUND WITH %s !
+builtin/index-pack.c:832	die	cannot read existing object info %s
+builtin/index-pack.c:834	die	SHA1 COLLISION FOUND WITH %s !
+builtin/index-pack.c:841	die	cannot read existing object %s
+builtin/index-pack.c:844	die	SHA1 COLLISION FOUND WITH %s !
+builtin/index-pack.c:855	die	invalid blob object %s
+builtin/index-pack.c:858	die	fsck error in packed object
+builtin/index-pack.c:874	die	invalid %s
+builtin/index-pack.c:877	die	fsck error in packed object
+builtin/index-pack.c:879	die	Not all child objects of %s are reachable
+builtin/index-pack.c:1060	die	REF_DELTA at offset % already resolved (duplicate base %s?)
+builtin/index-pack.c:1210	die	pack is corrupted (SHA1 mismatch)
+builtin/index-pack.c:1215	die_errno	cannot fstat packfile
+builtin/index-pack.c:1218	die	pack has junk at the end
+builtin/index-pack.c:1230	die	confusion beyond insanity in parse_pack_objects()
+builtin/index-pack.c:1264	die	unable to create thread: %s
+builtin/index-pack.c:1297	die	confusion beyond insanity
+builtin/index-pack.c:1315	die	Unexpected tail checksum for %s (disk corruption?)
+builtin/index-pack.c:1319	die	pack has %d unresolved deltapack has %d unresolved deltas
+builtin/index-pack.c:1343	die	unable to deflate appended object (%d)
+builtin/index-pack.c:1439	die	local object %s is corrupt
+builtin/index-pack.c:1461	die	packfile name '%s' does not end with '.%s'
+builtin/index-pack.c:1485	die_errno	cannot write %s file '%s'
+builtin/index-pack.c:1493	die_errno	cannot close written %s file '%s'
+builtin/index-pack.c:1510	die	unable to rename temporary '*.%s' file to '%s'
+builtin/index-pack.c:1535	die_errno	error while closing pack file
+builtin/index-pack.c:1595	die	bad pack.indexVersion=%
+builtin/index-pack.c:1601	die	invalid number of threads specified (%d)
+builtin/index-pack.c:1665	die	Cannot open existing pack file '%s'
+builtin/index-pack.c:1667	die	Cannot open existing pack idx file for '%s'
+builtin/index-pack.c:1766	die	Cannot come back to cwd
+builtin/index-pack.c:1820	die	bad %s
+builtin/index-pack.c:1823	die	bad %s
+builtin/index-pack.c:1843	die	bad %s
+builtin/index-pack.c:1847	die	bad %s
+builtin/index-pack.c:1853	die	unknown hash algorithm '%s'
+builtin/index-pack.c:1872	die	the option '%s' requires '%s'
+builtin/index-pack.c:1874	die	--stdin requires a git repository
+builtin/index-pack.c:1876	die	options '%s' and '%s' cannot be used together
+builtin/index-pack.c:1891	die	--verify with no packfile name given
+builtin/index-pack.c:1957	die	fsck error in pack objects
+builtin/init-db.c:104	die	options '%s' and '%s' cannot be used together
+builtin/init-db.c:135	die_errno	cannot mkdir %s
+builtin/init-db.c:140	die_errno	cannot mkdir %s
+builtin/init-db.c:144	die_errno	cannot chdir to %s
+builtin/init-db.c:158	die	unknown hash algorithm '%s'
+builtin/init-db.c:171	die	%s (or --work-tree=<directory>) not allowed without specifying %s (or --git-dir=<directory>)
+builtin/init-db.c:199	die_errno	cannot chdir to %s
+builtin/init-db.c:223	die_errno	Cannot access work tree '%s'
+builtin/init-db.c:228	die	--separate-git-dir incompatible with bare repository
+builtin/interpret-trailers.c:138	die	no input file given for in-place editing
+builtin/log.c:143	die	invalid --decorate option: %s
+builtin/log.c:286	die	unrecognized argument: %s
+builtin/log.c:289	die	-L<range>:<file> cannot be used with pathspec
+builtin/log.c:502	die	unable to create temporary object directory
+builtin/log.c:510	die	revision walk setup failed
+builtin/log.c:670	die	not a valid object name %s
+builtin/log.c:679	die	git show %s: bad file
+builtin/log.c:979	die	%s: invalid cover from description mode
+builtin/log.c:987	die	format.headers without value
+builtin/log.c:1156	die	need exactly one range
+builtin/log.c:1166	die	not a range
+builtin/log.c:1178	die	revision walk setup failed
+builtin/log.c:1261	die_errno	unable to read branch description file '%s'
+builtin/log.c:1342	die	cover letter needs email format
+builtin/log.c:1348	die	failed to create cover-letter file
+builtin/log.c:1438	die	insane in-reply-to: %s
+builtin/log.c:1520	die	two output directories?
+builtin/log.c:1654	die	unknown commit %s
+builtin/log.c:1665	die	failed to resolve '%s' as a valid ref
+builtin/log.c:1676	die	could not find exact merge base
+builtin/log.c:1686	die	failed to get upstream, if you want to record base commit automatically,\nplease use git branch --set-upstream-to to track a remote branch.\nOr you could specify base commit by --base=<base-commit-id> manually
+builtin/log.c:1711	die	failed to find exact merge base
+builtin/log.c:1728	die	base commit should be the ancestor of revision list
+builtin/log.c:1738	die	base commit shouldn't be in revision list
+builtin/log.c:1785	die	revision walk setup failed
+builtin/log.c:1796	die	cannot get patch id
+builtin/log.c:1859	die	failed to infer range-diff origin of current series
+builtin/log.c:2088	die	invalid ident line: %s
+builtin/log.c:2103	die	options '%s' and '%s' cannot be used together
+builtin/log.c:2105	die	options '%s' and '%s' cannot be used together
+builtin/log.c:2110	die	unrecognized argument: %s
+builtin/log.c:2113	die	--name-only does not make sense
+builtin/log.c:2115	die	--name-status does not make sense
+builtin/log.c:2117	die	--check does not make sense
+builtin/log.c:2119	die	--remerge-diff does not make sense
+builtin/log.c:2170	die	could not create leading directories of '%s'
+builtin/log.c:2175	die_errno	could not create directory '%s'
+builtin/log.c:2229	die	revision walk setup failed
+builtin/log.c:2262	die	--interdiff requires --cover-letter or single patch
+builtin/log.c:2273	die	the option '%s' requires '%s'
+builtin/log.c:2277	die	--range-diff requires --cover-letter or single patch
+builtin/log.c:2297	die_errno	unable to read signature file '%s'
+builtin/log.c:2379	die	failed to create output files
+builtin/log.c:2509	die	unknown commit %s
+builtin/log.c:2511	die	unknown commit %s
+builtin/log.c:2523	die	unknown commit %s
+builtin/log.c:2527	die	revision walk setup failed
+builtin/ls-files.c:156	die	git ls-files: internal error - directory entry not superset of prefix
+builtin/ls-files.c:242	die	index file corrupt
+builtin/ls-files.c:255	die	could not get object info about '%s'
+builtin/ls-files.c:282	die	bad ls-files format: element '%s' does not start with '('
+builtin/ls-files.c:285	die	bad ls-files format: element '%s' does not end in ')'
+builtin/ls-files.c:315	die	bad ls-files format: %%%.*s
+builtin/ls-files.c:328	die	git ls-files: internal error - cache entry not superset of prefix
+builtin/ls-files.c:665	die	index file corrupt
+builtin/ls-files.c:709	die	ls-files --recurse-submodules unsupported mode
+builtin/ls-files.c:712	die	ls-files --recurse-submodules does not support --error-unmatch
+builtin/ls-files.c:740	die	ls-files -i must be used with either -o or -c
+builtin/ls-files.c:743	die	ls-files --ignored needs some exclude pattern
+builtin/ls-files.c:756	die	options '%s' and '%s' cannot be used together
+builtin/ls-remote.c:109	die	bad repository '%s'
+builtin/ls-remote.c:110	die	No remote configured to list refs from.
+builtin/ls-remote.c:113	die	remote %s has no configured URL
+builtin/ls-tree.c:31	die	could not get object info about '%s'
+builtin/ls-tree.c:113	die	bad ls-tree format: element '%s' does not start with '('
+builtin/ls-tree.c:116	die	bad ls-tree format: element '%s' does not end in ')'
+builtin/ls-tree.c:140	die	bad ls-tree format: %%%.*s
+builtin/ls-tree.c:412	die	Not a valid object name %s
+builtin/ls-tree.c:429	die	not a tree object
+builtin/mailsplit.c:95	die_errno	cannot write output
+builtin/mailsplit.c:102	die_errno	cannot read mbox
+builtin/mailsplit.c:309	die	unknown option: %s
+builtin/merge-base.c:49	die	Not a valid object name %s
+builtin/merge-base.c:52	die	Not a valid commit name %s
+builtin/merge-base.c:108	die	--is-ancestor takes exactly two commits
+builtin/merge-base.c:125	die	Not a valid object name: '%s'
+builtin/merge-base.c:166	die	options '%s' and '%s' cannot be used together
+builtin/merge-base.c:172	die	options '%s' and '%s' cannot be used together
+builtin/merge-index.c:22	die	git merge-index: %s not in the cache
+builtin/merge-index.c:37	die	git merge-index: %s not in the cache
+builtin/merge-index.c:45	die	merge program failed
+builtin/merge-index.c:115	die	git merge-index: unknown option %s
+builtin/merge-index.c:120	die	merge program failed
+builtin/merge-ours.c:29	die_errno	read_cache failed
+builtin/merge-recursive.c:51	die	unknown option %s
+builtin/merge-recursive.c:57	die	could not parse object '%s'
+builtin/merge-recursive.c:69	die	not handling anything other than two heads merge.
+builtin/merge-recursive.c:78	die	could not resolve ref '%s'
+builtin/merge-recursive.c:80	die	could not resolve ref '%s'
+builtin/merge-tree.c:141	die	unable to generate diff
+builtin/merge-tree.c:379	die	unknown rev %s
+builtin/merge-tree.c:382	die	%s is not a tree
+builtin/merge-tree.c:454	die	could not lookup commit '%s'
+builtin/merge-tree.c:469	die	refusing to merge unrelated histories
+builtin/merge-tree.c:475	die	failure to merge
+builtin/merge-tree.c:568	die	--trivial-merge is incompatible with all other options
+builtin/merge-tree.c:571	die	unknown strategy option: -X%s
+builtin/merge-tree.c:578	die	--trivial-merge is incompatible with all other options
+builtin/merge-tree.c:580	die	--merge-base is incompatible with --stdin
+builtin/merge-tree.c:589	die	malformed input line: '%s'.
+builtin/merge-tree.c:605	die	malformed input line: '%s'.
+builtin/merge-tree.c:609	die	merging cannot continue; got unclean result of %d
+builtin/merge-tree.c:643	die	--trivial-merge is incompatible with all other options
+builtin/merge.c:318	die	could not run stash.
+builtin/merge.c:323	die	stash failed
+builtin/merge.c:328	die	not a valid object: %s
+builtin/merge.c:344	die	read-tree failed
+builtin/merge.c:356	die	read-tree failed
+builtin/merge.c:382	die	could not read index
+builtin/merge.c:418	die	revision walk setup failed
+builtin/merge.c:504	die	'%s' does not point to a commit
+builtin/merge.c:592	die	Bad branch.%s.mergeoptions string: %s
+builtin/merge.c:695	die	git write-tree failed to write a tree
+builtin/merge.c:732	die	unknown strategy option: -X%s
+builtin/merge.c:754	die	unable to write %s
+builtin/merge.c:806	die_errno	Could not read from '%s'
+builtin/merge.c:915	die	failed to write commit object
+builtin/merge.c:940	die	failed to write commit object
+builtin/merge.c:1010	die	No current branch.
+builtin/merge.c:1012	die	No remote for the current branch.
+builtin/merge.c:1014	die	No default upstream defined for the current branch.
+builtin/merge.c:1019	die	No remote-tracking branch for %s from %s
+builtin/merge.c:1076	die	Bad value '%s' in environment '%s'
+builtin/merge.c:1149	die_errno	could not read '%s'
+builtin/merge.c:1151	die_errno	could not close '%s'
+builtin/merge.c:1178	die	not something we can merge in %s: %s
+builtin/merge.c:1329	die	There is no merge to abort (MERGE_HEAD missing).
+builtin/merge.c:1364	die	There is no merge in progress (MERGE_HEAD missing).
+builtin/merge.c:1380	die	You have not concluded your merge (MERGE_HEAD exists).\nPlease, commit your changes before you merge.
+builtin/merge.c:1383	die	You have not concluded your merge (MERGE_HEAD exists).
+builtin/merge.c:1387	die	You have not concluded your cherry-pick (CHERRY_PICK_HEAD exists).\nPlease, commit your changes before you merge.
+builtin/merge.c:1390	die	You have not concluded your cherry-pick (CHERRY_PICK_HEAD exists).
+builtin/merge.c:1404	die	options '%s' and '%s' cannot be used together
+builtin/merge.c:1406	die	options '%s' and '%s' cannot be used together
+builtin/merge.c:1422	die	No commit specified and merge.defaultToUpstream not set.
+builtin/merge.c:1439	die	Squash commit into empty head not supported yet
+builtin/merge.c:1441	die	Non-fast-forward commit does not make sense into an empty head
+builtin/merge.c:1446	die	%s - not something we can merge
+builtin/merge.c:1448	die	Can merge only exactly one commit into empty head
+builtin/merge.c:1536	die	refusing to merge unrelated histories
+builtin/mktag.c:61	die	could not read tagged object '%s'
+builtin/mktag.c:64	die	object '%s' tagged as '%s', but is a '%s' type
+builtin/mktag.c:93	die_errno	could not read from stdin
+builtin/mktag.c:102	die	tag on stdin did not pass our strict fsck check
+builtin/mktag.c:105	die	tag on stdin did not refer to a valid object
+builtin/mktag.c:108	die	unable to write tag file
+builtin/mktree.c:28	die	path %s contains slash
+builtin/mktree.c:91	die	input format error: %s
+builtin/mktree.c:96	die	input format error: %s
+builtin/mktree.c:109	die	invalid quoting
+builtin/mktree.c:119	die	entry '%s' object type (%s) doesn't match mode type (%s)
+builtin/mktree.c:135	die	entry '%s' object %s is unavailable
+builtin/mktree.c:144	die	entry '%s' object %s is a %s but specified type was (%s)
+builtin/mktree.c:183	die	input format error: (blank line only valid in batch mode)
+builtin/mv.c:100	die	Directory %s is in index and no submodule?
+builtin/mv.c:102	die	Please stage your changes to .gitmodules or stash them to proceed
+builtin/mv.c:120	die	%.*s is in index
+builtin/mv.c:203	die	index file corrupt
+builtin/mv.c:232	die	destination '%s' is not a directory
+builtin/mv.c:427	die	%s, source=%s, destination=%s
+builtin/mv.c:466	die_errno	renaming '%s' failed
+builtin/mv.c:508	die	cannot checkout %s
+builtin/mv.c:567	die	Unable to write new index file
+builtin/name-rev.c:504	die	cannot describe '%s'
+builtin/notes.c:179	die	unable to start 'show' for object '%s'
+builtin/notes.c:183	die_errno	could not read 'show' output
+builtin/notes.c:191	die	failed to finish 'show' for object '%s'
+builtin/notes.c:225	die	please supply the note contents using either -m or -F option
+builtin/notes.c:300	die_errno	cannot read '%s'
+builtin/notes.c:302	die_errno	could not open or read '%s'
+builtin/notes.c:323	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:325	die	failed to read object '%s'.
+builtin/notes.c:330	die	cannot read note data from non-blob object '%s'.
+builtin/notes.c:385	die	malformed input line: '%s'.
+builtin/notes.c:389	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:391	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:432	die	refusing to %s notes in %s (outside of refs/notes/)
+builtin/notes.c:459	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:525	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:613	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:618	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:707	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:772	die	failed to resolve '%s' as a valid ref.
+builtin/notes.c:822	die	failed to read ref NOTES_MERGE_PARTIAL
+builtin/notes.c:824	die	could not find commit from NOTES_MERGE_PARTIAL.
+builtin/notes.c:826	die	could not parse commit from NOTES_MERGE_PARTIAL.
+builtin/notes.c:839	die	failed to resolve NOTES_MERGE_REF
+builtin/notes.c:842	die	failed to finalize notes merge
+builtin/notes.c:977	die	a notes merge into %s is already in-progress at %s
+builtin/notes.c:981	die	failed to store link to current notes ref (%s)
+builtin/pack-objects.c:299	die	unable to read %s
+builtin/pack-objects.c:304	die	unable to read %s
+builtin/pack-objects.c:360	die	unable to read %s
+builtin/pack-objects.c:373	die	deflate error (%d)
+builtin/pack-objects.c:376	die	deflate error (%d)
+builtin/pack-objects.c:468	die	unable to read %s
+builtin/pack-objects.c:582	die	write_reuse_object: could not locate %s, expected at offset % in pack %s
+builtin/pack-objects.c:766	die	pack too large for current definition of off_t
+builtin/pack-objects.c:953	die	ordered %u objects, expected %
+builtin/pack-objects.c:1048	die	expected object at offset % in pack %s
+builtin/pack-objects.c:1294	die	failed to write bitmap index
+builtin/pack-objects.c:1320	die	wrote % objects while expecting %
+builtin/pack-objects.c:2455	die	unable to get size of %s
+builtin/pack-objects.c:2470	die	unable to parse object header of %s
+builtin/pack-objects.c:2542	die	object %s cannot be read
+builtin/pack-objects.c:2545	die	object %s inconsistent object length (% vs %)
+builtin/pack-objects.c:2570	die	object %s cannot be read
+builtin/pack-objects.c:2574	die	object %s inconsistent object length (% vs %)
+builtin/pack-objects.c:2940	die	unable to create thread: %s
+builtin/pack-objects.c:3038	die	unable to pack objects reachable from tag %s
+builtin/pack-objects.c:3106	die	unable to get type of object %s
+builtin/pack-objects.c:3131	die	inconsistency with delta count
+builtin/pack-objects.c:3184	die	invalid number of threads specified (%d)
+builtin/pack-objects.c:3195	die	bad pack.indexVersion=%
+builtin/pack-objects.c:3219	die	value of uploadpack.blobpackfileuri must be of the form '<object-hash> <pack-hash> <uri>' (got '%s')
+builtin/pack-objects.c:3222	die	object already configured in another uploadpack.blobpackfileuri (got '%s')
+builtin/pack-objects.c:3259	die	could not get type of object %s in pack %s
+builtin/pack-objects.c:3389	die	could not find pack '%s'
+builtin/pack-objects.c:3391	die	packfile %s cannot be accessed
+builtin/pack-objects.c:3402	die	could not find pack '%s'
+builtin/pack-objects.c:3422	die	revision walk setup failed
+builtin/pack-objects.c:3526	die	could not find pack '%s'
+builtin/pack-objects.c:3569	die	unable to add cruft objects
+builtin/pack-objects.c:3580	die	revision walk setup failed
+builtin/pack-objects.c:3661	die_errno	fgets
+builtin/pack-objects.c:3667	die	expected edge object ID, got garbage:\n %s
+builtin/pack-objects.c:3673	die	expected object ID, got garbage:\n %s
+builtin/pack-objects.c:3767	die	invalid value for '%s': '%s'
+builtin/pack-objects.c:3787	die	could not load cruft pack .mtimes
+builtin/pack-objects.c:3809	die	cannot open pack index
+builtin/pack-objects.c:3908	die	cannot open pack index
+builtin/pack-objects.c:3916	die	unable to force loose object
+builtin/pack-objects.c:4040	die	not an object name '%s'
+builtin/pack-objects.c:4045	die	not a rev '%s'
+builtin/pack-objects.c:4048	die	bad revision '%s'
+builtin/pack-objects.c:4063	die	revision walk setup failed
+builtin/pack-objects.c:4076	die	unable to add recent objects
+builtin/pack-objects.c:4078	die	revision walk setup failed
+builtin/pack-objects.c:4144	die	unsupported index version %s
+builtin/pack-objects.c:4148	die	bad index version '%s'
+builtin/pack-objects.c:4381	die	bad pack compression level %d
+builtin/pack-objects.c:4391	die	--max-pack-size cannot be used to build a pack for transfer
+builtin/pack-objects.c:4398	die	--thin cannot be used to build an indexable pack
+builtin/pack-objects.c:4401	die	options '%s' and '%s' cannot be used together
+builtin/pack-objects.c:4406	die	cannot use --filter with --stdin-packs
+builtin/pack-objects.c:4409	die	cannot use internal rev list with --stdin-packs
+builtin/pack-objects.c:4413	die	cannot use internal rev list with --cruft
+builtin/pack-objects.c:4415	die	cannot use --stdin-packs with --cruft
+builtin/pack-redundant.c:542	die	Bad pack filename: %s
+builtin/pack-redundant.c:549	die	Filename %s not found in packed_git
+builtin/pack-redundant.c:608	die	refusing to run without --i-still-use-this
+builtin/pack-redundant.c:618	die	Zero packs found!
+builtin/pack-redundant.c:631	die	Bad object ID on stdin: %s
+builtin/prune.c:174	die	cannot prune in a precious-objects repo
+builtin/prune.c:186	die	unrecognized argument: %s
+builtin/pull.c:51	die	invalid value for '%s': '%s'
+builtin/pull.c:328	die	invalid value for '%s': '%s'
+builtin/pull.c:601	die	unable to access commit %s
+builtin/pull.c:1048	die	Updating an unborn branch with changes added to the index.
+builtin/pull.c:1084	die	Cannot fast-forward your working tree.\nAfter making sure that you saved anything precious from\n$ git diff %s\noutput, run\n$ git reset --hard\nto recover.
+builtin/pull.c:1099	die	Cannot merge multiple branches into empty head.
+builtin/pull.c:1105	die	Cannot rebase onto multiple branches.
+builtin/pull.c:1107	die	Cannot fast-forward to multiple branches.
+builtin/pull.c:1122	die	Need to specify how to reconcile divergent branches.
+builtin/pull.c:1134	die	cannot rebase with locally recorded submodule modifications
+builtin/push.c:110	die	tag shorthand without <tag>
+builtin/push.c:118	die	--delete only accepts plain target ref names
+builtin/push.c:187	die	The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push %s HEAD:%s\n\nTo push to the branch of the same name on the remote, use\n\n    git push %s HEAD\n%s%s
+builtin/push.c:225	die	The current branch %s has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream %s %s\n%s
+builtin/push.c:236	die	The current branch %s has multiple upstream branches, refusing to push.
+builtin/push.c:254	die	You didn't specify any refspecs to push, and push.default is "nothing".
+builtin/push.c:263	die	You are not currently on a branch.\nTo push the history leading to the current (detached HEAD)\nstate now, use\n\n    git push %s HEAD:<name-of-remote-branch>\n	[via _(message_detached_head_die)]
+builtin/push.c:280	die	You are pushing to remote '%s', which is not the upstream of\nyour current branch '%s', without telling me what to push\nto update which remote branch.
+builtin/push.c:394	die	underlying transport does not support --%s option
+builtin/push.c:643	die	options '%s' and '%s' cannot be used together
+builtin/push.c:645	die	--delete doesn't make sense without any refs
+builtin/push.c:665	die	bad repository '%s'
+builtin/push.c:666	die	No configured push destination.\nEither specify the URL from the command-line or configure a remote repository using\n\n    git remote add <name> <url>\n\nand then push using the remote name\n\n    git push <name>\n
+builtin/push.c:681	die	options '%s' and '%s' cannot be used together
+builtin/push.c:683	die	--all can't be combined with refspecs
+builtin/push.c:687	die	options '%s' and '%s' cannot be used together
+builtin/push.c:689	die	--mirror can't be combined with refspecs
+builtin/push.c:692	die	options '%s' and '%s' cannot be used together
+builtin/push.c:699	die	push options must not have new line characters
+builtin/read-tree.c:37	die	I cannot read more than %d trees
+builtin/read-tree.c:70	die	--exclude-per-directory is meaningless unless -u
+builtin/read-tree.c:72	die	--exclude-per-directory argument must be .gitignore
+builtin/read-tree.c:174	die	Which one? -m, --reset, or --prefix?
+builtin/read-tree.c:178	die	Invalid prefix, prefix cannot start with '/'
+builtin/read-tree.c:199	die	You need to resolve your current index first
+builtin/read-tree.c:208	die	Not a valid object name %s
+builtin/read-tree.c:210	die	failed to unpack tree object %s
+builtin/read-tree.c:216	die	passing trees as arguments contradicts --empty
+builtin/read-tree.c:219	die	-u and -i at the same time makes no sense
+builtin/read-tree.c:221	die	%s is meaningless without -m, --reset, or --prefix
+builtin/read-tree.c:235	die	you must specify at least one tree to merge
+builtin/read-tree.c:287	die	unable to write new index file
+builtin/rebase.c:342	die	a base commit must be provided with --upstream or --onto
+builtin/rebase.c:388	die	%s requires the merge backend
+builtin/rebase.c:745	die	Nothing to do
+builtin/rebase.c:758	die	Unknown rebase-merges mode: %s
+builtin/rebase.c:919	die	apply options and merge options cannot be used together
+builtin/rebase.c:935	die	apply options and merge options cannot be used together
+builtin/rebase.c:952	die	apply options and merge options cannot be used together
+builtin/rebase.c:969	die	unrecognized empty type '%s'; valid values are "drop", "keep", and "ask".
+builtin/rebase.c:1209	die	It looks like 'git am' is in progress. Cannot rebase.
+builtin/rebase.c:1218	die	`rebase --preserve-merges` (-p) is no longer supported.\nUse `git rebase --abort` to terminate current rebase.\nOr downgrade to v2.33, or earlier, to complete the rebase.
+builtin/rebase.c:1240	die	--preserve-merges was replaced by --rebase-merges\nNote: Your `pull.rebase` configuration may also be set to 'preserve',\nwhich is no longer supported; use 'merges' instead
+builtin/rebase.c:1255	die	options '%s' and '%s' cannot be used together
+builtin/rebase.c:1257	die	options '%s' and '%s' cannot be used together
+builtin/rebase.c:1266	die	options '%s' and '%s' cannot be used together
+builtin/rebase.c:1269	die	No rebase in progress?
+builtin/rebase.c:1272	die	The --edit-todo action can only be used during interactive rebase.
+builtin/rebase.c:1296	die	Cannot read HEAD
+builtin/rebase.c:1300	die	could not read index
+builtin/rebase.c:1323	die	could not discard worktree changes
+builtin/rebase.c:1348	die	could not move back to %s
+builtin/rebase.c:1394	die	It seems that there is already a %s directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\t%s\nIf that is not the case, please\n\t%s\nand run me again.  I am stopping in case you still have something\nvaluable there.\n
+builtin/rebase.c:1423	die	switch `C' expects a numerical value
+builtin/rebase.c:1428	die	Invalid whitespace option: '%s'
+builtin/rebase.c:1509	die	apply options and merge options cannot be used together
+builtin/rebase.c:1512	die	apply options are incompatible with rebase.autoSquash.  Consider adding --no-autosquash
+builtin/rebase.c:1514	die	apply options are incompatible with rebase.rebaseMerges.  Consider adding --no-rebase-merges
+builtin/rebase.c:1516	die	apply options are incompatible with rebase.updateRefs.  Consider adding --no-update-refs
+builtin/rebase.c:1543	die	Unknown rebase backend: %s
+builtin/rebase.c:1572	die	--reschedule-failed-exec requires --exec or --interactive
+builtin/rebase.c:1603	die	invalid upstream '%s'
+builtin/rebase.c:1609	die	Could not create new root commit
+builtin/rebase.c:1653	die	no such branch/commit '%s'
+builtin/rebase.c:1660	die	No such ref: %s
+builtin/rebase.c:1672	die	Could not resolve HEAD to a commit
+builtin/rebase.c:1688	die	'%s': need exactly one merge base with branch
+builtin/rebase.c:1691	die	'%s': need exactly one merge base
+builtin/rebase.c:1700	die	Does not point to a valid commit '%s'
+builtin/rebase.c:1713	die	could not read index
+builtin/rebase.c:1773	die	The pre-rebase hook refused to rebase.
+builtin/rebase.c:1819	die	Could not detach HEAD
+builtin/receive-pack.c:2035	die	protocol error: expected old/new/ref, got '%s'
+builtin/receive-pack.c:2062	die	protocol error: got both push certificate and unsigned commands
+builtin/receive-pack.c:2066	die	malformed push certificate %.*s
+builtin/receive-pack.c:2092	die	protocol error: expected shallow sha, got '%s'
+builtin/receive-pack.c:2124	die	error: unsupported object format '%s'
+builtin/receive-pack.c:2145	die	protocol error: got an unexpected packet
+builtin/receive-pack.c:2524	die	'%s' does not appear to be a git repository
+builtin/reflog.c:206	die	invalid timestamp '%s' given to '--%s'
+builtin/reflog.c:222	die	invalid timestamp '%s' given to '--%s'
+builtin/reflog.c:408	die	invalid ref format: %s
+builtin/remote-ext.c:62	die	Bad remote-ext placeholder '%%%c'.
+builtin/remote-ext.c:71	die	remote-ext command has incomplete placeholder
+builtin/remote-ext.c:151	die	Can't run specified command
+builtin/remote-ext.c:176	die	Command input error
+builtin/remote-fd.c:32	die	Input error
+builtin/remote-fd.c:48	die	Copying data between file descriptors failed
+builtin/remote-fd.c:51	die	Bad command: %s
+builtin/remote-fd.c:70	die	Bad URL syntax
+builtin/remote-fd.c:79	die	Bad URL syntax
+builtin/remote.c:190	die	specifying a master branch makes no sense with --mirror
+builtin/remote.c:192	die	specifying branches to track makes sense only with fetch mirrors
+builtin/remote.c:204	die	'%s' is not a valid remote name
+builtin/remote.c:373	die	Could not get fetch map for refspec %s
+builtin/remote.c:677	die	could not set '%s'
+builtin/remote.c:679	die	could not unset '%s'
+builtin/remote.c:734	die	'%s' is not a valid remote name
+builtin/remote.c:809	die	deleting '%s' failed
+builtin/remote.c:827	die	renaming '%s' failed
+builtin/remote.c:847	die	creating '%s' failed
+builtin/remote.c:902	die	could not unset '%s'
+builtin/remote.c:910	die	could not unset '%s'
+builtin/remote.c:1654	die	no URLs configured for remote '%s'
+builtin/remote.c:1692	die	--add --delete doesn't make sense
+builtin/remote.c:1733	die	Invalid old URL pattern: %s
+builtin/remote.c:1741	die	No such URL found: %s
+builtin/remote.c:1743	die	Will not delete all non-push URLs
+builtin/repack.c:315	die	could not start pack-objects to repack promisor objects
+builtin/repack.c:406	die	repack: Expecting full hex object ID lines only from pack-objects.
+builtin/repack.c:430	die	could not finish pack-objects to repack promisor objects
+builtin/repack.c:444	die	cannot open index for %s
+builtin/repack.c:534	die	pack %s too large to consider in geometric progression
+builtin/repack.c:568	die	pack %s too large to roll up
+builtin/repack.c:576	die	pack %s too large to roll up
+builtin/repack.c:582	die	pack %s too large to roll up
+builtin/repack.c:701	die	could not open tempfile %s for writing
+builtin/repack.c:719	die_errno	could not close refs snapshot tempfile
+builtin/repack.c:908	die	repack: Expecting full hex object ID lines only from pack-objects.
+builtin/repack.c:1108	die	pack prefix %s does not begin with objdir %s
+builtin/repack.c:1204	die	cannot delete packs in a precious-objects repo
+builtin/repack.c:1208	die	options '%s' and '%s' cannot be used together
+builtin/repack.c:1214	die	options '%s' and '%s' cannot be used together
+builtin/repack.c:1216	die	options '%s' and '%s' cannot be used together
+builtin/repack.c:1232	die	Incremental repacks are incompatible with bitmap indexes.  Use\n--no-write-bitmap-index or disable the pack.writeBitmaps configuration.	[via _(incremental_bitmap_conflict_error)]
+builtin/repack.c:1266	die	options '%s' and '%s' cannot be used together
+builtin/repack.c:1342	die	option '%s' can only be used along with '%s'
+builtin/repack.c:1469	die_errno	renaming pack to '%s' failed
+builtin/repack.c:1471	die	pack-objects did not write a '%s' file for pack %s-%s
+builtin/repack.c:1474	die_errno	could not unlink: %s
+builtin/rerere.c:112	die	unable to generate diff for '%s'
+builtin/reset.c:182	die	make_cache_entry failed for path '%s'
+builtin/reset.c:238	die	Cannot do a %s reset in the middle of a merge.
+builtin/reset.c:376	die	options '%s' and '%s' cannot be used together
+builtin/reset.c:379	die	'%s' and pathspec arguments cannot be used together
+builtin/reset.c:385	die	the option '%s' requires '%s'
+builtin/reset.c:396	die	Failed to resolve '%s' as a valid revision.
+builtin/reset.c:399	die	Could not parse object '%s'.
+builtin/reset.c:404	die	Failed to resolve '%s' as a valid tree.
+builtin/reset.c:407	die	Could not parse object '%s'.
+builtin/reset.c:413	die	options '%s' and '%s' cannot be used together
+builtin/reset.c:427	die	Cannot do %s reset with paths.
+builtin/reset.c:442	die	%s reset is not allowed in a bare repository
+builtin/reset.c:446	die	the option '%s' requires '%s'
+builtin/reset.c:452	die	index file corrupt
+builtin/reset.c:497	die	Could not reset index file to revision '%s'.
+builtin/reset.c:502	die	Could not write new index file.
+builtin/rev-list.c:99	die	unable to get disk usage of %s
+builtin/rev-list.c:113	die	missing %s object '%s'
+builtin/rev-list.c:127	die	unexpected missing %s object '%s'
+builtin/rev-list.c:562	die	options '%s' and '%s' cannot be used together
+builtin/rev-list.c:658	die	invalid value for '%s': '%s', the only allowed format is '%s'
+builtin/rev-list.c:698	die	rev-list does not support display of notes
+builtin/rev-list.c:703	die	marked counting and '%s' cannot be used together
+builtin/rev-list.c:724	die	revision walk setup failed
+builtin/rev-parse.c:454	die	premature end of input
+builtin/rev-parse.c:458	die	no usage string given before the `--' separator
+builtin/rev-parse.c:499	die	missing opt-spec before option flags
+builtin/rev-parse.c:568	die	Needed a single revision
+builtin/rev-parse.c:732	die	--resolve-git-dir requires an argument
+builtin/rev-parse.c:735	die	not a gitdir '%s'
+builtin/rev-parse.c:762	die	--git-path requires an argument
+builtin/rev-parse.c:772	die	-n requires an argument
+builtin/rev-parse.c:786	die	--path-format requires an argument
+builtin/rev-parse.c:792	die	unknown argument to --path-format: %s
+builtin/rev-parse.c:799	die	--default requires an argument
+builtin/rev-parse.c:805	die	--prefix requires an argument
+builtin/rev-parse.c:874	die	unknown mode for --abbrev-ref: %s
+builtin/rev-parse.c:929	die	this operation must be run in a work tree
+builtin/rev-parse.c:1027	die	Could not read the index
+builtin/rev-parse.c:1057	die	unknown mode for --show-object-format: %s
+builtin/rev-parse.c:1095	die	bad revision '%s'
+builtin/revert.c:81	die	%s: %s cannot be used with %s
+builtin/revert.c:239	die	revert failed
+builtin/revert.c:253	die	cherry-pick failed
+builtin/rm.c:283	die	'%s' and pathspec arguments cannot be used together
+builtin/rm.c:289	die	the option '%s' requires '%s'
+builtin/rm.c:293	die	No pathspec was given. Which files should I remove?
+builtin/rm.c:303	die	index file corrupt
+builtin/rm.c:326	die	please stage your changes to .gitmodules or stash them to proceed
+builtin/rm.c:345	die	pathspec '%s' did not match any files
+builtin/rm.c:348	die	not removing '%s' recursively without -r
+builtin/rm.c:396	die	git rm: unable to remove %s
+builtin/rm.c:420	die	could not remove '%s'
+builtin/rm.c:432	die_errno	git rm: '%s'
+builtin/rm.c:441	die	Unable to write new index file
+builtin/send-pack.c:266	die	Destination %s is not a uri for %s
+builtin/send-pack.c:291	die	support for protocol v2 not implemented yet
+builtin/shortlog.c:128	die	using multiple --group options with stdin is not supported
+builtin/shortlog.c:138	die	using %s with stdin is not supported
+builtin/shortlog.c:140	die	using %s with stdin is not supported
+builtin/shortlog.c:273	die	revision walk setup failed
+builtin/show-branch.c:559	die	bad sha1 reference %s
+builtin/show-branch.c:722	die	options '%s' and '%s' cannot be used together
+builtin/show-branch.c:727	die	options '%s' and '%s' cannot be used together
+builtin/show-branch.c:750	die	no branches given, and HEAD is not valid
+builtin/show-branch.c:753	die	--reflog option needs one branch name
+builtin/show-branch.c:756	die	only %d entry can be shown at one time.only %d entries can be shown at one time.
+builtin/show-branch.c:761	die	no such ref %s
+builtin/show-branch.c:847	die	cannot handle more than %d rev.cannot handle more than %d revs.
+builtin/show-branch.c:851	die	'%s' is not a valid ref.
+builtin/show-branch.c:854	die	cannot find commit %s (%s)
+builtin/show-index.c:34	die	Unknown hash algorithm
+builtin/show-index.c:41	die	unable to read header
+builtin/show-index.c:45	die	unknown index version
+builtin/show-index.c:47	die	unable to read index
+builtin/show-index.c:51	die	unable to read index
+builtin/show-index.c:57	die	corrupt index file
+builtin/show-index.c:65	die	unable to read entry %u/%u
+builtin/show-index.c:79	die	unable to read sha1 %u/%u
+builtin/show-index.c:84	die	unable to read crc %u/%u
+builtin/show-index.c:87	die	unable to read 32b offset %u/%u
+builtin/show-index.c:96	die	inconsistent 64b offset index
+builtin/show-index.c:98	die	unable to read 64b offset %u
+builtin/show-ref.c:39	die	git show-ref: bad ref %s (%s)
+builtin/show-ref.c:171	die	--verify requires a reference
+builtin/show-ref.c:181	die	'%s' - not a valid ref
+builtin/show-ref.c:234	die	--exists requires a reference
+builtin/show-ref.c:237	die	--exists requires exactly one reference
+builtin/show-ref.c:319	die	only one of '%s', '%s' or '%s' can be given
+builtin/sparse-checkout.c:66	die	this worktree is not sparse
+builtin/sparse-checkout.c:331	die	failed to create directory for sparse-checkout file
+builtin/sparse-checkout.c:418	die	failed to modify sparse-index config
+builtin/sparse-checkout.c:486	die	unable to create leading directories of %s
+builtin/sparse-checkout.c:490	die	failed to open '%s'
+builtin/sparse-checkout.c:542	die	could not normalize path %s
+builtin/sparse-checkout.c:571	die	unable to unquote C-style string '%s'
+builtin/sparse-checkout.c:627	die	unable to load existing sparse-checkout patterns
+builtin/sparse-checkout.c:631	die	existing sparse-checkout patterns do not use cone mode
+builtin/sparse-checkout.c:655	die	unable to load existing sparse-checkout patterns
+builtin/sparse-checkout.c:720	die	please run from the toplevel directory in non-cone mode
+builtin/sparse-checkout.c:725	die	specify directories rather than patterns (no leading slash)
+builtin/sparse-checkout.c:727	die	specify directories rather than patterns.  If your directory starts with a '!', pass --skip-checks
+builtin/sparse-checkout.c:729	die	specify directories rather than patterns.  If your directory really has any of '*?[]\' in it, pass --skip-checks
+builtin/sparse-checkout.c:745	die	'%s' is not a directory; to treat it as a directory anyway, rerun with --skip-checks
+builtin/sparse-checkout.c:774	die	no sparse-checkout to add to
+builtin/sparse-checkout.c:871	die	must be in a sparse-checkout to reapply sparsity patterns
+builtin/sparse-checkout.c:933	die	error while refreshing working directory
+builtin/sparse-checkout.c:964	die	unable to unquote C-style string '%s'
+builtin/sparse-checkout.c:1015	die	unable to load existing sparse-checkout patterns
+builtin/stash.c:169	die	'%s' is not a stash-like commit
+builtin/stash.c:488	die	Failed to move %s to %s\n
+builtin/stash.c:524	die	Unable to write index.
+builtin/stash.c:873	die	failed to parse tree
+builtin/stash.c:884	die	failed to unpack trees
+builtin/stash.c:1764	die	subcommand wasn't specified; 'push' can't be assumed due to unexpected token '%s'
+builtin/stash.c:1774	die	options '%s' and '%s' cannot be used together
+builtin/stash.c:1777	die	options '%s' and '%s' cannot be used together
+builtin/stash.c:1780	die	'%s' and pathspec arguments cannot be used together
+builtin/stash.c:1786	die	the option '%s' requires '%s'
+builtin/stripspace.c:58	die_errno	could not read the input
+builtin/submodule--helper.c:209	die	index file corrupt
+builtin/submodule--helper.c:313	die	No url found for submodule path '%s' in .gitmodules
+builtin/submodule--helper.c:368	die	run_command returned non-zero status for %s\n.
+builtin/submodule--helper.c:390	die	run_command returned non-zero status while recursing in the nested submodules of %s\n.
+builtin/submodule--helper.c:469	die	No url found for submodule path '%s' in .gitmodules
+builtin/submodule--helper.c:492	die	No url found for submodule path '%s' in .gitmodules
+builtin/submodule--helper.c:507	die	Failed to register url for submodule path '%s'
+builtin/submodule--helper.c:529	die	Failed to register update mode for submodule path '%s'
+builtin/submodule--helper.c:639	die	no submodule mapping found in .gitmodules for path '%s'
+builtin/submodule--helper.c:685	die	could not resolve HEAD ref inside the submodule '%s'
+builtin/submodule--helper.c:712	die	failed to recurse into submodule '%s'
+builtin/submodule--helper.c:1200	die	could not fetch a revision for HEAD
+builtin/submodule--helper.c:1205	die	options '%s' and '%s' cannot be used together
+builtin/submodule--helper.c:1270	die	failed to register url for submodule path '%s'
+builtin/submodule--helper.c:1288	die	failed to update remote for submodule '%s'
+builtin/submodule--helper.c:1308	die	failed to recurse into submodule '%s'
+builtin/submodule--helper.c:1416	die	Submodule work tree '%s' contains local modifications; use '-f' to discard them
+builtin/submodule--helper.c:1502	die	Use '--all' if you really want to deinitialize all submodules
+builtin/submodule--helper.c:1577	die	could not get a repository handle for gitdir '%s'
+builtin/submodule--helper.c:1602	die	submodule '%s' cannot add alternate: %s
+builtin/submodule--helper.c:1641	die	Value '%s' for submodule.alternateErrorStrategy is not recognized
+builtin/submodule--helper.c:1648	die	Value '%s' for submodule.alternateLocation is not recognized
+builtin/submodule--helper.c:1704	die	refusing to create/use '%s' in another submodule's git dir
+builtin/submodule--helper.c:1710	die	directory not empty: '%s'
+builtin/submodule--helper.c:1713	die	could not create directory '%s'
+builtin/submodule--helper.c:1754	die	clone of '%s' into submodule path '%s' failed
+builtin/submodule--helper.c:1762	die	directory not empty: '%s'
+builtin/submodule--helper.c:1769	die	directory not empty: '%s'
+builtin/submodule--helper.c:1771	die	could not create directory '%s'
+builtin/submodule--helper.c:1781	die	could not get submodule directory for '%s'
+builtin/submodule--helper.c:2072	die	cannot clone submodule '%s' without a URL
+builtin/submodule--helper.c:2824	die	submodule--helper push-check requires at least 2 arguments
+builtin/submodule--helper.c:2837	die	Failed to resolve HEAD as a valid ref.
+builtin/submodule--helper.c:2847	die	remote '%s' not configured
+builtin/submodule--helper.c:2877	die	HEAD does not match the named branch in the superproject
+builtin/submodule--helper.c:2881	die	src refspec '%s' must name a ref
+builtin/submodule--helper.c:2949	die	no submodule mapping found in .gitmodules for path '%s'
+builtin/submodule--helper.c:2993	die	--branch or --default required
+builtin/submodule--helper.c:2996	die	options '%s' and '%s' cannot be used together
+builtin/submodule--helper.c:3004	die	no submodule mapping found in .gitmodules for path '%s'
+builtin/submodule--helper.c:3109	die	'%s' already exists and is not a valid git repo
+builtin/submodule--helper.c:3140	die	%s
+builtin/submodule--helper.c:3181	die	unable to checkout submodule '%s'
+builtin/submodule--helper.c:3195	die	please make sure that the .gitmodules file is in the working tree
+builtin/submodule--helper.c:3222	die	Failed to add submodule '%s'
+builtin/submodule--helper.c:3226	die	Failed to register submodule '%s'
+builtin/submodule--helper.c:3231	die	Failed to register submodule '%s'
+builtin/submodule--helper.c:3239	die	Failed to register submodule '%s'
+builtin/submodule--helper.c:3275	die	index file corrupt
+builtin/submodule--helper.c:3294	die	'%s' already exists in the index
+builtin/submodule--helper.c:3297	die	'%s' already exists in the index and is not a submodule
+builtin/submodule--helper.c:3314	die	'%s' does not have a commit checked out
+builtin/submodule--helper.c:3350	die	please make sure that the .gitmodules file is in the working tree
+builtin/submodule--helper.c:3375	die	Relative path can only be used from the toplevel of the working tree
+builtin/submodule--helper.c:3384	die	repo URL: '%s' must be absolute or begin with ./|../
+builtin/submodule--helper.c:3416	die	'%s' is not a valid submodule name
+builtin/symbolic-ref.c:24	die	No such ref: %s
+builtin/symbolic-ref.c:27	die	ref %s is not a symbolic ref
+builtin/symbolic-ref.c:59	die	Refusing to perform update with empty message
+builtin/symbolic-ref.c:66	die	Cannot delete %s, not a symbolic ref
+builtin/symbolic-ref.c:68	die	deleting '%s' is not allowed
+builtin/symbolic-ref.c:79	die	Refusing to point HEAD outside of refs/
+builtin/symbolic-ref.c:81	die	Refusing to set '%s' to invalid ref '%s'
+builtin/tag.c:74	die	unable to parse format string
+builtin/tag.c:84	die	%s
+builtin/tag.c:286	die	bad object type.
+builtin/tag.c:339	die	no tag message?
+builtin/tag.c:539	die	options '%s' and '%s' cannot be used together
+builtin/tag.c:571	die	the '%s' option is only allowed in list mode
+builtin/tag.c:585	die	options '%s' and '%s' cannot be used together
+builtin/tag.c:591	die_errno	cannot read '%s'
+builtin/tag.c:594	die_errno	could not open or read '%s'
+builtin/tag.c:604	die	too many arguments
+builtin/tag.c:607	die	Failed to resolve '%s' as a valid ref.
+builtin/tag.c:610	die	'%s' is not a valid tag name.
+builtin/tag.c:615	die	tag '%s' already exists
+builtin/tag.c:627	die	Invalid cleanup mode %s
+builtin/tag.c:649	die	%s
+builtin/unpack-file.c:17	die	unable to read blob object %s
+builtin/unpack-file.c:22	die_errno	unable to write temp-file
+builtin/unpack-file.c:35	die	Not a valid object name %s
+builtin/unpack-objects.c:59	die	object %s tried to add buffer twice!
+builtin/unpack-objects.c:71	die	cannot fill %d bytes
+builtin/unpack-objects.c:81	die	early EOF
+builtin/unpack-objects.c:82	die_errno	read error on input
+builtin/unpack-objects.c:92	die	used more bytes than were available
+builtin/unpack-objects.c:98	die	pack too large for current definition of off_t
+builtin/unpack-objects.c:101	die	pack exceeds maximum allowed size
+builtin/unpack-objects.c:208	die	failed to write object %s
+builtin/unpack-objects.c:230	die	object type mismatch
+builtin/unpack-objects.c:236	die	object of unexpected type
+builtin/unpack-objects.c:243	die	Whoops! Cannot find object '%s'
+builtin/unpack-objects.c:245	die	fsck error in packed object
+builtin/unpack-objects.c:248	die	Error on reachable objects of %s
+builtin/unpack-objects.c:276	die	failed to write object
+builtin/unpack-objects.c:284	die	failed to write object
+builtin/unpack-objects.c:292	die	invalid blob object
+builtin/unpack-objects.c:304	die	invalid %s
+builtin/unpack-objects.c:322	die	failed to apply delta
+builtin/unpack-objects.c:406	die	failed to write object in stream
+builtin/unpack-objects.c:409	die	inflate returned (%d)
+builtin/unpack-objects.c:416	die	invalid blob object from stream
+builtin/unpack-objects.c:475	die	offset value overflow for delta base object
+builtin/unpack-objects.c:483	die	offset value out of bound for delta base object
+builtin/unpack-objects.c:587	die	bad pack file
+builtin/unpack-objects.c:589	die	unknown pack file version %
+builtin/unpack-objects.c:605	die	unresolved deltas left after unpacking
+builtin/unpack-objects.c:653	die	bad %s
+builtin/unpack-objects.c:656	die	bad %s
+builtin/unpack-objects.c:679	die	fsck error in pack objects
+builtin/unpack-objects.c:682	die	final sha1 did not match
+builtin/update-index.c:103	die_errno	failed to create directory %s
+builtin/update-index.c:109	die_errno	failed to stat %s
+builtin/update-index.c:125	die_errno	failed to delete file %s
+builtin/update-index.c:132	die_errno	failed to delete directory %s
+builtin/update-index.c:154	die_errno	Could not make temporary directory
+builtin/update-index.c:238	die_errno	failed to delete directory %s
+builtin/update-index.c:464	die	git update-index: cannot chmod %cx '%s'
+builtin/update-index.c:486	die	Unable to mark file %s
+builtin/update-index.c:491	die	Unable to mark file %s
+builtin/update-index.c:496	die	Unable to mark file %s
+builtin/update-index.c:502	die	git update-index: unable to remove %s
+builtin/update-index.c:507	die	Unable to process path %s
+builtin/update-index.c:572	die	git update-index: bad quoting of path name
+builtin/update-index.c:585	die	git update-index: unable to remove %s
+builtin/update-index.c:595	die	git update-index: unable to update %s
+builtin/update-index.c:601	die	malformed index info %s
+builtin/update-index.c:831	die	git update-index: --cacheinfo cannot add %s
+builtin/update-index.c:841	die	git update-index: --cacheinfo cannot add %s
+builtin/update-index.c:1057	die	cache corrupted
+builtin/update-index.c:1117	die	index-version %d not in range: %d..%d
+builtin/update-index.c:1139	die	line is badly quoted
+builtin/update-index.c:1217	die	%s
+builtin/update-index.c:1244	die	Unable to write new index file
+builtin/update-ref.c:37	die	badly quoted argument: %s
+builtin/update-ref.c:39	die	unexpected character after quoted argument: %s
+builtin/update-ref.c:75	die	invalid ref format: %s
+builtin/update-ref.c:117	die	%s %s: expected SP but got: %s
+builtin/update-ref.c:131	die	%s %s: expected NUL but got: %s
+builtin/update-ref.c:161	die	%s %s: invalid <oldvalue>: %s%s %s: invalid <newvalue>: %s
+builtin/update-ref.c:167	die	%s %s: unexpected end of input when reading <oldvalue>%s %s: unexpected end of input when reading <newvalue>
+builtin/update-ref.c:194	die	update: missing <ref>
+builtin/update-ref.c:198	die	update %s: missing <newvalue>
+builtin/update-ref.c:204	die	update %s: extra input: %s
+builtin/update-ref.c:210	die	%s
+builtin/update-ref.c:226	die	create: missing <ref>
+builtin/update-ref.c:229	die	create %s: missing <newvalue>
+builtin/update-ref.c:232	die	create %s: zero <newvalue>
+builtin/update-ref.c:235	die	create %s: extra input: %s
+builtin/update-ref.c:240	die	%s
+builtin/update-ref.c:257	die	delete: missing <ref>
+builtin/update-ref.c:264	die	delete %s: zero <oldvalue>
+builtin/update-ref.c:269	die	delete %s: extra input: %s
+builtin/update-ref.c:274	die	%s
+builtin/update-ref.c:290	die	verify: missing <ref>
+builtin/update-ref.c:297	die	verify %s: extra input: %s
+builtin/update-ref.c:301	die	%s
+builtin/update-ref.c:321	die	option unknown: %s
+builtin/update-ref.c:328	die	start: extra input: %s
+builtin/update-ref.c:337	die	prepare: extra input: %s
+builtin/update-ref.c:339	die	prepare: %s
+builtin/update-ref.c:348	die	abort: extra input: %s
+builtin/update-ref.c:350	die	abort: %s
+builtin/update-ref.c:359	die	commit: extra input: %s
+builtin/update-ref.c:361	die	commit: %s
+builtin/update-ref.c:403	die	%s
+builtin/update-ref.c:410	die	empty command in input
+builtin/update-ref.c:412	die	whitespace before command: %s
+builtin/update-ref.c:434	die	unknown command: %s
+builtin/update-ref.c:449	die	cannot restart ongoing transaction
+builtin/update-ref.c:456	die	prepared transactions can only be closed
+builtin/update-ref.c:461	die	transaction is closed
+builtin/update-ref.c:470	die	%s
+builtin/update-ref.c:483	die	%s
+builtin/update-ref.c:490	die	%s
+builtin/update-ref.c:522	die	Refusing to perform update with empty message.
+builtin/update-ref.c:556	die	%s: not a valid SHA1
+builtin/update-ref.c:567	die	%s: not a valid old SHA1
+builtin/upload-archive.c:30	die	'%s' does not appear to be a git repository
+builtin/upload-archive.c:41	die	Too many options (>%d)
+builtin/upload-archive.c:44	die	'argument' token or flush expected
+builtin/upload-archive.c:63	die	sent error to the client: %s
+builtin/upload-archive.c:102	die	upload-archive: %s
+builtin/upload-pack.c:53	die	'%s' does not appear to be a git repository
+builtin/worktree.c:311	die	'%s' already exists
+builtin/worktree.c:320	die	unusable worktree destination '%s'
+builtin/worktree.c:325	die	'%s' is a missing but locked worktree;\nuse '%s -f -f' to override, or 'unlock' and 'prune' or 'remove' to clear
+builtin/worktree.c:327	die	'%s' is a missing but already registered worktree;\nuse '%s -f' to override, or 'prune' or 'remove' to clear
+builtin/worktree.c:443	die	invalid reference: %s
+builtin/worktree.c:455	die_errno	could not create leading directories of '%s'
+builtin/worktree.c:461	die_errno	could not create directory of '%s'
+builtin/worktree.c:487	die_errno	could not create leading directories of '%s'
+builtin/worktree.c:698	die	No local or remote refs exist despite at least one remote\npresent, stopping; use 'add -f' to override or fetch a remote first
+builtin/worktree.c:733	die	'%s' and '%s' cannot be used together
+builtin/worktree.c:736	die	'%s' and '%s' cannot be used together
+builtin/worktree.c:807	die	options '%s', '%s', and '%s' cannot be used together
+builtin/worktree.c:809	die	options '%s', and '%s' cannot be used together
+builtin/worktree.c:812	die	'%s' and '%s' cannot be used together
+builtin/worktree.c:814	die	'%s' and '%s' cannot be used together
+builtin/worktree.c:817	die	'%s' and '%s' cannot be used together
+builtin/worktree.c:820	die	the option '%s' requires '%s'
+builtin/worktree.c:898	die	invalid reference: %s
+builtin/worktree.c:922	die	--[no-]track can only be used if a new branch is created
+builtin/worktree.c:1055	die	options '%s' and '%s' cannot be used together
+builtin/worktree.c:1057	die	the option '%s' requires '%s'
+builtin/worktree.c:1097	die	'%s' is not a working tree
+builtin/worktree.c:1099	die	The main working tree cannot be locked or unlocked
+builtin/worktree.c:1104	die	'%s' is already locked, reason: %s
+builtin/worktree.c:1106	die	'%s' is already locked
+builtin/worktree.c:1130	die	'%s' is not a working tree
+builtin/worktree.c:1132	die	The main working tree cannot be locked or unlocked
+builtin/worktree.c:1134	die	'%s' is not locked
+builtin/worktree.c:1175	die	working trees containing submodules cannot be moved or removed
+builtin/worktree.c:1205	die	'%s' is not a working tree
+builtin/worktree.c:1207	die	'%s' is a main working tree
+builtin/worktree.c:1212	die	could not figure out destination name from '%s'
+builtin/worktree.c:1225	die	cannot move a locked working tree, lock reason: %s\nuse 'move -f -f' to override or unlock first
+builtin/worktree.c:1227	die	cannot move a locked working tree;\nuse 'move -f -f' to override or unlock first
+builtin/worktree.c:1230	die	validation failed, cannot move working tree: %s
+builtin/worktree.c:1235	die_errno	failed to move '%s' to '%s'
+builtin/worktree.c:1281	die_errno	failed to run 'git status' on '%s'
+builtin/worktree.c:1285	die	'%s' contains modified or untracked files, use --force to delete it
+builtin/worktree.c:1290	die_errno	failed to run 'git status' on '%s', code %d
+builtin/worktree.c:1329	die	'%s' is not a working tree
+builtin/worktree.c:1331	die	'%s' is a main working tree
+builtin/worktree.c:1336	die	cannot remove a locked working tree, lock reason: %s\nuse 'remove -f -f' to override or unlock first
+builtin/worktree.c:1338	die	cannot remove a locked working tree;\nuse 'remove -f -f' to override or unlock first
+builtin/worktree.c:1341	die	validation failed, cannot remove working tree: %s
+builtin/write-tree.c:54	die	%s: error reading the index
+builtin/write-tree.c:57	die	%s: error building trees
+builtin/write-tree.c:60	die	%s: prefix %s not found
+bulk-checkin.c:182	die_errno	failed to read from '%s'
+bulk-checkin.c:184	die	failed to read %d bytes from '%s'
+bulk-checkin.c:227	die	unexpected deflate failure: %d
+bulk-checkin.c:247	die_errno	unable to write pack header
+bundle-uri.c:918	die	bundle-uri: unexpected argument: '%s'
+bundle-uri.c:920	die	bundle-uri: expected flush after arguments
+bundle.c:543	die	unsupported bundle version %d
+bundle.c:545	die	cannot write bundle version %d with algorithm %s
+bundle.c:580	die	revision walk setup failed
+bundle.c:595	die	Refusing to create empty bundle.
+bundle.c:605	die_errno	cannot create '%s'
+cache-tree.c:338	die	index cache-tree records empty sub-tree
+cache-tree.c:374	die	cache-tree.c: '%.*s' in '%s' not found
+cache-tree.c:530	die	fatal - unsorted cache subtree
+cache-tree.c:617	die	cache-tree: internal error
+chunk-format.c:210	die	invalid hash version
+combine-diff.c:342	die	object '%s' is not a blob!
+combine-diff.c:461	die	unable to generate combined diff for %s
+combine-diff.c:1100	die_errno	read error '%s'
+combine-diff.c:1102	die	early EOF '%s'
+combine-diff.c:1507	die	combined diff and '%s' cannot be used together
+combine-diff.c:1510	die	combined diff and '%s' cannot be used together
+commit-graph.c:41	die	failed to write commit-graph under GIT_TEST_COMMIT_GRAPH
+commit-graph.c:858	die	invalid commit position. commit-graph is likely corrupt
+commit-graph.c:874	die	invalid parent position %
+commit-graph.c:879	die	could not find commit %s
+commit-graph.c:895	die	invalid commit position. commit-graph is likely corrupt
+commit-graph.c:912	die	commit-graph requires overflow generation data but has none
+commit-graph.c:916	die	commit-graph overflow generation data is too small
+commit-graph.c:1074	die	dying as requested by the '%s' variable on commit-graph parse!
+commit-graph.c:1237	die	unable to parse commit %s
+commit-graph.c:1499	die	unable to get type of object %s
+commit-graph.c:2243	die	cannot merge graphs with %, % commits
+commit-graph.c:2305	die	cannot merge graph %s, too many commits: %
+commit.c:61	die	could not parse %s
+commit.c:383	die	cannot read commit object %s
+commit.c:386	die	expected commit for %s, got %s
+commit.c:620	die	unable to parse commit %s
+commit.c:1065	die	No such ref: '%s'
+commit.c:1069	die	Ambiguous refname: '%s'
+commit.c:1347	die	Commit %s has an untrusted GPG signature, allegedly by %s.
+commit.c:1351	die	Commit %s has a bad GPG signature allegedly by %s.
+commit.c:1354	die	Commit %s does not have a GPG signature.
+compat/fsmonitor/fsm-health-win32.c:169	die	unhandled case in 'has_worktree_moved': %d
+compat/fsmonitor/fsm-ipc-darwin.c:52	die	Invalid path: %s
+compat/mingw.c:35	die_errno	Could not start gdb
+compat/mingw.c:1049	die	invalid strftime format: '%s'
+compat/mingw.c:1956	die	Out of memory, (tried to allocate %u wchar_t's)
+compat/mingw.c:1971	die	Out of memory, (tried to allocate %u bytes)
+compat/mingw.c:1999	die	Out of memory, (tried to allocate %u wchar_t's)
+compat/mingw.c:2025	die	unable to initialize winsock subsystem, error %d
+compat/mmap.c:8	die	Invalid usage of mmap when built with NO_MMAP
+compat/precompose_utf8.c:62	die_errno	failed to unlink '%s'
+compat/precompose_utf8.c:153	die	iconv_open(%s,%s) failed, but needed:\n    precomposed unicode is not supported.\n    If you want to use decomposed unicode, run\n    "git config core.precomposeunicode false"\n
+compat/simple-ipc/ipc-unix-socket.c:894	die_errno	could not start accept_thread '%s'
+compat/simple-ipc/ipc-unix-socket.c:906	die	could not start worker[0] for '%s'
+compat/simple-ipc/ipc-win32.c:824	die	could not start thread[0] for '%s'
+compat/win32mmap.c:14	die	mmap: could not determine filesize
+compat/win32mmap.c:20	die	Invalid usage of mmap when built with USE_WIN32_MMAP
+compat/winansi.c:635	die	Could not initialize winansi pipe name
+compat/winansi.c:652	die_errno	atexit(winansi_exit) failed
+config.c:189	die	exceeded maximum include depth (%d) while including\n\t%s\nfrom\n\t%s\nThis might be due to circular includes.	[via _(include_depth_advice)]
+config.c:365	die	remote URLs cannot be configured in file directly or indirectly included by includeIf.hasconfig:remote.*.url
+config.c:512	die	invalid config format: %s
+config.c:516	die	missing environment variable name for configuration '%.*s'
+config.c:521	die	missing environment variable '%s' for configuration '%.*s'
+config.c:1154	die	%s
+config.c:1185	die	bad numeric config value '%s' for '%s': %s	[via _(bad_numeric)]
+config.c:1189	die	bad numeric config value '%s' for '%s' in blob %s: %s
+config.c:1192	die	bad numeric config value '%s' for '%s' in file %s: %s
+config.c:1195	die	bad numeric config value '%s' for '%s' in standard input: %s
+config.c:1198	die	bad numeric config value '%s' for '%s' in submodule-blob %s: %s
+config.c:1201	die	bad numeric config value '%s' for '%s' in command line %s: %s
+config.c:1204	die	bad numeric config value '%s' for '%s' in %s: %s
+config.c:1335	die	bad boolean config value '%s' for '%s'
+config.c:1353	die	failed to expand user dir in: '%s'
+config.c:1470	die	bad zlib compression level %d
+config.c:1481	die	bad zlib compression level %d
+config.c:1627	die	invalid mode for object creation: %s
+config.c:1820	die	bad pack compression level %d
+config.c:2074	die	unable to parse command-line config
+config.c:2499	die	unknown error occurred while reading the configuration files
+config.c:2796	die	unable to parse '%s' from command-line config
+config.c:2798	die	bad config variable '%s' in file '%s' at line %d
+config.c:3438	die	could not set '%s' to '%s'
+config.c:3440	die	could not unset '%s'
+connect.c:67	die	the remote end hung up upon initial contact
+connect.c:69	die	Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.
+connect.c:91	die	server doesn't support '%s'
+connect.c:126	die	server doesn't support feature '%s'
+connect.c:137	die	expected flush after capabilities
+connect.c:295	die	protocol error: unexpected capabilities^{}
+connect.c:317	die	protocol error: expected shallow sha-1, got '%s'
+connect.c:319	die	repository on the other end cannot be shallow
+connect.c:358	die	invalid packet
+connect.c:378	die	protocol error: unexpected '%s'
+connect.c:482	die	%s
+connect.c:495	die	unknown object format '%s' specified by server
+connect.c:588	die	invalid ls-refs response: %s
+connect.c:592	die	expected flush after ref listing
+connect.c:731	die	protocol '%s' is not supported
+connect.c:826	die	unable to look up %s (port %s) (%s)
+connect.c:852	die	unable to connect to %s:\n%s
+connect.c:889	die	unable to look up %s (%s)
+connect.c:895	die	unknown port %s
+connect.c:929	die	unable to connect to %s:\n%s
+connect.c:1032	die	strange hostname '%s' blocked
+connect.c:1034	die	strange port '%s' blocked
+connect.c:1044	die	cannot start proxy %s
+connect.c:1115	die	no path specified; see 'git help pull' for valid url syntax
+connect.c:1255	die	newline is forbidden in git:// hosts and repo paths
+connect.c:1312	die	ssh variant 'simple' does not support -4
+connect.c:1324	die	ssh variant 'simple' does not support -6
+connect.c:1341	die	ssh variant 'simple' does not support setting port
+connect.c:1364	die	strange hostname '%s' blocked
+connect.c:1456	die	strange pathname '%s' blocked
+connect.c:1504	die	unable to fork
+contrib/credential/osxkeychain/git-credential-osxkeychain.c:29	die	Out of memory
+contrib/credential/osxkeychain/git-credential-osxkeychain.c:129	die	bad input: %s
+contrib/credential/osxkeychain/git-credential-osxkeychain.c:180	die	%s
+contrib/credential/wincred/git-credential-wincred.c:33	die	Out of memory
+contrib/credential/wincred/git-credential-wincred.c:44	die	target buffer overflow
+contrib/credential/wincred/git-credential-wincred.c:62	die	WideCharToMultiByte failed!
+contrib/credential/wincred/git-credential-wincred.c:206	die	CredWrite failed
+contrib/credential/wincred/git-credential-wincred.c:254	die	bad input: %s
+contrib/credential/wincred/git-credential-wincred.c:261	die	bad input: %s
+contrib/credential/wincred/git-credential-wincred.c:292	die	%s
+convert.c:203	die	CRLF would be replaced by LF in %s
+convert.c:213	die	LF would be replaced by CRLF in %s
+convert.c:293	die	BOM is prohibited in '%s' if encoded as %s	[via error_msg]
+convert.c:308	die	BOM is required in '%s' if encoded as %s	[via error_msg]
+convert.c:417	die	failed to encode '%s' from %s to %s	[via msg]
+convert.c:460	die	encoding '%s' from %s to %s and back is not the same	[via msg]
+convert.c:831	die	unexpected filter type
+convert.c:1243	die	true/false are no valid working-tree-encodings
+convert.c:1423	die	%s: clean filter '%s' failed
+convert.c:1456	die	%s: clean filter '%s' failed
+convert.c:1499	die	%s: smudge filter %s failed
+credential.c:124	die	refusing to work with credential missing host field
+credential.c:126	die	refusing to work with credential missing protocol field
+credential.c:288	die	credential value for %s contains newline
+credential.c:290	die	credential value for %s contains carriage return\nIf this is intended, set `credential.protectProtocol=false`
+credential.c:394	die	credential helper '%s' told us to quit
+credential.c:400	die	unable to get password from user
+credential.c:561	die	credential url cannot be parsed: %s
+csum-file.c:22	die_errno	%s: sha1 file read error
+csum-file.c:24	die	%s: sha1 file truncated
+csum-file.c:26	die	sha1 file '%s' validation error
+csum-file.c:36	die	sha1 file '%s' write error. Out of diskspace
+csum-file.c:37	die_errno	sha1 file '%s' write error
+csum-file.c:83	die_errno	%s: sha1 file error on close
+csum-file.c:91	die_errno	%s: error when reading the tail of sha1 file
+csum-file.c:94	die	%s: sha1 file has trailing garbage
+csum-file.c:96	die_errno	%s: sha1 file error on close
+daemon.c:509	die	No such service %s
+daemon.c:521	die	No such service %s
+daemon.c:532	die	Invalid request ('[' without ']')
+daemon.c:540	die	Garbage after end of host part
+daemon.c:614	die	Invalid request
+daemon.c:1165	die_errno	accept returned
+daemon.c:1186	die	--user not supported on this platform
+daemon.c:1200	die	cannot drop privileges
+daemon.c:1210	die	user not found - %s
+daemon.c:1217	die	group not found - %s
+daemon.c:1233	die	unable to allocate any listen sockets on port %u
+daemon.c:1298	die	unknown log destination '%s'
+daemon.c:1416	die	--detach, --user and --group are incompatible with --inetd
+daemon.c:1419	die	--listen= and --port= are incompatible with --inetd
+daemon.c:1424	die	--group supplied without --user
+daemon.c:1430	die	option --strict-paths requires '<directory>' arguments
+daemon.c:1433	die	base-path '%s' does not exist or is not a directory
+daemon.c:1438	die_errno	failed to redirect stderr to /dev/null
+daemon.c:1446	die	--detach not supported on this platform
+date.c:56	die	Timestamp+tz too large: % +%04d
+date.c:59	die	Timestamp before Unix epoch: % %04d
+date.c:62	die	Timestamp too large for this system: %
+date.c:117	die	Timestamp too large for this system: %
+date.c:1003	die	unknown date format %s
+date.c:1030	die	date format missing colon separator: %s
+date.c:1033	die	unknown date format %s
+delta-islands.c:290	die	bad tree object %s
+delta-islands.c:362	die	failed to load island regex for '%s': %s
+diff-lib.c:573	die	--merge-base does not work with ranges
+diff-lib.c:590	die	unable to get HEAD
+diff-lib.c:597	die	no merge base found
+diff-lib.c:599	die	multiple merge bases found
+diff-merges.c:94	die	invalid value for '%s': '%s'
+diff-merges.c:185	die	--combined-all-paths makes no sense without -c or --cc
+diff-no-index.c:103	die_errno	error while reading from '%s'
+diff-no-index.c:113	die_errno	error while reading from stdin
+diff-no-index.c:280	die	cannot compare stdin to a directory
+diff-no-index.c:283	die	cannot compare a named pipe to a directory
+diff.c:2141	die	unable to generate word diff
+diff.c:2235	die	invalid regular expression: %s
+diff.c:3642	die	unable to read files to diff
+diff.c:3723	die	unable to generate diff for %s
+diff.c:3825	die	unable to read files to diff
+diff.c:3839	die	unable to generate diffstat for %s
+diff.c:3888	die	unable to read files to diff
+diff.c:3910	die	unable to generate checkdiff for %s
+diff.c:4094	die	internal error: asking to populate invalid file.
+diff.c:4198	die	unable to read %s
+diff.c:4213	die	unable to read %s
+diff.c:4258	die_errno	unable to create temp-file
+diff.c:4266	die_errno	unable to write temp-file
+diff.c:4297	die_errno	stat(%s)
+diff.c:4302	die_errno	readlink(%s)
+diff.c:4329	die	cannot read data blob for %s
+diff.c:4384	die	external diff died, stopping at %s
+diff.c:4547	die_errno	stat '%s'
+diff.c:4549	die	cannot hash %s
+diff.c:4772	die	--follow requires exactly one pathspec
+diff.c:4782	die	pathspec magic not supported by --follow: %s
+diff.c:4807	die	options '%s', '%s', '%s', and '%s' cannot be used together
+diff.c:4811	die	options '%s', '%s', and '%s' cannot be used together
+diff.c:4815	die	options '%s' and '%s' cannot be used together, use '%s' with '%s'
+diff.c:4819	die	options '%s' and '%s' cannot be used together, use '%s' with '%s' and '%s'
+diff.c:4931	die	Option '--%s' requires a value
+diff.c:4993	die	Failed to parse --dirstat/-X option parameter:\n%s
+diff.c:6201	die	internal error in diff-resolve-rename-copy
+diff.c:7213	die	unable to read files to diff
+diff.c:7231	die	unable to read files to diff
+diffcore-break.c:250	die	internal error in merge #1
+diffcore-break.c:252	die	internal error in merge #2
+diffcore-break.c:254	die	internal error in merge #3
+diffcore-break.c:256	die	internal error in merge #4
+diffcore-order.c:26	die_errno	failed to read orderfile '%s'
+diffcore-pickaxe.c:226	die	invalid regex: %s
+diffcore-rename.c:219	die	internal error: dst already matched.
+diffcore-rotate.c:30	die	No such path '%s' in the diff
+dir.c:1230	die	cannot use %s as an exclude file
+dir.c:1612	die	oops in prep_exclude
+dir.c:2793	die_errno	failed to get kernel name and information
+dir.c:3218	die	No directory name could be guessed.\nPlease specify a directory on the command line
+dir.c:3256	die	No directory name could be guessed.\nPlease specify a directory on the command line
+dir.c:3948	die	index file corrupt in repo %s
+dir.c:3995	die	could not create directories for %s
+dir.c:4000	die	could not create directories for %s
+dir.c:4029	die_errno	could not migrate git directory from '%s' to '%s'
+entry.c:53	die_errno	cannot create directory at '%s'
+entry.c:66	die_errno	cannot opendir '%s'
+entry.c:73	die_errno	cannot lstat '%s'
+entry.c:77	die_errno	cannot unlink '%s'
+entry.c:82	die_errno	cannot rmdir '%s'
+entry.c:516	die	could not stat file '%s'
+environment.c:163	die	bad git namespace path "%s"
+environment.c:269	die	internal error: work tree has already been set\nCurrent worktree: %s\nNew worktree: %s
+fetch-pack.c:214	die	git fetch-pack: expected shallow list
+fetch-pack.c:217	die	git fetch-pack: expected a flush packet after shallow list
+fetch-pack.c:228	die	git fetch-pack: expected ACK/NAK, got a flush packet
+fetch-pack.c:248	die	git fetch-pack: expected ACK/NAK, got '%s'
+fetch-pack.c:259	die_errno	unable to write to remote
+fetch-pack.c:344	die	the option '%s' requires '%s'
+fetch-pack.c:437	die	invalid shallow line: %s
+fetch-pack.c:443	die	invalid unshallow line: %s
+fetch-pack.c:445	die	object not found: %s
+fetch-pack.c:448	die	error in object: %s
+fetch-pack.c:450	die	no shallow found: %s
+fetch-pack.c:453	die	expected shallow/unshallow, got %s
+fetch-pack.c:523	die	invalid commit %s
+fetch-pack.c:893	die	invalid length read %d
+fetch-pack.c:895	die	invalid hash
+fetch-pack.c:941	die	fetch-pack: unable to fork off sideband demultiplexer
+fetch-pack.c:949	die	protocol error: bad pack header
+fetch-pack.c:1039	die	fetch-pack: unable to fork off %s
+fetch-pack.c:1045	die	fetch-pack: invalid index-pack output
+fetch-pack.c:1062	die	%s failed
+fetch-pack.c:1064	die	error in sideband demultiplexer
+fetch-pack.c:1130	die	Server does not support shallow clients
+fetch-pack.c:1190	die	Server does not support --shallow-since
+fetch-pack.c:1195	die	Server does not support --shallow-exclude
+fetch-pack.c:1199	die	Server does not support --deepen
+fetch-pack.c:1201	die	Server does not support this repository's object format
+fetch-pack.c:1223	die	source repository is shallow, reject to clone.
+fetch-pack.c:1229	die	git fetch-pack: fetch failed.
+fetch-pack.c:1231	die	fsck failed
+fetch-pack.c:1343	die	mismatched algorithms: client %s; server %s
+fetch-pack.c:1347	die	the server does not support algorithm '%s'
+fetch-pack.c:1380	die	Server does not support shallow requests
+fetch-pack.c:1425	die_errno	unable to write request to remote
+fetch-pack.c:1449	die	expected '%s', received '%s'
+fetch-pack.c:1452	die	expected '%s'
+fetch-pack.c:1486	die	unexpected acknowledgment line: '%s'
+fetch-pack.c:1491	die	error processing acks: %d
+fetch-pack.c:1505	die	expected packfile to be sent after '%s'
+fetch-pack.c:1511	die	expected no other sections to be sent after no '%s'
+fetch-pack.c:1530	die	invalid shallow line: %s
+fetch-pack.c:1536	die	invalid unshallow line: %s
+fetch-pack.c:1538	die	object not found: %s
+fetch-pack.c:1541	die	error in object: %s
+fetch-pack.c:1543	die	no shallow found: %s
+fetch-pack.c:1547	die	expected shallow/unshallow, got %s
+fetch-pack.c:1552	die	error processing shallow info: %d
+fetch-pack.c:1576	die	source repository is shallow, reject to clone.
+fetch-pack.c:1601	die	expected wanted-ref, got '%s'
+fetch-pack.c:1606	die	unexpected wanted-ref: '%s'
+fetch-pack.c:1611	die	error processing wanted refs: %d
+fetch-pack.c:1621	die	expected '<hash> <uri>', got: %s\n
+fetch-pack.c:1626	die	expected DELIM
+fetch-pack.c:1789	die	git fetch-pack: fetch failed.
+fetch-pack.c:1818	die	fetch-pack: unable to spawn http-fetch
+fetch-pack.c:1822	die	fetch-pack: expected keep then TAB at start of http-fetch output
+fetch-pack.c:1827	die	fetch-pack: expected hash then LF at end of http-fetch output
+fetch-pack.c:1836	die	fetch-pack: unable to finish http-fetch
+fetch-pack.c:1840	die	fetch-pack: pack downloaded from %s does not match expected hash %.*s
+fetch-pack.c:1853	die	fsck failed
+fetch-pack.c:2068	die	no matching remote head
+fetch-pack.c:2184	die_errno	unable to write request to remote
+fetch-pack.c:2206	die	unexpected 'ready' from remote
+fmt-merge-msg.c:370	die	revision walk setup failed
+fmt-merge-msg.c:666	die	No current branch
+fmt-merge-msg.c:686	die	error in line %d: %.*s
+fsck.c:128	die	Unknown fsck message type: '%s'
+fsck.c:163	die	Unhandled message id: %s
+fsck.c:172	die	unable to parse max tree entry len: %s
+fsck.c:178	die	Cannot demote %s to %s
+fsck.c:207	die	skiplist requires a path
+fsck.c:214	die	Missing '=': '%s'
+fsmonitor-ipc.c:159	die	fsmonitor--daemon is not running
+fsmonitor-ipc.c:168	die	could not send '%s' command to fsmonitor--daemon
+git-zlib.c:77	die	inflateInit: %s (%s)
+git-zlib.c:95	die	inflateInit2: %s (%s)
+git-zlib.c:123	die	inflate: out of memory
+git-zlib.c:169	die	deflateInit: %s (%s)
+git-zlib.c:185	die	deflateInit2: %s (%s)
+git-zlib.c:249	die	deflate: out of memory
+git.c:107	die	unsupported command listing type '%s'
+git.c:299	die_errno	cannot change to '%s'
+git.c:384	die_errno	while expanding alias '%s': '%s'
+git.c:389	die	bad alias.%s string: %s
+git.c:393	die	alias '%s' changes environment variables.\nYou can use '!git' in the alias to do this
+git.c:400	die	empty alias for %s
+git.c:403	die	recursive alias: %s
+git.c:484	die_errno	write failure on standard output
+git.c:486	die	unknown write failure on standard output
+git.c:488	die_errno	close failed on standard output
+git.c:820	die	could not execute builtin %s
+git.c:839	die	alias loop detected: expansion of '%s' does not terminate:%s
+git.c:889	die	cannot handle %s as a builtin
+gpg-interface.c:660	die	bad/incompatible signature '%s'
+gpg-interface.c:841	die_errno	failed to get the ssh fingerprint for key '%s'
+gpg-interface.c:846	die_errno	failed to get the ssh fingerprint for key '%s'
+gpg-interface.c:869	die	either user.signingkey or gpg.ssh.defaultKeyCommand needs to be configured
+gpg-interface.c:875	die	malformed build-time gpg.ssh.defaultKeyCommand: %s
+grep.c:49	die	bad %s argument: %s
+grep.c:231	die	%s'%s': %s
+grep.c:313	die	Couldn't allocate PCRE2 general context
+grep.c:349	die	Couldn't allocate PCRE2 match data
+grep.c:375	die	Couldn't JIT the PCRE2 pattern '%.*s'%s, got '%d'%s
+grep.c:428	die	%s failed with error code %d: %s
+grep.c:458	die	cannot use Perl-compatible regexes when not compiled with USE_LIBPCRE
+grep.c:507	die	given pattern contains NULL byte (via -f <file>). This is only supported with -P under PCRE v2
+grep.c:625	die	unmatched parenthesis
+grep.c:644	die	--not not followed by pattern expression
+grep.c:648	die	--not followed by non pattern expression
+grep.c:664	die	--and not preceded by pattern expression
+grep.c:666	die	--and not followed by pattern expression
+grep.c:670	die	--and not followed by pattern expression
+grep.c:686	die	not a pattern expression %s
+grep.c:796	die	incomplete pattern expression: %s
+grep.c:962	die	regexp returned nonsense
+grep.c:1096	die	Unexpected node type (internal error) %d
+help.c:395	die	unsupported command listing type '%s'
+help.c:645	die	'%s' appears to be a git command, but we were not\nable to execute it. Maybe git-%s is broken?	[via _(bad_interpreter_advice)]
+help.c:669	die	Uh oh. Your system reports no Git commands at all.
+http-backend.c:84	die	protocol error: impossibly long line
+http-backend.c:192	die_errno	Cannot stat '%s'
+http-backend.c:202	die_errno	Cannot read '%s'
+http-backend.c:291	die	unable to write to '%s'
+http-backend.c:325	die	request was larger than our maximum size (%lu); try setting GIT_HTTP_MAX_REQUEST_BUFFER
+http-backend.c:342	die	request was larger than our maximum size (%lu): %; try setting GIT_HTTP_MAX_REQUEST_BUFFER
+http-backend.c:363	die	failed to parse CONTENT_LENGTH: %s
+http-backend.c:410	die	request ended in the middle of the gzip stream
+http-backend.c:421	die	zlib error inflating request, result %d
+http-backend.c:443	die_errno	error reading request body
+http-backend.c:458	die_errno	Reading request failed
+http-backend.c:693	die	GIT_PROJECT_ROOT is set but PATH_INFO is not
+http-backend.c:695	die	'%s': aliased
+http-backend.c:704	die	No GIT_PROJECT_ROOT or PATH_TRANSLATED from server
+http-backend.c:758	die	No REQUEST_METHOD from server
+http-backend.c:770	die	Bogus regex in service table: %s
+http-fetch.c:63	die	couldn't create http pack request
+http-fetch.c:74	die	unable to get pack file '%s'\n%s
+http-fetch.c:77	die	failed to get '%.*s' url from '%.*s' (full URL redacted due to GIT_TRACE_REDACT setting)\n%s
+http-fetch.c:84	die	Unable to start request
+http-fetch.c:88	die	finish_http_pack_request gave result %d
+http-fetch.c:132	die	argument to --packfile must be a valid hash (got '%s')
+http-fetch.c:142	die	not a git repository
+http-fetch.c:150	die	the option '%s' requires '%s'
+http-fetch.c:159	die	the option '%s' requires '%s'
+http-push.c:1306	die	bad tree object %s
+http-push.c:1367	die	unknown pending object %s (%s)
+http-push.c:1551	die	Couldn't get %s for remote symref\n%s
+http-push.c:1766	die	You must specify only one branch name when deleting a remote branch
+http-push.c:1926	die	revision walk setup failed
+http.c:978	die	curl_easy_init failed
+http.c:1199	die	Invalid proxy URL '%s'
+http.c:1253	die	%s
+http.c:1255	die	Could not set SSL backend to '%s': cURL was built without SSL backends
+http.c:1259	die	Could not set SSL backend to '%s': already set
+http.c:1268	die	curl_global_init failed
+http.c:1291	die	curl_multi_init failed
+http.c:2181	die	unable to update url base from redirection:\n  asked for: %s\n   redirect: %s
+ident.c:474	die	no email was given and auto-detection is disabled
+ident.c:479	die	unable to auto-detect email address (got '%s')
+ident.c:496	die	no name was given and auto-detection is disabled
+ident.c:502	die	unable to auto-detect name (got '%s')
+ident.c:510	die	empty ident name (for <%s>) not allowed
+ident.c:516	die	name consists only of disallowed characters: %s
+ident.c:531	die	invalid date format: %s
+imap-send.c:82	die	Fatal: Out of memory
+imap-send.c:84	die	imap command overflow!
+imap-send.c:887	die	invalid challenge %s
+imap-send.c:889	die	HMAC error
+imap-send.c:905	die	EVP_EncodeBlock error
+imap-send.c:915	die	If you want to use CRAM-MD5 authenticate method, you have to build git-imap-send with OpenSSL library.
+imap-send.c:982	die	cannot start proxy %s
+imap-send.c:1413	die	curl_global_init failed
+imap-send.c:1418	die	curl_easy_init failed
+imap-send.c:1431	die	failed to encode server folder
+line-log.c:488	die	Non commit %s?
+line-log.c:490	die	More than one commit to dig from: %s and %s?
+line-log.c:498	die	No commit specified?
+line-log.c:510	die	There is no path %s in the commit
+line-log.c:527	die	Cannot read blob %s
+line-log.c:584	die	-L argument not 'start,end:file' or ':funcname:file': %s
+line-log.c:608	die	malformed -L argument '%s'
+line-log.c:610	die	file %s has only %lu lines
+line-log.c:1067	die	unable to generate diff for %s
+line-range.c:42	die	-L invalid empty range
+line-range.c:59	die	-L invalid line number: %ld
+line-range.c:113	die	-L parameter '%s' starting at line %ld: %s
+line-range.c:146	die	-L parameter: regexec() failed: %s
+line-range.c:214	die	-L parameter '%s': %s
+line-range.c:219	die	-L parameter '%s' starting at line %ld: no match
+line-range.c:226	die	-L parameter '%s' matches at EOF
+list-objects-filter-options.c:250	die	multiple filter-specs cannot be combined
+list-objects-filter-options.c:288	die	%s
+list-objects-filter-options.c:355	die	unable to upgrade repository format to support partial clone
+list-objects-filter.c:536	die	unable to access sparse blob in '%s'
+list-objects-filter.c:539	die	unable to parse sparse filter data in %s
+list-objects.c:60	die	bad blob object
+list-objects.c:121	die	entry '%s' in tree %s has tree mode, but is not a tree
+list-objects.c:135	die	entry '%s' in tree %s has blob mode, but is not a blob
+list-objects.c:159	die	bad tree object
+list-objects.c:167	die	exceeded maximum allowed tree depth
+list-objects.c:184	die	bad tree object %s
+list-objects.c:370	die	unknown pending object %s (%s)
+list-objects.c:404	die	unable to load root tree for commit %s
+lockfile.c:171	die	%s
+ls-refs.c:37	die	invalid value for '%s': '%s'
+ls-refs.c:104	die	'%s' is a symref but it is not?
+ls-refs.c:178	die	unexpected line: '%s'
+ls-refs.c:182	die	expected flush after ls-refs arguments
+match-trees.c:63	die	unable to read tree (%s)
+match-trees.c:65	die	%s is not a tree
+match-trees.c:196	die	cannot read tree %s
+match-trees.c:208	die	entry %s in tree %s is not a tree
+match-trees.c:228	die	entry %.*s not found in tree %s
+match-trees.c:298	die	cannot find path %s in tree %s
+merge-ll.c:178	die_errno	unable to write temp-file
+merge-ll.c:204	die	custom merge driver %s lacks command line.
+merge-ort.c:1710	die	revision walk setup failed
+merge-recursive.c:1144	die	revision walk setup failed
+merge.c:47	die	failed to read the cache
+midx.c:147	die	multi-pack-index signature 0x%08x does not match signature 0x%08x
+midx.c:152	die	multi-pack-index version %d not recognized
+midx.c:175	die	multi-pack-index required pack-name chunk missing or corrupted
+midx.c:177	die	multi-pack-index required OID fanout chunk missing or corrupted
+midx.c:179	die	multi-pack-index required OID lookup chunk missing or corrupted
+midx.c:181	die	multi-pack-index required object offsets chunk missing or corrupted
+midx.c:203	die	multi-pack-index pack-name chunk is too short
+midx.c:207	die	multi-pack-index pack names out of order: '%s' before '%s'
+midx.c:255	die	bad pack-int-id: %u (%u total packs)
+midx.c:305	die	multi-pack-index stores a 64-bit offset, but off_t is too small
+midx.c:309	die	multi-pack-index large offset out of bounds
+midx.c:612	die	failed to locate object %d in packfile
+midx.c:999	die	cannot store reverse index file
+midx.c:1107	die	could not parse line: %s
+midx.c:1109	die	malformed line: %s
+midx.c:1159	die	revision walk setup failed
+midx.c:1287	die_errno	unable to create leading directories of %s
+midx.c:1331	die	could not open index for %s
+midx.c:1607	die_errno	could not write multi-pack-index
+midx.c:1668	die_errno	failed to remove %s
+midx.c:1701	die	failed to clear multi-pack-index at %s
+name-hash.c:373	die	cache entry out of order
+name-hash.c:548	die	unable to create lazy_dir thread: %s
+name-hash.c:553	die	unable to join lazy_dir_thread
+name-hash.c:570	die	unable to create lazy_name thread: %s
+name-hash.c:576	die	unable to join lazy_name thread: %s
+negotiator/skipping.c:240	die	received ack for commit %s not sent as 'have'\n
+notes-merge.c:283	die	You have not concluded your previous notes merge (%s exists).\nPlease, use 'git notes merge --commit' or 'git notes merge --abort' to commit/abort the previous merge before you start a new notes merge.
+notes-merge.c:290	die	You have not concluded your notes merge (%s exists).
+notes-merge.c:296	die_errno	unable to create directory %s
+notes-merge.c:301	die	missing '%s'. This should not happen
+notes-merge.c:311	die_errno	unable to create directory for '%s'
+notes-merge.c:321	die_errno	notes-merge
+notes-merge.c:339	die	cannot read note %s for object %s
+notes-merge.c:342	die	blob expected in note %s for object %s
+notes-merge.c:371	die	Failed to execute internal merge
+notes-merge.c:467	die	failed to concatenate notes (combine_notes_concatenate)
+notes-merge.c:475	die	failed to concatenate notes (combine_notes_cat_sort_uniq)
+notes-merge.c:479	die	Unknown strategy (%i).
+notes-merge.c:566	die	Failed to resolve local notes ref '%s'
+notes-merge.c:571	die	Could not parse local commit %s (%s)
+notes-merge.c:585	die	Failed to resolve remote notes ref '%s'
+notes-merge.c:589	die	Could not parse remote commit %s (%s)
+notes-merge.c:595	die	Cannot merge empty notes ref (%s) into empty notes ref (%s)
+notes-merge.c:699	die	partial notes commit has empty message
+notes-merge.c:704	die_errno	could not open %s
+notes-merge.c:722	die_errno	Failed to stat '%s'
+notes-merge.c:724	die	Failed to write blob object from '%s'
+notes-merge.c:726	die	Failed to add resolved note '%s' to notes tree
+notes-utils.c:22	die	Failed to write notes tree to database
+notes-utils.c:30	die	Failed to find/parse commit %s
+notes-utils.c:38	die	Failed to commit notes tree to database
+notes-utils.c:49	die	Cannot commit uninitialized/unreferenced notes tree
+notes.c:407	die	Could not read %s for notes-index
+notes.c:465	die	Failed to load %s %s into notes tree from %s
+notes.c:1035	die	Cannot use notes ref %s
+notes.c:1037	die	Failed to read notes tree referenced by %s (%s)
+object-file.c:654	die_errno	unable to fdopen alternates lockfile
+object-file.c:672	die_errno	unable to read alternates file
+object-file.c:679	die_errno	unable to move new alternates file into place
+object-file.c:829	die	could not find object directory matching %s
+object-file.c:1035	die	attempting to mmap % over limit %
+object-file.c:1070	die_errno	mmap failed%s
+object-file.c:1498	die	invalid object type
+object-file.c:1519	die	loose object %s (stored in %s) is corrupt
+object-file.c:1634	die	replacement %s not found for %s
+object-file.c:1637	die	packed object %s (stored in %s) is corrupt
+object-file.c:1892	die_errno	error when closing loose object file
+object-file.c:2004	die_errno	unable to write loose object file
+object-file.c:2064	die	unable to deflate new object %s (%d)
+object-file.c:2068	die	deflateEnd on object %s failed (%d)
+object-file.c:2071	die	confused by unstable object source data for %s
+object-file.c:2167	die	write stream object %ld != %
+object-file.c:2178	die	unable to stream deflate new object (%d)
+object-file.c:2181	die	deflateEnd on stream object failed (%d)
+object-file.c:2349	die	refusing to create malformed object
+object-file.c:2534	die	%s is not a valid object
+object-file.c:2536	die	%s is not a valid '%s' object
+object-name.c:1043	die	log for '%.*s' only has %d entries
+object-name.c:1627	die	%s
+object-name.c:1826	die	path '%s' exists on disk, but not in '%.*s'
+object-name.c:1832	die	path '%s' exists, but not '%s'\nhint: Did you mean '%.*s:%s' aka '%.*s:./%s'?
+object-name.c:1841	die	path '%s' does not exist in '%.*s'
+object-name.c:1870	die	path '%s' is in the index, but not at stage %d\nhint: Did you mean ':%d:%s'?
+object-name.c:1887	die	path '%s' is in the index, but not '%s'\nhint: Did you mean ':%d:%s' aka ':%d:./%s'?
+object-name.c:1895	die	path '%s' exists on disk, but not in the index
+object-name.c:1897	die	path '%s' does not exist (neither on disk nor in the index)
+object-name.c:1910	die	relative path syntax can't be used outside working tree
+object-name.c:1949	die	<object>:<path> required, only <object> '%s' given
+object-name.c:2065	die	invalid object name '%.*s'.
+object.c:57	die	invalid object type "%s"
+object.c:267	die	unable to parse object: %s
+oidset.c:55	die	could not open object name list: %s
+oidset.c:73	die	invalid object name: %s
+oidset.c:79	die_errno	Could not read '%s'
+pack-bitmap-write.c:110	die	Missing type information for %s (%d/%d)
+pack-bitmap-write.c:242	die	revision walk setup failed
+pack-bitmap-write.c:367	die	unable to load tree object %s
+pack-bitmap-write.c:471	die	Duplicate entry when writing index: %s
+pack-bitmap-write.c:660	die	Failed to write bitmap index
+pack-bitmap-write.c:837	die_errno	unable to make temporary bitmap file readable
+pack-bitmap-write.c:840	die_errno	unable to rename temporary bitmap file to '%s'
+pack-bitmap.c:1067	die	revision walk setup failed
+pack-bitmap.c:1161	die	revision walk setup failed
+pack-bitmap.c:1521	die	unable to get size of %s
+pack-bitmap.c:1527	die	unable to get size of %s
+pack-bitmap.c:2130	die	object '%s' not found in type bitmaps
+pack-bitmap.c:2134	die	object '%s' does not have a unique type
+pack-bitmap.c:2138	die	object '%s': real type '%s', expected: '%s'
+pack-bitmap.c:2153	die	object not in bitmap: '%s'
+pack-bitmap.c:2168	die	object not in bitmap: '%s'
+pack-bitmap.c:2185	die	failed to load bitmap indexes
+pack-bitmap.c:2188	die	you must specify exactly one commit to test
+pack-bitmap.c:2206	die	commit '%s' doesn't have an indexed bitmap
+pack-bitmap.c:2215	die	revision walk setup failed
+pack-bitmap.c:2233	die	mismatch in bitmap results
+pack-bitmap.c:2251	die	failed to load bitmap indexes
+pack-bitmap.c:2259	die	failed to load bitmap indexes
+pack-bitmap.c:2451	die	could not find '%s' in pack '%s' at offset %
+pack-bitmap.c:2488	die	unable to get disk usage of '%s'
+pack-revindex.c:177	die	dying as requested by '%s'
+pack-revindex.c:213	die	dying as requested by '%s'
+pack-write.c:132	die	The same object %s appears twice in the pack
+pack-write.c:249	die	cannot both write and verify reverse index
+pack-write.c:268	die_errno	could not stat: %s
+pack-write.c:280	die	failed to make %s readable
+pack-write.c:340	die	failed to make %s readable
+pack-write.c:392	die_errno	Failed seeking to start of '%s'
+pack-write.c:395	die_errno	Unable to reread header of '%s'
+pack-write.c:397	die_errno	Unexpected short read for header of '%s'
+pack-write.c:400	die_errno	Failed seeking to start of '%s'
+pack-write.c:417	die_errno	Failed to checksum '%s'
+pack-write.c:433	die	Unexpected checksum for %s (disk corruption?)
+pack-write.c:496	die	bad type %d
+pack-write.c:502	die	object size is too enormous to format
+pack-write.c:529	die_errno	unable to rename temporary file to '%s'
+pack-write.c:553	die_errno	unable to make temporary pack file readable
+pack-write.c:558	die_errno	unable to make temporary index file readable
+pack-write.c:591	die	could not write '%s' promisor file
+packfile.c:303	die	pack '%s' still has open windows to it
+packfile.c:639	die	packfile %s cannot be accessed
+packfile.c:641	die	offset beyond end of packfile (truncated pack?)
+packfile.c:643	die	offset before end of packfile (broken .idx?)
+packfile.c:657	die	packfile %s cannot be accessed
+packfile.c:673	die_errno	packfile %s cannot be mapped%s
+packfile.c:1236	die	I am totally screwed
+packfile.c:1935	die	offset before start of pack index for %s (corrupt index?)
+packfile.c:1939	die	offset beyond end of pack index for %s (truncated index?)
+pager.c:85	die	malformed build-time PAGER_ENV: %s
+pager.c:92	die	malformed build-time PAGER_ENV
+parallel-checkout.c:47	die	invalid value for '%s': '%s'
+parallel-checkout.c:482	die	failed to spawn checkout worker
+parallel-checkout.c:604	die_errno	failed to poll checkout workers
+parallel-checkout.c:631	die	error polling from checkout worker
+parse-options-cb.c:45	die	malformed expiration date '%s'
+parse-options.c:430	die	disallowed abbreviated or ambiguous option '%.*s'
+parse-options.c:1304	die	options '%s', '%s', '%s', and '%s' cannot be used together
+parse-options.c:1308	die	options '%s', '%s', and '%s' cannot be used together
+parse-options.c:1312	die	options '%s' and '%s' cannot be used together
+parse.c:167	die	bad boolean environment value '%s' for '%s'
+parse.c:180	die	failed to parse %s
+path.c:936	die	Could not make %s writable by group
+pathspec.c:158	die	Escape character '\' not allowed as last character in attr value
+pathspec.c:163	die	cannot use '%c' for value matching
+pathspec.c:176	die	Only one 'attr:' specification is allowed.
+pathspec.c:179	die	attr spec must not be empty
+pathspec.c:222	die	invalid attribute name %s
+pathspec.c:287	die	global 'glob' and 'noglob' pathspec settings are incompatible
+pathspec.c:294	die	global 'literal' pathspec setting is incompatible with all other global pathspec settings
+pathspec.c:334	die	invalid parameter for pathspec magic 'prefix'
+pathspec.c:355	die	Invalid pathspec magic '%.*s' in '%s'
+pathspec.c:360	die	Missing ')' at the end of pathspec magic in '%s'
+pathspec.c:398	die	Unimplemented pathspec magic '%c' in '%s'
+pathspec.c:457	die	%s: 'literal' and 'glob' are incompatible
+pathspec.c:473	die	'%s' is outside the directory tree
+pathspec.c:478	die	%s: '%s' is outside repository at '%s'
+pathspec.c:569	die	%s: pathspec magic not supported by this command: %s
+pathspec.c:614	die	empty string is not a valid pathspec. please use . instead if you meant to match all paths
+pathspec.c:636	die	pathspec '%s' is beyond a symbolic link
+pathspec.c:681	die	line is badly quoted: %s
+pkt-line.c:97	die_errno	unable to write flush packet
+pkt-line.c:104	die_errno	unable to write delim packet
+pkt-line.c:111	die_errno	unable to write response end packet
+pkt-line.c:158	die	protocol error: impossibly long line
+pkt-line.c:174	die_errno	packet write with format failed
+pkt-line.c:248	die	%s
+pkt-line.c:257	die	packet write failed - data exceeds max packet size
+pkt-line.c:358	die_errno	read error
+pkt-line.c:369	die	the remote end hung up unexpectedly
+pkt-line.c:431	die	protocol error: bad line length character: %.4s
+pkt-line.c:448	die	protocol error: bad line length %d
+pkt-line.c:456	die	protocol error: bad line length %d
+pkt-line.c:484	die	remote error: %s
+preload-index.c:150	die	unable to create threaded lstat: %s
+preload-index.c:155	die	unable to join threaded lstat
+pretty.c:143	die	invalid --pretty format: '%s' references an alias which points to itself
+pretty.c:198	die	invalid --pretty format: %s
+pretty.c:1078	die	unable to parse --pretty format
+pretty.c:2051	die	bad parent line in commit
+promisor-remote.c:45	die	promisor-remote: unable to fork off fetch subprocess
+promisor-remote.c:52	die_errno	promisor-remote: could not write to fetch subprocess
+promisor-remote.c:54	die_errno	promisor-remote: could not write to fetch subprocess
+promisor-remote.c:58	die_errno	promisor-remote: could not close stdin to fetch subprocess
+promisor-remote.c:280	die	could not fetch %s from promisor remote
+prompt.c:70	die	could not read %s%s
+protocol-caps.c:105	die	object-info: expected flush after arguments
+protocol.c:29	die	unknown value for config 'protocol.version': %s
+protocol.c:40	die	unknown value for %s: %s
+protocol.c:91	die	server is speaking an unknown protocol
+protocol.c:93	die	protocol error: server explicitly said version 0
+reachable.c:128	die	unable to enumerate additional recent objects
+reachable.c:164	die	unable to get object info for %s
+reachable.c:178	die	unknown object type for %s: %s
+reachable.c:183	die	unable to lookup %s
+reachable.c:246	die	could not load cruft pack .mtimes
+reachable.c:296	die	unable to create object '%s'
+reachable.c:339	die	revision walk setup failed
+reachable.c:347	die	unable to mark recent objects
+reachable.c:349	die	revision walk setup failed
+read-cache.c:96	die	index entry path is too long (% bytes)
+read-cache.c:656	die	will not add file alias '%s' ('%s' already exists in index)
+read-cache.c:672	die	cannot create an empty blob in the object database
+read-cache.c:781	die_errno	unable to stat '%s'
+read-cache.c:1844	die	unknown index entry format 0x%08x
+read-cache.c:1860	die	malformed name field in the index, near path '%s'
+read-cache.c:1927	die	unordered stage entries in index
+read-cache.c:1930	die	multiple stage entries for merged file '%s'
+read-cache.c:1933	die	unordered stage entries for '%s'
+read-cache.c:2048	die	index file corrupt
+read-cache.c:2192	die	unable to create load_cache_entries thread: %s
+read-cache.c:2205	die	unable to join load_cache_entries thread: %s
+read-cache.c:2253	die_errno	%s: index file open failed
+read-cache.c:2257	die_errno	%s: cannot stat the open index
+read-cache.c:2261	die	%s: index file smaller than expected
+read-cache.c:2265	die_errno	%s: unable to map index file%s
+read-cache.c:2308	die	unable to create load_index_extensions thread: %s
+read-cache.c:2335	die	unable to join load_index_extensions thread: %s
+read-cache.c:2366	die	index file corrupt
+read-cache.c:2440	die	broken index, expect %s in %s, got %s
+read-cache.c:3020	die	cannot write split index for a sparse index
+read-cache.c:3813	die	tree-ish %s not found.
+read-cache.c:3816	die	bad tree-ish %s
+read-cache.c:3852	die	unable to read tree entries %s
+read-cache.c:3927	die	unexpected diff status %c
+read-cache.c:3932	die	updating files failed
+ref-filter.c:890	die	failed to find '%s'
+ref-filter.c:1172	die	format: %%(%s) atom used without a %%(%s) atom
+ref-filter.c:1362	die	%s
+ref-filter.c:1364	die	this command reject atom %%(%.*s)
+ref-filter.c:1371	die	--format=%.*s cannot be used with --python, --shell, --tcl
+ref-filter.c:2050	die	Eh?  Object of type %d?
+ref-filter.c:2698	die	malformed object at '%s'
+ref-filter.c:2997	die	filter_refs: invalid type
+ref-filter.c:3068	die	%s
+ref-filter.c:3070	die	%s
+ref-filter.c:3226	die	%s
+ref-filter.c:3246	die	%s
+ref-filter.c:3320	die	malformed object name %s
+reflog-walk.c:154	die	cannot walk reflogs for %s
+reflog-walk.c:179	die	no current branch
+refs.c:681	die	could not retrieve `%s`
+refs.c:691	die	invalid branch name: %s = %s
+refs.c:1119	die	log for %s is empty
+refs.c:1299	die	update_ref failed for ref '%s': %s	[via str]
+refs.c:2312	die	ref updates aborted by hook
+refs/files-backend.c:300	die	loose refname is dangerous: %s
+refs/files-backend.c:1241	die	failure preparing to create packed reference %s: %s
+refs/files-backend.c:1254	die	error while iterating over references
+refs/files-backend.c:1257	die	unable to write new packed-refs: %s
+refs/packed-backend.c:179	die_errno	error ummapping packed-refs file %s
+refs/packed-backend.c:260	die	unterminated line in %s: %.*s
+refs/packed-backend.c:262	die	unterminated line in %s: %.75s...
+refs/packed-backend.c:273	die	unexpected line in %s: %.*s
+refs/packed-backend.c:275	die	unexpected line in %s: %.75s...
+refs/packed-backend.c:502	die_errno	couldn't read %s
+refs/packed-backend.c:509	die_errno	couldn't stat %s
+refs/packed-backend.c:519	die_errno	couldn't read %s
+refs/packed-backend.c:878	die	packed refname is dangerous: %s
+refs/ref-cache.c:219	die	Reference directory conflict: %s
+refs/ref-cache.c:222	die	Duplicated ref, and SHA1s don't match: %s
+refspec.c:174	die	invalid refspec '%s'
+remote-curl.c:190	die	invalid quoting in push-option value: '%s'
+remote-curl.c:220	die	unknown object format '%s'
+remote-curl.c:299	die	%sinfo/refs not valid: could not determine hash algorithm; is this a git repository?
+remote-curl.c:314	die	%sinfo/refs not valid: is this a git repository?
+remote-curl.c:415	die	invalid server response; expected service, got flush packet
+remote-curl.c:446	die	invalid server response; got '%s'
+remote-curl.c:507	die	repository '%s' not found
+remote-curl.c:511	die	Authentication failed for '%s'
+remote-curl.c:515	die	unable to access '%s' with http.pinnedPubkey configuration: %s
+remote-curl.c:519	die	unable to access '%s': %s
+remote-curl.c:659	die	shouldn't have EOF when not gentle on EOF
+remote-curl.c:671	die	remote server sent unexpected response end packet
+remote-curl.c:768	die	remote-curl: bad line length character: %.4s
+remote-curl.c:770	die	remote-curl: unexpected response end packet
+remote-curl.c:886	die	cannot handle pushes this big
+remote-curl.c:1003	die	cannot deflate request; zlib deflate error %d
+remote-curl.c:1007	die	cannot deflate request; zlib end error %d
+remote-curl.c:1151	die	dumb http transport does not support shallow capabilities
+remote-curl.c:1214	die	cannot fetch by sha1 over smart http
+remote-curl.c:1258	die	protocol error: expected sha/ref, got '%s'
+remote-curl.c:1264	die	protocol error: expected sha/ref, got '%s'
+remote-curl.c:1276	die	http transport does not support %s
+remote-curl.c:1304	die	protocol error: expected '<url> <path>', missing space
+remote-curl.c:1310	die	failed to download file at URL '%s'
+remote-curl.c:1335	die	git-http-push failed
+remote-curl.c:1417	die	http transport does not support %s
+remote-curl.c:1568	die	remote-curl: fetch attempted without a local repo
+remote.c:223	die	branch %s was not found in the repository
+remote.c:645	die	unrecognized value transfer.credentialsInUrl: '%s'
+remote.c:663	die	URL '%s' uses plaintext credentials
+remote.c:758	die	Cannot fetch both %s and %s to %s
+remote.c:766	die	%s tracks both %s and %s
+remote.c:834	die	key '%s' of pattern had no '*'
+remote.c:844	die	value '%s' of pattern has no '*'
+remote.c:1321	die	%s cannot be resolved to branch
+remote.c:2099	die	couldn't find remote ref %s
+remote.c:2200	die	revision walk setup failed
+remote.c:2798	die	cannot strip one component off url '%s'
+replace-object.c:33	die	duplicate replace ref: %s
+replace-object.c:85	die	replace depth too high for object %s
+repo-settings.c:112	die	unknown fetch negotiation algorithm '%s'
+rerere.c:208	die	corrupt MERGE_RR
+rerere.c:217	die	corrupt MERGE_RR
+rerere.c:220	die	corrupt MERGE_RR
+rerere.c:255	die	unable to write rerere record
+rerere.c:260	die	unable to write rerere record
+rerere.c:712	die	unable to write new index file
+rerere.c:795	die_errno	cannot unlink stray '%s'
+rerere.c:873	die	could not create directory '%s'
+rerere.c:1200	die_errno	unable to open rr-cache directory
+revision.c:393	die	bad object %s
+revision.c:429	die	bad object %s
+revision.c:449	die	unable to parse commit %s
+revision.c:492	die	%s is unknown object
+revision.c:884	die	compact_treesame %u
+revision.c:895	die	compact_treesame %u
+revision.c:909	die	compact_treesame parents mismatch
+revision.c:931	die	update_treesame %s
+revision.c:1028	die	cannot simplify commit %s (because of %s)
+revision.c:1073	die	cannot simplify commit %s (invalid %s)
+revision.c:1091	die	bad tree compare for commit %s
+revision.c:1447	die	--ancestry-path given but there are no bottom commits
+revision.c:1602	die	unsupported section for hidden refs: %s
+revision.c:1605	die	--exclude-hidden= passed more than once
+revision.c:1812	die	unable to add index blob to traversal
+revision.c:1976	die	--merge without HEAD?
+revision.c:1979	die	--merge without MERGE_HEAD?
+revision.c:2018	die	Invalid symmetric difference expression %sInvalid revision range %s
+revision.c:2262	die	'%s': not a non-negative integer
+revision.c:2356	die	'%s': not a non-negative integer
+revision.c:2387	die	--left-only is incompatible with --right-only or --cherry
+revision.c:2392	die	options '%s' and '%s' cannot be used together
+revision.c:2396	die	options '%s' and '%s' cannot be used together
+revision.c:2405	die	options '%s' and '%s' cannot be used together
+revision.c:2410	die	options '%s' and '%s' cannot be used together
+revision.c:2437	die	--unpacked=<packfile> no longer supported
+revision.c:2479	die	'%s': not a non-negative integer
+revision.c:2641	die	options '%s' and '%s' cannot be used together
+revision.c:2834	die	invalid option '%s' in --stdin mode
+revision.c:2839	die	bad revision '%s'
+revision.c:2855	die	your current branch appears to be broken
+revision.c:2858	die	your current branch '%s' does not have any commits yet
+revision.c:2919	die	--stdin given twice?
+revision.c:2944	die	bad revision '%s'
+revision.c:3040	die	options '%s' and '%s' cannot be used together
+revision.c:3042	die	cannot combine --walk-reflogs with history-limiting options
+revision.c:3044	die	options '%s' and '%s' cannot be used together
+revision.c:3046	die	object filtering requires --objects
+revision.c:3052	die	options '%s' and '%s' cannot be used together
+revision.c:3055	die	options '%s' and '%s' cannot be used together
+revision.c:3057	die	options '%s' and '%s' cannot be used together
+revision.c:3059	die	the option '%s' requires '%s'
+revision.c:3063	die	-L does not yet support diff formats besides -p and -s
+revision.c:3206	die	mark_redundant_parents %d %d %d %d
+revision.c:3747	die	Failed to traverse parents of commit %s
+revision.c:4196	die	Failed to traverse parents of commit %s
+revision.c:4205	die	Failed to simplify parents of commit %s
+run-command.c:511	die_errno	sigfillset
+run-command.c:514	die_errno	sigprocmask
+run-command.c:527	die_errno	sigprocmask
+run-command.c:1320	die_errno	poll failed
+run-command.c:1646	die_errno	poll
+run-command.c:1660	die_errno	read
+scalar.c:40	die	'%s' does not exist
+scalar.c:42	die_errno	could not switch to '%s'
+scalar.c:44	die	need a working directory
+scalar.c:54	die_errno	could not switch to '%s'
+scalar.c:61	die	Scalar enlistments require a worktree
+scalar.c:222	die	Scalar enlistments require a worktree
+scalar.c:405	die	not implemented
+scalar.c:452	die	cannot deduce worktree name from '%s'
+scalar.c:461	die	directory '%s' exists already
+scalar.c:579	die	`scalar list` does not take arguments
+scalar.c:952	die	-C requires a <directory>
+scalar.c:954	die_errno	could not change to '%s'
+scalar.c:960	die	-c requires a <key>=<value> argument
+send-pack.c:44	die	bad %s argument: %s
+send-pack.c:99	die_errno	git pack-objects failed
+send-pack.c:121	die_errno	error writing to pack-objects
+send-pack.c:385	die	failed to sign the push certificate
+send-pack.c:408	die	the receiving end asked to sign an invalid nonce <%.*s>
+send-pack.c:418	die	the receiving end asked to sign an invalid nonce <%.*s>
+send-pack.c:442	die	send-pack: unable to fork off fetch subprocess
+send-pack.c:453	die	invalid length read %d
+send-pack.c:455	die	invalid hash
+send-pack.c:539	die	the receiving end does not support this repository's hash algorithm
+send-pack.c:548	die	the receiving end does not support --signed push
+send-pack.c:557	die	the receiving end does not support --atomic push
+send-pack.c:562	die	the receiving end does not support push options
+send-pack.c:686	die	send-pack: unable to fork off sideband demultiplexer
+sequencer.c:431	die	unknown action: %d
+sequencer.c:645	die	Invalid cleanup mode %s
+sequencer.c:1363	die	couldn't look up newly created commit
+sequencer.c:1365	die	could not parse newly created commit
+sequencer.c:1413	die	unable to resolve HEAD after creating commit
+sequencer.c:1790	die	unknown command: %d
+sequencer.c:3255	die	could not parse %s
+sequencer.c:3262	die_errno	could not read '%s'
+sequencer.c:4496	die	Cannot autostash
+sequencer.c:4499	die	Unexpected stash response: '%s'
+sequencer.c:4505	die	Could not create directory for '%s'
+sequencer.c:4510	die	could not reset --hard
+sequencer.c:4513	die	could not read index
+serve.c:43	die	object-format capability requires an argument
+serve.c:47	die	unknown object format '%s'
+serve.c:228	die	command '%s' requested after already requesting command '%s'
+serve.c:231	die	invalid command '%s'
+serve.c:274	die	unknown capability '%s'
+serve.c:309	die	no command requested
+serve.c:312	die	mismatched object format: server %s; client %s\n
+setup.c:150	die	'%s' is outside repository at '%s'
+setup.c:193	die_errno	failed to stat '%s'
+setup.c:202	die	%s: no such path in the working tree.\nUse 'git <command> -- <path>...' to specify paths that do not exist locally.
+setup.c:215	die	ambiguous argument '%s': unknown revision or path not in the working tree.\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'
+setup.c:281	die	option '%s' must come before non-option arguments
+setup.c:300	die	ambiguous argument '%s': both revision and filename\nUse '--' to separate paths from revisions, like this:\n'git <command> [<revision>...] -- [<file>...]'
+setup.c:325	die_errno	failed to read %s
+setup.c:436	die	unable to set up work tree using invalid config
+setup.c:440	die	this operation must be run in a work tree
+setup.c:656	die	%s
+setup.c:803	die_errno	error opening '%s'
+setup.c:805	die	too large to be a .git file: '%s'
+setup.c:807	die	error reading %s
+setup.c:809	die	invalid gitfile format: %s
+setup.c:811	die	no path in gitfile: %s
+setup.c:813	die	not a git repository: %s
+setup.c:915	die	'$%s' too big
+setup.c:929	die	not a git repository: '%s'
+setup.c:958	die_errno	cannot chdir to '%s'
+setup.c:960	die_errno	cannot chdir to '%s'
+setup.c:963	die_errno	cannot come back to cwd
+setup.c:991	die_errno	cannot chdir to '%s'
+setup.c:1019	die_errno	cannot come back to cwd
+setup.c:1029	die_errno	cannot come back to cwd
+setup.c:1068	die_errno	cannot come back to cwd
+setup.c:1076	die_errno	cannot come back to cwd
+setup.c:1090	die_errno	failed to stat '%*s%s%s'
+setup.c:1205	die	detected dubious ownership in repository at '%s'\n%sTo add an exception for this directory, call:\n\n\tgit config --global --add safe.directory %s
+setup.c:1484	die_errno	Unable to read current working directory
+setup.c:1493	die	cannot change to '%s'
+setup.c:1499	die	cannot change to '%s'
+setup.c:1504	die	not a git repository (or any of the parent directories): %s
+setup.c:1510	die	not a git repository (or any parent up to mount point %s)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+setup.c:1521	die	detected dubious ownership in repository at '%s'\n%sTo add an exception for this directory, call:\n\n\tgit config --global --add safe.directory %s
+setup.c:1532	die	cannot use bare repository '%s' (safe.bareRepository is '%s')
+setup.c:1662	die	problem with core.sharedRepository filemode value (0%.3o).\nThe owner of files must always have read and write permissions.
+setup.c:1726	die_errno	fork failed
+setup.c:1731	die_errno	setsid failed
+setup.c:1776	die_errno	cannot stat '%s'
+setup.c:1782	die_errno	cannot stat template '%s'
+setup.c:1787	die_errno	cannot opendir '%s'
+setup.c:1799	die_errno	cannot readlink '%s'
+setup.c:1801	die_errno	cannot symlink '%s' '%s'
+setup.c:1807	die_errno	cannot copy '%s' to '%s'
+setup.c:1994	die	failed to set up refs db: %s
+setup.c:2011	die	invalid initial branch name: '%s'
+setup.c:2102	die	unable to handle file type %d
+setup.c:2105	die_errno	unable to move %s to %s
+setup.c:2121	die	attempt to reinitialize repository with different hash
+setup.c:2127	die	unknown hash algorithm '%s'
+setup.c:2146	die	%s already exists
+setup.c:2149	die	%s already exists
+sha1dc_git.c:23	die	SHA-1 appears to be part of a collision attack: %s
+shallow.c:88	die	bad shallow line: %s
+shallow.c:235	die	revision walk setup failed
+shallow.c:239	die	no commits selected for shallow requests
+shallow.c:257	die	unable to parse commit %s
+shallow.c:289	die	shallow file has changed since we read it
+shallow.c:368	die_errno	failed to write to %s
+shallow.c:393	die_errno	failed to write to %s
+shallow.c:448	die_errno	failed to write to %s
+shallow.c:593	die	unable to parse commit %s
+shell.c:19	die	bad argument
+shell.c:21	die	bad command
+shell.c:45	die	could not determine user's home directory; HOME is unset
+shell.c:47	die	could not chdir to user's home directory
+shell.c:107	die	invalid command format: input too long
+shell.c:177	die	Interactive git shell is not enabled.\nhint: ~/ should exist and have read and execute access.
+shell.c:189	die	Run with no arguments or with -c cmd
+shell.c:226	die	unrecognized command '%s'
+shell.c:229	die	invalid command format '%s': %s
+sideband.c:253	die	remote error: %s
+sideband.c:329	die	%s
+split-index.c:14	die	cannot use split index with a sparse index
+split-index.c:122	die	position for delete %d exceeds base index size %d
+split-index.c:135	die	position for replacement %d exceeds base index size %d
+split-index.c:138	die	too many replacements (%d vs %d)
+split-index.c:142	die	entry %d is marked as both replaced and deleted
+split-index.c:146	die	corrupt link extension, entry %d should have zero length name
+split-index.c:180	die	corrupt link extension, entry %d should have non-zero length name
+strbuf.c:98	die	you want to use way too much memory
+strbuf.c:237	die	you want to use way too much memory
+strbuf.c:239	die	`pos' is too far after the end of the buffer
+strbuf.c:241	die	`pos + len' is too far after the end of the buffer
+strbuf.c:264	die	`pos' is too far after the end of the buffer
+strbuf.c:273	die	you want to use way too much memory
+strbuf.c:631	die	Out of memory, getdelim failed
+string-list.c:292	die	internal error in string_list_split(): list->strdup_strings must be set
+string-list.c:318	die	internal error in string_list_split_in_place(): list->strdup_strings must not be set
+sub-process.c:190	die	subprocess '%s' requested unsupported capability '%s'
+submodule-config.c:301	die	bad %s argument: %s
+submodule-config.c:312	die	negative values not allowed for submodule.fetchJobs
+submodule-config.c:354	die	bad %s argument: %s
+submodule-config.c:371	die	bad %s argument: %s
+submodule-config.c:388	die	bad %s argument: %s
+submodule-config.c:510	die	invalid value for '%s'
+submodule.c:124	die	Cannot change unmerged .gitmodules, resolve merge conflicts first
+submodule.c:153	die	Cannot change unmerged .gitmodules, resolve merge conflicts first
+submodule.c:175	die	staging updated .gitmodules failed
+submodule.c:355	die	in unpopulated submodule '%s'
+submodule.c:386	die	Pathspec '%s' is in submodule '%.*s'
+submodule.c:461	die	bad --ignore-submodules argument: %s
+submodule.c:919	die	revision walk setup failed
+submodule.c:996	die	submodule entry '%s' (%s) is a %s, not a commit
+submodule.c:1078	die	Could not run 'git rev-list <commits> --not --remotes -n 1' command in submodule %s
+submodule.c:1207	die	process for submodule '%s' failed
+submodule.c:1236	die	Failed to resolve HEAD as a valid ref.
+submodule.c:1858	die	index file corrupt
+submodule.c:1896	die	'%s' not recognized as a git repository
+submodule.c:1913	die	Could not run 'git status --porcelain=2' in submodule %s
+submodule.c:1954	die	'git status --porcelain=2' failed in submodule %s
+submodule.c:2029	die	could not start 'git status' in submodule '%s'
+submodule.c:2042	die	could not run 'git status' in submodule '%s'
+submodule.c:2078	die	could not recurse into submodule '%s'
+submodule.c:2100	die	could not reset submodule index
+submodule.c:2285	die	relocate_gitdir for submodule '%s' with more than one worktree not supported
+submodule.c:2297	die	could not lookup name for submodule '%s'
+submodule.c:2301	die	refusing to move '%s' into an existing git dir
+submodule.c:2304	die	could not create directory '%s'
+submodule.c:2335	die	could not recurse into submodule '%s'
+submodule.c:2376	die	could not lookup name for submodule '%s'
+submodule.c:2435	die	could not start ls-files in ..
+submodule.c:2476	die	ls-tree returned unexpected return code %d
+t/helper/test-advise.c:9	die	usage: %s <advice>
+t/helper/test-bloom.c:94	die	cannot parse oid '%s'
+t/helper/test-bundle-uri.c:52	die	failed to open '%s'
+t/helper/test-bundle-uri.c:90	die	bad repository '%s'
+t/helper/test-bundle-uri.c:91	die	no remote configured to get bundle URIs from
+t/helper/test-bundle-uri.c:94	die	remote '%s' has no configured URL
+t/helper/test-cache-entry.c:20	die	usage: test-tool cache-entry <namelen>
+t/helper/test-cache-entry.c:25	die	cannot parse namelen '%s'
+t/helper/test-cache-entry.c:30	die	failed to create cache entry
+t/helper/test-cache-tree.c:39	die	unable to read index file
+t/helper/test-cache-tree.c:44	die	not a tree object: %s
+t/helper/test-cache-tree.c:66	die	Unhandled subcommand '%s'
+t/helper/test-config.c:224	die	%s: Please check the syntax and the function name
+t/helper/test-dir-iterator.c:30	die	invalid option '%s'
+t/helper/test-dir-iterator.c:34	die	dir-iterator needs exactly one non-option argument
+t/helper/test-dump-cache-tree.c:70	die	unable to read index file
+t/helper/test-dump-fsmonitor.c:13	die	unable to read index file
+t/helper/test-dump-untracked-cache.c:58	die	unable to read index file
+t/helper/test-env-helper.c:27	die	unrecognized --type argument, %s
+t/helper/test-fake-ssh.c:15	die	Need a TRASH_DIRECTORY!
+t/helper/test-fake-ssh.c:19	die	Could not write to %s
+t/helper/test-fast-rebase.c:125	die	usage: read the code, figure out how to use it, then do so
+t/helper/test-fast-rebase.c:132	die	Cannot read HEAD
+t/helper/test-fast-rebase.c:212	die	Failed to update %s
+t/helper/test-fast-rebase.c:215	die	unable to update HEAD
+t/helper/test-fast-rebase.c:228	die	Failed to update %s
+t/helper/test-fast-rebase.c:233	die	unable to write %s
+t/helper/test-find-pack.c:38	die	cannot parse %s as an object name
+t/helper/test-find-pack.c:47	die	bad packfile count %d instead of %d
+t/helper/test-fsmonitor-client.c:18	die	fsmonitor--daemon not available on this platform
+t/helper/test-fsmonitor-client.c:31	die	unable to read index file
+t/helper/test-fsmonitor-client.c:33	die	index file does not have fsmonitor extension
+t/helper/test-fsmonitor-client.c:56	die	could not query fsmonitor--daemon
+t/helper/test-fsmonitor-client.c:222	die	Unhandled subcommand: '%s'
+t/helper/test-genzeros.c:21	die_errno	write error
+t/helper/test-genzeros.c:29	die_errno	write error
+t/helper/test-hash-speed.c:32	die	usage: test-tool hash-speed algo_name
+t/helper/test-hash.c:27	die	OOPS
+t/helper/test-hash.c:42	die_errno	test-hash
+t/helper/test-hexdump.c:16	die_errno	failure reading stdin
+t/helper/test-json-writer.c:407	die	line[%d]: expected: <s>
+t/helper/test-json-writer.c:420	die	line[%d]: invalid integer value
+t/helper/test-json-writer.c:432	die	line[%d]: invalid float value
+t/helper/test-json-writer.c:478	die	expected first line to be 'object' or 'array'
+t/helper/test-json-writer.c:565	die	unrecognized token: '%s'
+t/helper/test-json-writer.c:569	die	json not terminated: '%s'
+t/helper/test-lazy-init-name-hash.c:47	die	non-threaded code path used
+t/helper/test-lazy-init-name-hash.c:83	die	non-threaded code path used
+t/helper/test-lazy-init-name-hash.c:224	die	cannot combine dump, perf, or analyze
+t/helper/test-lazy-init-name-hash.c:226	die	count not valid with dump
+t/helper/test-lazy-init-name-hash.c:228	die	cannot use both single and multi with dump
+t/helper/test-lazy-init-name-hash.c:230	die	dump requires either single or multi
+t/helper/test-lazy-init-name-hash.c:237	die	cannot combine dump, perf, or analyze
+t/helper/test-lazy-init-name-hash.c:239	die	cannot use single or multi with perf
+t/helper/test-lazy-init-name-hash.c:243	die	multi is slower
+t/helper/test-lazy-init-name-hash.c:249	die	analyze must be at least 500
+t/helper/test-lazy-init-name-hash.c:253	die	cannot use single or multi with analyze
+t/helper/test-lazy-init-name-hash.c:259	die	require either -s or -m or both
+t/helper/test-match-trees.c:17	die	cannot parse %s as an object name
+t/helper/test-match-trees.c:19	die	cannot parse %s as an object name
+t/helper/test-match-trees.c:22	die	not a tree-ish %s
+t/helper/test-match-trees.c:25	die	not a tree-ish %s
+t/helper/test-oid-array.c:27	die	not a hexadecimal oid: %s
+t/helper/test-oid-array.c:31	die	not a hexadecimal oid: %s
+t/helper/test-oid-array.c:38	die	unknown command: %s
+t/helper/test-oidtree.c:29	die	insert not a hexadecimal oid: %s
+t/helper/test-oidtree.c:34	die	contains not a hexadecimal oid: %s
+t/helper/test-oidtree.c:47	die	unknown command: %s
+t/helper/test-pack-mtimes.c:13	die	could not load pack .mtimes
+t/helper/test-pack-mtimes.c:18	die	could not load object id at position %
+t/helper/test-pack-mtimes.c:52	die	could not find pack '%s'
+t/helper/test-parse-options.c:65	die	malformed --expect option
+t/helper/test-parse-options.c:70	die	malformed --expect option, lacking a colon
+t/helper/test-parse-options.c:74	die	malformed --expect option, duplicate %s
+t/helper/test-parse-options.c:95	die	malformed output format, output lacking colon: %s
+t/helper/test-partial-clone.c:23	die	could not init repo
+t/helper/test-partial-clone.c:25	die	could not parse oid
+t/helper/test-partial-clone.c:27	die	could not obtain object info
+t/helper/test-partial-clone.c:36	die	too few arguments
+t/helper/test-partial-clone.c:41	die	invalid argument '%s'
+t/helper/test-path-utils.c:22	die	Empty path is not supported
+t/helper/test-path-utils.c:24	die	Path "%s" is not absolute
+t/helper/test-path-utils.c:26	die	Path "%s" could not be normalized
+t/helper/test-path-utils.c:40	die	Bad value: %s\n
+t/helper/test-path-utils.c:264	die	min_len > max_len
+t/helper/test-path-utils.c:347	die	Path "%s" could not be normalized
+t/helper/test-path-utils.c:444	die_errno	could not open '%s'
+t/helper/test-path-utils.c:446	die_errno	could not skip %d bytes
+t/helper/test-path-utils.c:450	die_errno	could not read '%s'
+t/helper/test-path-utils.c:454	die_errno	could not write to stdout
+t/helper/test-pkt-line.c:35	die_errno	failed to read from stdin
+t/helper/test-pkt-line.c:120	die	too few arguments
+t/helper/test-pkt-line.c:135	die	invalid argument '%s'
+t/helper/test-proc-receive.c:41	die	die with the --die-read-version option
+t/helper/test-proc-receive.c:56	die	bad protocol version: %d
+t/helper/test-proc-receive.c:69	die	die with the --die-write-version option
+t/helper/test-proc-receive.c:93	die	die with the --die-read-commands option
+t/helper/test-proc-receive.c:99	die	protocol error: expected 'old new ref', got '%s'
+t/helper/test-proc-receive.c:119	die	die with the --die-read-push-options option
+t/helper/test-proc-receive.c:195	die	die with the --die-write-report option
+t/helper/test-progress.c:65	die	invalid input: '%s'\n
+t/helper/test-progress.c:71	die	invalid input: '%s'\n
+t/helper/test-progress.c:79	die	invalid input: '%s'\n
+t/helper/test-progress.c:82	die	invalid input: '%s'\n
+t/helper/test-progress.c:90	die	invalid input: '%s'\n
+t/helper/test-reach.c:64	die	failed to resolve %s
+t/helper/test-reach.c:70	die	failed to load commit for input %s resulting in oid %s\n
+t/helper/test-reach.c:76	die	failed to load commit for input %s resulting in oid %s\n
+t/helper/test-reach.c:104	die	unexpected start of line: %c
+t/helper/test-reach.c:161	die	commit %s is not marked reachable
+t/helper/test-reach.c:171	die	too many commits marked reachable
+t/helper/test-read-cache.c:34	die	%s not in index
+t/helper/test-ref-store.c:45	die	unknown flag "%s"
+t/helper/test-ref-store.c:57	die	%s required
+t/helper/test-ref-store.c:72	die	ref store required
+t/helper/test-ref-store.c:81	die	strbuf_git_path_submodule failed: %d
+t/helper/test-ref-store.c:100	die	no such worktree: %s
+t/helper/test-ref-store.c:105	die	unknown backend %s
+t/helper/test-ref-store.c:108	die	no ref store
+t/helper/test-ref-store.c:289	die	cannot parse %s as %s
+t/helper/test-ref-store.c:305	die	cannot parse %s as %s
+t/helper/test-ref-store.c:307	die	cannot parse %s as %s
+t/helper/test-ref-store.c:354	die	ref function required
+t/helper/test-ref-store.c:359	die	unknown function %s
+t/helper/test-regex.c:29	die	failed regcomp() for pattern '%s'
+t/helper/test-regex.c:31	die	no match of pattern '%s' to string '%s'
+t/helper/test-regex.c:35	die	regex bug confirmed: re-build git with NO_REGEX=1
+t/helper/test-regex.c:83	die	do not recognize flag %s
+t/helper/test-regex.c:95	die	failed regcomp() for pattern '%s' (%s)
+t/helper/test-regex.c:106	die	failed regexec() for subject '%s' (%s)
+t/helper/test-repository.c:25	die	Couldn't init repo
+t/helper/test-repository.c:32	die	Couldn't parse commit
+t/helper/test-repository.c:55	die	Couldn't init repo
+t/helper/test-repository.c:66	die	Couldn't parse commit
+t/helper/test-repository.c:69	die	Couldn't get commit tree
+t/helper/test-repository.c:83	die	must have at least 2 arguments
+t/helper/test-repository.c:87	die	not enough arguments
+t/helper/test-repository.c:89	die	cannot parse oid '%s'
+t/helper/test-repository.c:94	die	not enough arguments
+t/helper/test-repository.c:96	die	cannot parse oid '%s'
+t/helper/test-repository.c:99	die	unrecognized '%s'
+t/helper/test-revision-walking.c:40	die	revision walk setup failed
+t/helper/test-rot13-filter.c:70	die	expected key '%s', got '%s'
+t/helper/test-rot13-filter.c:91	die	required '%s' capability not available from remote
+t/helper/test-rot13-filter.c:114	die	our capability '%s' is not available from remote
+t/helper/test-rot13-filter.c:157	die	bad list_available_blobs end
+t/helper/test-rot13-filter.c:212	die	unexpected EOF while expecting pathname
+t/helper/test-rot13-filter.c:234	die	Unknown message '%s'
+t/helper/test-rot13-filter.c:251	die	bad command '%s'
+t/helper/test-rot13-filter.c:283	die	%s write error
+t/helper/test-rot13-filter.c:291	die	failed to write buffer to stdout
+t/helper/test-rot13-filter.c:311	die	bad initialize: '%s'
+t/helper/test-rot13-filter.c:315	die	bad version: '%s'
+t/helper/test-rot13-filter.c:319	die	bad version end: '%s'
+t/helper/test-rot13-filter.c:352	die_errno	failed to open log file
+t/helper/test-rot13-filter.c:379	die_errno	error closing logfile
+t/helper/test-run-command.c:167	die	Could not open the current directory
+t/helper/test-run-command.c:191	die	No tests match!
+t/helper/test-run-command.c:358	die	Could not start child process
+t/helper/test-run-command.c:363	die	Could not delete '%s'
+t/helper/test-run-command.c:366	die	Child did not finish
+t/helper/test-run-command.c:376	die	Could not read stdin
+t/helper/test-run-command.c:409	die	env specifier without a value
+t/helper/test-scrap-cache-tree.c:17	die	unable to read index file
+t/helper/test-scrap-cache-tree.c:21	die	unable to write index file
+t/helper/test-simple-ipc.c:18	die	simple IPC not available on this platform
+t/helper/test-simple-ipc.c:686	die	Unhandled subcommand: '%s'
+t/helper/test-strcmp-offset.c:10	die	usage: %s <string1> <string2>
+t/helper/test-submodule.c:151	die	please make sure that the .gitmodules file is in the working tree
+t/helper/test-submodule.c:172	die	please make sure that the .gitmodules file is in the working tree
+t/helper/test-subprocess.c:12	die	No git repo found
+t/helper/test-tool.c:130	die	Could not cd to '%s'
+t/helper/test-trace2.c:53	die	expect <exit_code>
+t/helper/test-trace2.c:73	die	expect <exit_code>
+t/helper/test-trace2.c:93	die	expect <error_message>
+t/helper/test-trace2.c:189	die	%s
+t/helper/test-trace2.c:194	die	%s
+t/helper/test-trace2.c:250	die	%s
+t/helper/test-trace2.c:252	die	%s
+t/helper/test-trace2.c:254	die	%s
+t/helper/test-trace2.c:304	die	%s
+t/helper/test-trace2.c:306	die	%s
+t/helper/test-trace2.c:308	die	%s
+t/helper/test-trace2.c:310	die	%s
+t/helper/test-trace2.c:316	die	failed to create thread[%d]
+t/helper/test-trace2.c:321	die	failed to join thread[%d]
+t/helper/test-trace2.c:342	die	%s
+t/helper/test-trace2.c:346	die	invalid value[%s] -- %s
+t/helper/test-trace2.c:390	die	%s
+t/helper/test-trace2.c:392	die	%s
+t/helper/test-trace2.c:394	die	%s
+t/helper/test-trace2.c:396	die	%s
+t/helper/test-trace2.c:402	die	failed to create thread[%d]
+t/helper/test-trace2.c:407	die	failed to join thread[%d]
+t/helper/test-truncate.c:14	die	expected filename and size
+t/helper/test-truncate.c:18	die	invalid size
+t/helper/test-truncate.c:23	die_errno	failed to truncate file
+t/helper/test-urlmatch-normalization.c:32	die	%s
+t/helper/test-urlmatch-normalization.c:47	die	%s
+t/helper/test-wildmatch.c:9	die	Forward slash is not allowed at the beginning of the\npattern because Windows does not like it. Use `XXX/' instead.
+t/helper/test-write-cache.c:20	die	unable to write index file
+t/helper/test-xml-encode.c:21	die_errno	Could not read <stdin>
+tag.c:240	die	bad tag
+tempfile.c:255	die_errno	Unable to create temporary file '%s'
+trailer.c:774	die_errno	could not read input file '%s'
+trailer.c:777	die_errno	could not read from stdin
+trailer.c:1027	die_errno	could not stat %s
+trailer.c:1029	die	file %s is not a regular file
+trailer.c:1031	die	file %s is not writable by user
+trailer.c:1043	die_errno	could not open temporary file
+trailer.c:1096	die_errno	could not rename temporary file to %s
+transport-helper.c:67	die_errno	full write to remote helper failed
+transport-helper.c:96	die_errno	full write to remote helper failed
+transport-helper.c:150	die	unable to find remote helper for '%s'
+transport-helper.c:166	die_errno	can't dup helper output fd
+transport-helper.c:219	die	unknown mandatory capability %s; this remote helper probably needs newer version of Git
+transport-helper.c:502	die	couldn't run fast-import
+transport-helper.c:525	die	error while running fast-import
+transport-helper.c:554	die	could not read ref %s
+transport-helper.c:580	die_errno	can't dup helper output fd
+transport-helper.c:599	die	unknown response to connect: %s
+transport-helper.c:666	die	operation not supported by protocol
+transport-helper.c:669	die	can't connect to subservice %s
+transport-helper.c:763	die	'option' without a matching 'ok/error' directive
+transport-helper.c:806	die	expected ok/error, helper said '%s'
+transport-helper.c:950	die	helper %s does not support dry-run
+transport-helper.c:953	die	helper %s does not support --signed
+transport-helper.c:956	die	helper %s does not support --signed=if-asked
+transport-helper.c:961	die	helper %s does not support --atomic
+transport-helper.c:965	die	helper %s does not support --%s
+transport-helper.c:972	die	helper %s does not support 'push-option'
+transport-helper.c:1072	die	remote-helper doesn't support push; refspec needed
+transport-helper.c:1124	die	couldn't run fast-export
+transport-helper.c:1129	die	error while running fast-export
+transport-helper.c:1236	die	unsupported object format '%s'
+transport-helper.c:1245	die	malformed response in ref list: %s
+transport-helper.c:1259	die	could not read ref %s
+transport-helper.c:1511	die	can't start thread for copying data: %s
+transport-helper.c:1515	die	can't start thread for copying data: %s
+transport-helper.c:1574	die_errno	can't start thread for copying data
+transport-helper.c:1583	die_errno	can't start thread for copying data
+transport.c:145	die	could not read bundle '%s'
+transport.c:242	die	transport: invalid depth option '%s'
+transport.c:302	die	server options require protocol version 2 or later
+transport.c:893	die	support for protocol v2 not implemented yet
+transport.c:1028	die	unknown value for config '%s': %s
+transport.c:1093	die	transport '%s' not allowed
+transport.c:1146	die	git-over-rsync is no longer supported
+transport.c:1262	die	Aborting.
+transport.c:1413	die	failed to push all needed submodules
+transport.c:1584	die	operation not supported by protocol
+tree-diff.c:437	die	exceeded maximum allowed tree depth
+tree-walk.c:78	die	%s
+tree-walk.c:103	die	unable to read tree %s
+tree-walk.c:127	die	too-short tree file
+tree-walk.c:141	die	%s
+tree.c:64	die	Commit %s in submodule path %s%s not found
+tree.c:69	die	Invalid commit %s in submodule path %s%s
+unix-socket.c:29	die	unable to restore original working directory
+unpack-trees.c:684	die	programming error in a caller of mark_ce_used_same_name
+unpack-trees.c:1888	die	unpack_trees takes at most %d trees
+upload-pack.c:342	die	git upload-pack: unable to fork git-pack-objects
+upload-pack.c:474	die	git upload-pack: %s
+upload-pack.c:483	die	oops (%s)
+upload-pack.c:509	die	git upload-pack: expected SHA1 object, got '%s'
+upload-pack.c:601	die	git upload-pack: expected SHA1 list, got '%s'
+upload-pack.c:924	die	git upload-pack: deepen and deepen-since (or deepen-not) cannot be used together
+upload-pack.c:970	die	invalid shallow line: %s
+upload-pack.c:975	die	invalid shallow object %s
+upload-pack.c:993	die	Invalid deepen: %s
+upload-pack.c:1009	die	Invalid deepen-since: %s
+upload-pack.c:1023	die	git upload-pack: ambiguous deepen-not: %s
+upload-pack.c:1044	die	%s
+upload-pack.c:1117	die	git upload-pack: filtering capability not negotiated
+upload-pack.c:1126	die	git upload-pack: protocol error, expected to get object ID, not '%s'
+upload-pack.c:1165	die	git upload-pack: not our ref %s
+upload-pack.c:1297	die	'%s' is a symref but it is not?
+upload-pack.c:1473	die	git upload-pack: protocol error, expected to get oid, not '%s'
+upload-pack.c:1483	die	git upload-pack: not our ref %s
+upload-pack.c:1514	die	unknown ref %s
+upload-pack.c:1548	die	git upload-pack: expected SHA1 object, got '%s'
+upload-pack.c:1660	die	unexpected line: '%s'
+upload-pack.c:1667	die	expected flush after fetch arguments
+worktree.c:84	die	Missing linked worktree name
+worktree.c:242	die_errno	failed to read '%s'
+wrapper.c:33	die	attempting to allocate % over limit %
+wrapper.c:43	die	Out of memory, strdup failed
+wrapper.c:58	die	Out of memory, malloc failed (tried to allocate %lu bytes)
+wrapper.c:85	die	Data too large to fit into virtual memory space.
+wrapper.c:140	die	Out of memory, realloc failed
+wrapper.c:149	die	data too large to fit into virtual memory space
+wrapper.c:156	die	Out of memory, calloc failed
+wrapper.c:163	die_errno	could not setenv '%s'
+wrapper.c:193	die_errno	unable to create '%s'
+wrapper.c:195	die_errno	could not open '%s' for reading and writing
+wrapper.c:197	die_errno	could not open '%s' for writing
+wrapper.c:199	die_errno	could not open '%s' for reading
+wrapper.c:348	die_errno	dup failed
+wrapper.c:365	die_errno	could not open '%s' for reading and writing
+wrapper.c:367	die_errno	could not open '%s' for writing
+wrapper.c:369	die_errno	could not open '%s' for reading
+wrapper.c:377	die_errno	Out of memory? fdopen failed
+wrapper.c:436	die_errno	Unable to create temporary file '%s'
+wrapper.c:526	die_errno	Unable to create temporary file '%s'
+wrapper.c:652	die_errno	unable to access '%s'
+wrapper.c:660	die_errno	unable to get current working directory
+wrapper.c:684	die_errno	could not write to '%s'
+wrapper.c:686	die_errno	could not close '%s'
+wrapper.c:729	die_errno	could not stat %s
+wrapper.c:822	die	unable to get random bytes
+write-or-die.c:42	die_errno	write failure on '%s'
+write-or-die.c:57	die_errno	write error
+write-or-die.c:78	die_errno	fsync error on '%s'
+write-or-die.c:98	die_errno	write error
+write-or-die.c:105	die_errno	fwrite error
+write-or-die.c:111	die_errno	fflush error
+ws.c:74	die	cannot enforce both tab-in-indent and indent-with-non-tab
+wt-status.c:1374	die_errno	Could not open file %s for reading
+xdiff-interface.c:190	die	unable to read blob object %s
+xdiff-interface.c:269	die	Last expression must not be negated: %s
+xdiff-interface.c:277	die	Invalid regexp to look for hunk header: %s
+xdiff-interface.c:316	die	'%s' is not a boolean
+xdiff-interface.c:328	die	unknown style '%s' given for '%s'
+
+
+------------------------------------------------------------------------------
+## Not messages: die() itself and the wrappers that forward a format (5)
+
+compat/winansi.c:471	die_errno	die_lasterr(): forwards its caller's format to die_errno()
+contrib/credential/osxkeychain/git-credential-osxkeychain.c:14	die	the credential helper's own local die()
+contrib/credential/wincred/git-credential-wincred.c:16	die	the credential helper's own local die()
+usage.c:172	die	die(): the definition itself
+usage.c:210	die_errno	die_errno(): the definition itself
