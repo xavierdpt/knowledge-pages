@@ -132,6 +132,67 @@ paragraph**: what to change, why, the gain, what to check before deciding. Evide
 and mechanisms go into the documentation nodes (add them there if missing), and the improvement
 links to them.
 
+## Story nodes
+
+A **story node** is a scenario story: someone doing their job runs into the topic, and the reader
+learns it by watching. It is a node like any other — one parent, 1–10 tags, the same content
+limit, the same links — and it is written only when the user asks for a story. Where a
+documentation node states what a tool does, a story node shows someone using it.
+
+**Where it goes.** A story is a child of the node whose topic it illustrates, chosen as
+specifically as the tree allows, never of the root. Several stories about one topic go under a
+`<topic>: stories` hub below that node. The 5-child limit applies: if the parent is full, split it
+first (see "Splitting a full node"), then create the story under the group it belongs to.
+
+**Title and tags.** The title is written for a reader and describes the story, not the topic — the
+page already sits under the topic's node in the breadcrumb. Don't build it on a negation or an
+absence ("nobody", "never", "no X can", "does not", "ignores"): stories often turn on something
+missing, and titling them after the gap is the easy move, so a shelf of them reads as a tic.
+Tag with `story` plus the topic's own tags, reusing the existing vocabulary from `kt_list_tags`,
+so a story can be found from the topic and the stories can be listed together.
+
+**What the story owes the reader.** By the end they know two things about the topic: **what
+problem it solves** — why it exists, what was painful or impossible without it — and **what it
+does**, concretely enough to use. Both come from the scene, not from exposition: the command
+someone types, the config they write, the output they get back, what they do with it. A paragraph
+explaining the feature is not a substitute for a scene in which it earns its place; the reason it
+exists shows best as what the scene would look like without it — the workaround, the manual step,
+the thing that silently went wrong before. "Why does this exist" is a question about the feature,
+not about the local setup: who chose this host, this vendor or this directory layout is background
+at most.
+
+**Shape.** No prescribed shape — no required section, heading, bullet list or running order. The
+opening still carries the main point (it is the page's meta description), so it sets up the
+situation: who, where, what just went wrong or needs doing. Vary the angle between stories rather
+than reaching for the structure of the last one: first day versus tenth year, the person who
+caused it versus the person who found it, real time versus reconstructed afterwards, the
+sysadmin's account versus the ticket the user filed.
+
+**Prose rules.** `WRITING-STYLE.md` Part 1 applies in full and wins, and a story is where those
+tics surface: the summarising epigram as the last line, the wry aside hung off a fact, the init
+script that "wants" its arguments, the compressed "without it you'd be back to ..." hypothetical,
+headings named after their function. Part 2's node shape bends where it collides with them.
+
+**Grounding.** The invented part is the scene — the host, the people, the ticket. Everything the
+topic itself does is checked against the sources like any other node (see "Ground the content in
+the sources"): option names, error messages, exit codes, defaults, and why the feature exists.
+Output a tool prints is either real and labelled as such or clearly marked as made up, as
+`WRITING-STYLE.md` requires under "Tables, lists, examples". Inventing a plausible-sounding
+rationale is the same error as inventing a plausible-sounding flag.
+
+**Links.** Link the story to the documentation nodes whose facts the scene uses, with a `note`
+saying which part of the story rests on them. The reader arrives at the story from the site's
+"Related" section, so a story that illustrates a node and does not link to it is unreachable from
+it.
+
+**Don't read the other stories.** Step 3 of the workflow above has you read the nodes your tags
+matched: read the documentation nodes as usual, and stop at the other story nodes — don't open one
+to match the house style, the structure or the closing move. Stories written with the previous one
+in context converge on a single narrator, which is invisible from inside one story and obvious
+when they are read together. `kt_find_nodes_by_tags` with `tags: ["story"]` lists their titles and
+paths without their content, which is what you need to see which topics already have one. If the shape
+of a story is unclear, ask.
+
 ## Publishing
 
 `docs/` is committed, so every content change is finished by rebuilding it:
