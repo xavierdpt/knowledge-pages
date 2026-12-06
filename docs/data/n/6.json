@@ -1,0 +1,29 @@
+{
+  "id": 6,
+  "title": "Getting the build box back to release 4.2",
+  "path": [
+    {
+      "id": 1,
+      "title": "Git"
+    },
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves"
+    },
+    {
+      "id": 6,
+      "title": "Getting the build box back to release 4.2"
+    }
+  ],
+  "content": "The crash only showed up in release 4.2, and Dmitri had the shared build box booked for an hour to\nwatch it happen. The tree on that box was not at 4.2. Someone had staged an experimental backoff\nin `retry.c`, turned `config.ini` down to `timeout=5`, deleted `README`, and left a `scratch.log`\nbehind. Before the run meant anything, the tracked files had to hold what the tag holds:\n\n```\n$ git status --short\n D README\n M config.ini\nM  retry.c\n?? scratch.log\n```\n\nHe started with the mode he half-remembered as the gentle one:\n\n```\n$ git reset --soft HEAD\n$ git status --short\n D README\n M config.ini\nM  retry.c\n?? scratch.log\n```\n\nFour identical lines, and nothing printed in between. `--soft` writes the branch head and leaves\nthe index and the working tree as they are, and the branch head was already at the commit he had\nnamed, so there was nothing for it to do.\n\n`git reset HEAD` looked more like progress:\n\n```\nUnstaged changes after reset:\nD\tREADME\nM\tconfig.ini\nM\tretry.c\n```\n\n`git status --short` showed what had changed:\n\n```\n$ git status --short\n D README\n M config.ini\n M retry.c\n?? scratch.log\n```\n\n`retry.c` had crossed from the left column to the right. The backoff was no longer staged, and it\nwas still in the file. `config.ini` still read `timeout=5`, and `README` was still missing from\nthe directory. `--mixed` resets the index to the tree of the commit and leaves the working tree\nuntouched, so what it had changed was which of those edits git would put in a commit, not what the\ncompiler would read off the disk.\n\n```\n$ git reset --hard HEAD\nHEAD is now at f5c6d1a release 4.2\n$ git status --short\n?? scratch.log\n```\n\n`README` was back in the directory, `config.ini` read `timeout=30`, and `retry.c` was the single\nline the tag had. `--hard` is the mode that sets `opts.update = 1` in `reset_index()`, so\n`unpack_trees()` writes the target tree into the working tree as well as into the index.\n\n`scratch.log` outlived all three resets, which is what `git-reset(1)` says to expect: `--hard`\ndiscards changes to tracked files, and of untracked ones it deletes \"any untracked files or\ndirectories in the way of writing any tracked files\". Nothing in the 4.2 tree was called\n`scratch.log`, so nothing was in the way. Had the stray file been named `retry.c`, the same\ncommand would have written the tag's version straight over it, with no warning and exit status 0.\nHe deleted `scratch.log` himself, saw `git status --short` print nothing, and started the run.\n\n## Sources\n\nDmitri, the build box, the crash and the four files are invented. Every command, message and hash\nabove comes from one run of that sequence in git 2.43.0 (Ubuntu `git_2.43.0-1ubuntu7.5`) on a\nscratch repository on 2026-12-06: the `git status --short` columns at each step, the soft reset's\nsilence and the status identical to the one before it, the `Unstaged changes after reset:`\nlisting, `README` still absent and `config.ini` still at `timeout=5` after it, the\n`HEAD is now at` line, the three files restored, and `scratch.log` surviving. The overwrite of a\nstray file sharing a tracked path's name was run separately and produced no warning and exit\nstatus 0.\n\n`--hard` and untracked files is quoted from `Documentation/git-reset.txt:71-75`. In the code,\n`opts.update = 1` for `HARD` is `builtin/reset.c:85-89`, and the check that `--hard` skips for a\npath it is about to write is the `UNPACK_RESET_OVERWRITE_UNTRACKED` branch of `verify_absent_1()`\nat `unpack-trees.c:2472-2480`.\n",
+  "children": [],
+  "links_out": [],
+  "links_in": [
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves",
+      "note": "A soft reset that changes nothing, a mixed reset that only unstages, and --hard restoring the files the run needs."
+    }
+  ],
+  "updated_at": "2026-12-06 10:54:45"
+}

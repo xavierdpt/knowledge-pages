@@ -5,7 +5,7 @@
     "repo": "https://github.com/xavierdpt/knowledge-pages"
   },
   "root_id": 1,
-  "nodes": 5,
+  "nodes": 6,
   "outline": {
     "id": 1,
     "title": "Git",
@@ -28,6 +28,11 @@
           {
             "id": 5,
             "title": "The parser fix and the logging rework come apart",
+            "children": []
+          },
+          {
+            "id": 6,
+            "title": "Getting the build box back to release 4.2",
             "children": []
           }
         ]

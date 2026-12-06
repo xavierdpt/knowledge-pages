@@ -17,9 +17,19 @@
       "id": 5,
       "title": "The parser fix and the logging rework come apart",
       "child_count": 0
+    },
+    {
+      "id": 6,
+      "title": "Getting the build box back to release 4.2",
+      "child_count": 0
     }
   ],
   "links_out": [
+    {
+      "id": 6,
+      "title": "Getting the build box back to release 4.2",
+      "note": "A soft reset that changes nothing, a mixed reset that only unstages, and --hard restoring the files the run needs."
+    },
     {
       "id": 2,
       "title": "Resetting out of an unfinished merge",
