@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What each mode of git reset moves – Knowledge Pages</title>
+<meta name="description" content="Every mode of git reset moves the current branch head to the named commit and writes the previous tip to ORIG HEAD first. What differs is how far past the ref the move is carried: soft stops there, mixed also resets the index, hard also resets the working tree.">
+<link rel="canonical" href="https://xavierdpt.github.io/knowledge-pages/n/4.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Knowledge Pages">
+<meta property="og:title" content="What each mode of git reset moves">
+<meta property="og:description" content="Every mode of git reset moves the current branch head to the named commit and writes the previous tip to ORIG HEAD first. What differs is how far past the ref the move is carried: soft stops there, mixed also resets the index, hard also resets the working tree.">
+<meta property="og:url" content="https://xavierdpt.github.io/knowledge-pages/n/4.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What each mode of git reset moves","description":"Every mode of git reset moves the current branch head to the named commit and writes the previous tip to ORIG HEAD first. What differs is how far past the ref the move is carried: soft stops there, mixed also resets the index, hard also resets the working tree.","url":"https://xavierdpt.github.io/knowledge-pages/n/4.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../">Knowledge Pages</a>
+  <a class="app-link" href="../app/">Browse the tree &rarr;</a>
+</header>
+<main>
+<nav class="crumbs"><a href="../index.html">Git</a><span class="sep">&rsaquo;</span><span aria-current="page">What each mode of git reset moves</span></nav>
+
+<article>
+<h1>What each mode of git reset moves</h1>
+<p>Every mode of <code>git reset</code> moves the current branch head to the named commit and writes the
+previous tip to <code>ORIG_HEAD</code> first. What differs is how far past the ref the move is carried:
+<code>--soft</code> stops there, <code>--mixed</code> also resets the index, <code>--hard</code> also resets the working tree.
+<code>--mixed</code> is the mode <code>cmd_reset()</code> fills in when none is given, so a bare <code>git reset HEAD~1</code>
+takes the commit off the branch and leaves its changes in the files, unstaged.</p>
+<p>Two further modes, <code>--merge</code> and <code>--keep</code>, reset the index and update the working tree
+selectively; <code>--keep</code> and <code>--soft</code> are the two that refuse to run during a merge.</p>
+<h2><code>--soft</code></h2>
+<p>A soft reset writes the ref. The index and the working tree are left as they
+were, so the files that the discarded commit held are still staged, and <code>git status</code> lists them
+under &quot;Changes to be committed&quot;. In <code>cmd_reset()</code> the entire index-writing branch is guarded by
+<code>if (reset_type != SOFT)</code>, which is also why this is the mode that does not need a work tree: a
+soft reset succeeds in a bare repository, where <code>--mixed</code> dies with
+<code>fatal: mixed reset is not allowed in a bare repository</code> and <code>--hard</code> with
+<code>fatal: this operation must be run in a work tree</code>. A soft reset prints nothing.</p>
+<h2><code>--mixed</code></h2>
+<p><code>--mixed</code> resets the index to the tree of the target commit and leaves the working tree alone. In
+<code>reset_index()</code> it sets <code>opts.reset = UNPACK_RESET_PROTECT_UNTRACKED</code> and leaves <code>opts.update</code> at
+zero, which the comment <code>/* but opts.update=0, so working tree not updated */</code> in that branch states.
+The changed files survive in the working tree as unstaged modifications, which is what
+<code>git-reset(1)</code> states as the mode&#39;s purpose: it resets the index but not the working tree, so
+&quot;the changed files are preserved but not marked for commit&quot;.</p>
+<p>It then calls <code>refresh_index()</code> with the header <code>Unstaged changes after reset:</code> and lists the
+paths that came out of the index:</p>
+<pre><code class="language-sh">$ git reset HEAD~1
+Unstaged changes after reset:
+M	logging.c
+M	parser.c
+</code></pre>
+<p>That listing is the mode&#39;s output, and <code>-q</code> passes <code>REFRESH_QUIET</code> instead of the header, which
+drops it.</p>
+<h2><code>--hard</code></h2>
+<p><code>--hard</code> resets the index and the working tree together: <code>opts.update = 1</code> and
+<code>opts.reset = UNPACK_RESET_OVERWRITE_UNTRACKED</code>, so tracked files are rewritten from the target
+commit&#39;s tree, and an untracked file standing where a tracked file has to be written is deleted.
+It is the mode that reports where it landed, through <code>print_new_head_line()</code>:</p>
+<pre><code class="language-sh">$ git reset --hard HEAD~1
+HEAD is now at 4aa5f33 initial
+</code></pre>
+<h2>What <code>ORIG_HEAD</code> holds and what it misses</h2>
+<p><code>reset_refs()</code> records the branch tip in <code>ORIG_HEAD</code> before updating the branch, for every reset
+without a pathspec, so a commit thrown away by <code>git reset --hard HEAD~1</code> is one
+<code>git reset --hard ORIG_HEAD</code> away. Changes that were never committed are not: <code>--hard</code> wrote the
+file from the target commit&#39;s tree, and no object in the store holds the bytes that were in the
+working tree. The same hard reset that is reversible for the commit is final for an unstaged
+edit.</p>
+<h2>Sources</h2>
+<p>Code read in git 2.43.0 as packaged by Ubuntu (<code>git_2.43.0-1ubuntu7.5</code>): <code>builtin/reset.c:52-54</code>
+for the mode names, <code>:85-93</code> for the <code>unpack_trees</code> options per mode, <code>:137</code> for
+<code>print_new_head_line()</code>, <code>:295-312</code> for <code>ORIG_HEAD</code>, <code>:438-443</code> for the work-tree and bare-repository
+conditions, <code>:457-460</code> for the soft-reset guard, and <code>:476</code> for the <code>Unstaged changes after reset:</code>
+header. Mode descriptions from <code>Documentation/git-reset.txt:50-84</code>.</p>
+<p>Behaviour verified by running git 2.43.0 on a scratch repository on 2026-12-06: the output shown
+above is that run&#39;s, as are the three modes&#39; effects on the index and the working tree, the three
+messages from a bare repository, the suppression of the <code>--mixed</code> listing by <code>-q</code>, and the
+recovery of a hard-reset commit through <code>ORIG_HEAD</code>.</p>
+</article>
+
+<section class="children">
+<h2>Inside this node</h2>
+<ul class="cards">
+  <li><a href="../n/5.html">The parser fix and the logging rework come apart</a></li>
+</ul>
+</section>
+
+<section class="links">
+<h2>Related</h2>
+<ul class="cards">
+  <li><a href="../n/2.html">Resetting out of an unfinished merge</a>
+    <p class="note">The two modes that refuse to run while a merge is unfinished, and the check in builtin/reset.c that stops them.</p></li>
+  <li><a href="../n/5.html">The parser fix and the logging rework come apart</a>
+    <p class="note">A soft reset that left both files staged, a hard reset that took the uncommitted lines with them, and the default --mixed doing the job.</p></li>
+</ul>
+</section>
+
+<p class="nav"><a href="../">&larr; Git</a></p>
+
+</main>
+<footer>
+  <p>Node 4 of Knowledge Pages.</p>
+  <p class="note">Written with the help of an AI, checked against package sources, and read by a human before publication — <a href="https://github.com/xavierdpt/knowledge-pages/issues">feedback is welcome</a>.</p>
+</footer>
+</body>
+</html>

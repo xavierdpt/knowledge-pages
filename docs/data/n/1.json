@@ -13,6 +13,11 @@
       "id": 2,
       "title": "Resetting out of an unfinished merge",
       "child_count": 1
+    },
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves",
+      "child_count": 1
     }
   ],
   "links_out": [],

@@ -1,0 +1,36 @@
+{
+  "id": 4,
+  "title": "What each mode of git reset moves",
+  "path": [
+    {
+      "id": 1,
+      "title": "Git"
+    },
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves"
+    }
+  ],
+  "content": "Every mode of `git reset` moves the current branch head to the named commit and writes the\nprevious tip to `ORIG_HEAD` first. What differs is how far past the ref the move is carried:\n`--soft` stops there, `--mixed` also resets the index, `--hard` also resets the working tree.\n`--mixed` is the mode `cmd_reset()` fills in when none is given, so a bare `git reset HEAD~1`\ntakes the commit off the branch and leaves its changes in the files, unstaged.\n\nTwo further modes, `--merge` and `--keep`, reset the index and update the working tree\nselectively; `--keep` and `--soft` are the two that refuse to run during a merge.\n\n## `--soft`\n\nA soft reset writes the ref. The index and the working tree are left as they\nwere, so the files that the discarded commit held are still staged, and `git status` lists them\nunder \"Changes to be committed\". In `cmd_reset()` the entire index-writing branch is guarded by\n`if (reset_type != SOFT)`, which is also why this is the mode that does not need a work tree: a\nsoft reset succeeds in a bare repository, where `--mixed` dies with\n`fatal: mixed reset is not allowed in a bare repository` and `--hard` with\n`fatal: this operation must be run in a work tree`. A soft reset prints nothing.\n\n## `--mixed`\n\n`--mixed` resets the index to the tree of the target commit and leaves the working tree alone. In\n`reset_index()` it sets `opts.reset = UNPACK_RESET_PROTECT_UNTRACKED` and leaves `opts.update` at\nzero, which the comment `/* but opts.update=0, so working tree not updated */` in that branch states.\nThe changed files survive in the working tree as unstaged modifications, which is what\n`git-reset(1)` states as the mode's purpose: it resets the index but not the working tree, so\n\"the changed files are preserved but not marked for commit\".\n\nIt then calls `refresh_index()` with the header `Unstaged changes after reset:` and lists the\npaths that came out of the index:\n\n```sh\n$ git reset HEAD~1\nUnstaged changes after reset:\nM\tlogging.c\nM\tparser.c\n```\n\nThat listing is the mode's output, and `-q` passes `REFRESH_QUIET` instead of the header, which\ndrops it.\n\n## `--hard`\n\n`--hard` resets the index and the working tree together: `opts.update = 1` and\n`opts.reset = UNPACK_RESET_OVERWRITE_UNTRACKED`, so tracked files are rewritten from the target\ncommit's tree, and an untracked file standing where a tracked file has to be written is deleted.\nIt is the mode that reports where it landed, through `print_new_head_line()`:\n\n```sh\n$ git reset --hard HEAD~1\nHEAD is now at 4aa5f33 initial\n```\n\n## What `ORIG_HEAD` holds and what it misses\n\n`reset_refs()` records the branch tip in `ORIG_HEAD` before updating the branch, for every reset\nwithout a pathspec, so a commit thrown away by `git reset --hard HEAD~1` is one\n`git reset --hard ORIG_HEAD` away. Changes that were never committed are not: `--hard` wrote the\nfile from the target commit's tree, and no object in the store holds the bytes that were in the\nworking tree. The same hard reset that is reversible for the commit is final for an unstaged\nedit.\n\n## Sources\n\nCode read in git 2.43.0 as packaged by Ubuntu (`git_2.43.0-1ubuntu7.5`): `builtin/reset.c:52-54`\nfor the mode names, `:85-93` for the `unpack_trees` options per mode, `:137` for\n`print_new_head_line()`, `:295-312` for `ORIG_HEAD`, `:438-443` for the work-tree and bare-repository\nconditions, `:457-460` for the soft-reset guard, and `:476` for the `Unstaged changes after reset:`\nheader. Mode descriptions from `Documentation/git-reset.txt:50-84`.\n\nBehaviour verified by running git 2.43.0 on a scratch repository on 2026-12-06: the output shown\nabove is that run's, as are the three modes' effects on the index and the working tree, the three\nmessages from a bare repository, the suppression of the `--mixed` listing by `-q`, and the\nrecovery of a hard-reset commit through `ORIG_HEAD`.\n",
+  "children": [
+    {
+      "id": 5,
+      "title": "The parser fix and the logging rework come apart",
+      "child_count": 0
+    }
+  ],
+  "links_out": [
+    {
+      "id": 2,
+      "title": "Resetting out of an unfinished merge",
+      "note": "The two modes that refuse to run while a merge is unfinished, and the check in builtin/reset.c that stops them."
+    },
+    {
+      "id": 5,
+      "title": "The parser fix and the logging rework come apart",
+      "note": "A soft reset that left both files staged, a hard reset that took the uncommitted lines with them, and the default --mixed doing the job."
+    }
+  ],
+  "links_in": [],
+  "updated_at": "2026-12-06 10:39:27"
+}

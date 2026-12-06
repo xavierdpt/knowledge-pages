@@ -5,7 +5,7 @@
     "repo": "https://github.com/xavierdpt/knowledge-pages"
   },
   "root_id": 1,
-  "nodes": 3,
+  "nodes": 5,
   "outline": {
     "id": 1,
     "title": "Git",
@@ -17,6 +17,17 @@
           {
             "id": 3,
             "title": "The alerts rework lands as one commit",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "What each mode of git reset moves",
+        "children": [
+          {
+            "id": 5,
+            "title": "The parser fix and the logging rework come apart",
             "children": []
           }
         ]

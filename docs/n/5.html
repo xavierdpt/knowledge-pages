@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The parser fix and the logging rework come apart – Knowledge Pages</title>
+<meta name="description" content="The review comment asked for one thing. Riya&#39;s commit, fix parser and rework logging , touched parser.c and logging.c for two unrelated reasons, and Tomas wanted two commits before any of it went near main . Nothing was pushed yet, so the history was hers to rewrite.">
+<link rel="canonical" href="https://xavierdpt.github.io/knowledge-pages/n/5.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Knowledge Pages">
+<meta property="og:title" content="The parser fix and the logging rework come apart">
+<meta property="og:description" content="The review comment asked for one thing. Riya&#39;s commit, fix parser and rework logging , touched parser.c and logging.c for two unrelated reasons, and Tomas wanted two commits before any of it went near main . Nothing was pushed yet, so the history was hers to rewrite.">
+<meta property="og:url" content="https://xavierdpt.github.io/knowledge-pages/n/5.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The parser fix and the logging rework come apart","description":"The review comment asked for one thing. Riya's commit, fix parser and rework logging , touched parser.c and logging.c for two unrelated reasons, and Tomas wanted two commits before any of it went near main . Nothing was pushed yet, so the history was hers to rewrite.","url":"https://xavierdpt.github.io/knowledge-pages/n/5.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="../">Knowledge Pages</a>
+  <a class="app-link" href="../app/">Browse the tree &rarr;</a>
+</header>
+<main>
+<nav class="crumbs"><a href="../index.html">Git</a><span class="sep">&rsaquo;</span><a href="../n/4.html">What each mode of git reset moves</a><span class="sep">&rsaquo;</span><span aria-current="page">The parser fix and the logging rework come apart</span></nav>
+
+<article>
+<h1>The parser fix and the logging rework come apart</h1>
+<p>The review comment asked for one thing. Riya&#39;s commit, <code>fix parser and rework logging</code>, touched
+<code>parser.c</code> and <code>logging.c</code> for two unrelated reasons, and Tomas wanted two commits before any of
+it went near <code>main</code>. Nothing was pushed yet, so the history was hers to rewrite. In <code>parser.c</code>
+there were also three debug lines she had added after committing and never staged.</p>
+<p>What she needed was the commit off the branch with the edits still in the files. <code>git log --oneline</code>
+showed what there was to work with:</p>
+<pre><code>bd1a4b0 fix parser and rework logging
+493ec61 initial
+</code></pre>
+<p>She started with <code>git reset --soft HEAD~1</code>, which ran and printed nothing. <code>git status</code> showed
+how far that had got her:</p>
+<pre><code>On branch master
+Changes to be committed:
+	modified:   logging.c
+	modified:   parser.c
+
+Changes not staged for commit:
+	modified:   parser.c
+</code></pre>
+<p>The commit was off the branch, and the two files it had held were staged together, as one group.
+A <code>git commit</code> from there would have written the same tree back under a new hash. To commit
+<code>parser.c</code> on its own she needed an index holding neither file, and the mode she had just used is
+the one that leaves the index alone.</p>
+<p>So she went a mode further. Her shell history had <code>git reset --hard HEAD</code> in it from some other
+afternoon, and it cleared the index:</p>
+<pre><code>HEAD is now at 493ec61 initial
+</code></pre>
+<p>It cleared the working tree with it. <code>parser.c</code> was the single line of the initial commit again:
+the parser fix, the logging rework and the three debug lines were all out of the files.</p>
+<p>Two of those three were in a commit, and she still had its hash on screen from the <code>git log</code> she
+had run four commands earlier:</p>
+<pre><code>$ git reset --hard bd1a4b0
+HEAD is now at bd1a4b0 fix parser and rework logging
+</code></pre>
+<p><code>.git/ORIG_HEAD</code> would not have helped her there. <code>git reset</code> writes the branch tip to it before
+moving the branch, every time, so the hard reset had just overwritten the <code>bd1a4b0</code> the soft reset
+put there with <code>493ec61</code>, the tip it moved away from. The commit was still reachable through
+<code>git reflog</code>, and the hash on screen was shorter.</p>
+<p>The debug lines were in no commit at all. <code>--hard</code> had rewritten <code>parser.c</code> from the tree of
+<code>493ec61</code>, and no object in the store held those three lines. She typed them again from memory,
+used them on the case she was unsure about, and took them back out before touching the history.</p>
+<p>The mode that fits the job is the one she had skipped past between the other two. <code>git-reset(1)</code>
+describes <code>--mixed</code> as resetting the index but not the working tree, so that &quot;the changed files
+are preserved but not marked for commit&quot;, and it is the default action, which makes the mode name
+optional:</p>
+<pre><code>$ git reset HEAD~1
+Unstaged changes after reset:
+M	logging.c
+M	parser.c
+</code></pre>
+<p>Both files kept their contents and left the index. In <code>git status --short</code> the letter had moved
+column — <code> M</code> for each file, where after the soft reset <code>logging.c</code> had been <code>M </code>. The split was
+two <code>git add</code>s from there:</p>
+<pre><code>$ git add parser.c
+$ git commit -m &quot;parser: fix off-by-one&quot;
+$ git add logging.c
+$ git commit -m &quot;logging: rework&quot;
+$ git log --oneline
+4e02bcc logging: rework
+617c0ba parser: fix off-by-one
+493ec61 initial
+</code></pre>
+<h2>Sources</h2>
+<p>Riya, Tomas, the review comment and the two files are invented. Every command, message and hash
+above comes from one run of that sequence in git 2.43.0 (Ubuntu <code>git_2.43.0-1ubuntu7.5</code>) on a
+scratch repository on 2026-12-06: the soft reset&#39;s silence, the <code>git status</code> output with
+<code>parser.c</code> in both sections, the <code>HEAD is now at</code> lines, the value left in <code>.git/ORIG_HEAD</code>, the
+<code>Unstaged changes after reset:</code> listing, the <code>git status --short</code> columns, and the final
+<code>git log --oneline</code>. The <code>git status</code> output is quoted without the three hint lines git prints
+with it. The description of <code>--mixed</code> is quoted from <code>Documentation/git-reset.txt:63-66</code> in that
+version.</p>
+</article>
+
+<section class="links">
+<h2>Related</h2>
+<ul class="cards">
+  <li><a href="../n/4.html">What each mode of git reset moves</a>
+    <p class="note">A soft reset that left both files staged, a hard reset that took the uncommitted lines with them, and the default --mixed doing the job.</p></li>
+</ul>
+</section>
+
+<p class="nav"><a href="../">&larr; Git</a></p>
+
+</main>
+<footer>
+  <p>Node 5 of Knowledge Pages.</p>
+  <p class="note">Written with the help of an AI, checked against package sources, and read by a human before publication — <a href="https://github.com/xavierdpt/knowledge-pages/issues">feedback is welcome</a>.</p>
+</footer>
+</body>
+</html>

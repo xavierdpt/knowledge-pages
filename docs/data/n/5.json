@@ -1,0 +1,29 @@
+{
+  "id": 5,
+  "title": "The parser fix and the logging rework come apart",
+  "path": [
+    {
+      "id": 1,
+      "title": "Git"
+    },
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves"
+    },
+    {
+      "id": 5,
+      "title": "The parser fix and the logging rework come apart"
+    }
+  ],
+  "content": "The review comment asked for one thing. Riya's commit, `fix parser and rework logging`, touched\n`parser.c` and `logging.c` for two unrelated reasons, and Tomas wanted two commits before any of\nit went near `main`. Nothing was pushed yet, so the history was hers to rewrite. In `parser.c`\nthere were also three debug lines she had added after committing and never staged.\n\nWhat she needed was the commit off the branch with the edits still in the files. `git log --oneline`\nshowed what there was to work with:\n\n```\nbd1a4b0 fix parser and rework logging\n493ec61 initial\n```\n\nShe started with `git reset --soft HEAD~1`, which ran and printed nothing. `git status` showed\nhow far that had got her:\n\n```\nOn branch master\nChanges to be committed:\n\tmodified:   logging.c\n\tmodified:   parser.c\n\nChanges not staged for commit:\n\tmodified:   parser.c\n```\n\nThe commit was off the branch, and the two files it had held were staged together, as one group.\nA `git commit` from there would have written the same tree back under a new hash. To commit\n`parser.c` on its own she needed an index holding neither file, and the mode she had just used is\nthe one that leaves the index alone.\n\nSo she went a mode further. Her shell history had `git reset --hard HEAD` in it from some other\nafternoon, and it cleared the index:\n\n```\nHEAD is now at 493ec61 initial\n```\n\nIt cleared the working tree with it. `parser.c` was the single line of the initial commit again:\nthe parser fix, the logging rework and the three debug lines were all out of the files.\n\nTwo of those three were in a commit, and she still had its hash on screen from the `git log` she\nhad run four commands earlier:\n\n```\n$ git reset --hard bd1a4b0\nHEAD is now at bd1a4b0 fix parser and rework logging\n```\n\n`.git/ORIG_HEAD` would not have helped her there. `git reset` writes the branch tip to it before\nmoving the branch, every time, so the hard reset had just overwritten the `bd1a4b0` the soft reset\nput there with `493ec61`, the tip it moved away from. The commit was still reachable through\n`git reflog`, and the hash on screen was shorter.\n\nThe debug lines were in no commit at all. `--hard` had rewritten `parser.c` from the tree of\n`493ec61`, and no object in the store held those three lines. She typed them again from memory,\nused them on the case she was unsure about, and took them back out before touching the history.\n\nThe mode that fits the job is the one she had skipped past between the other two. `git-reset(1)`\ndescribes `--mixed` as resetting the index but not the working tree, so that \"the changed files\nare preserved but not marked for commit\", and it is the default action, which makes the mode name\noptional:\n\n```\n$ git reset HEAD~1\nUnstaged changes after reset:\nM\tlogging.c\nM\tparser.c\n```\n\nBoth files kept their contents and left the index. In `git status --short` the letter had moved\ncolumn — ` M` for each file, where after the soft reset `logging.c` had been `M `. The split was\ntwo `git add`s from there:\n\n```\n$ git add parser.c\n$ git commit -m \"parser: fix off-by-one\"\n$ git add logging.c\n$ git commit -m \"logging: rework\"\n$ git log --oneline\n4e02bcc logging: rework\n617c0ba parser: fix off-by-one\n493ec61 initial\n```\n\n## Sources\n\nRiya, Tomas, the review comment and the two files are invented. Every command, message and hash\nabove comes from one run of that sequence in git 2.43.0 (Ubuntu `git_2.43.0-1ubuntu7.5`) on a\nscratch repository on 2026-12-06: the soft reset's silence, the `git status` output with\n`parser.c` in both sections, the `HEAD is now at` lines, the value left in `.git/ORIG_HEAD`, the\n`Unstaged changes after reset:` listing, the `git status --short` columns, and the final\n`git log --oneline`. The `git status` output is quoted without the three hint lines git prints\nwith it. The description of `--mixed` is quoted from `Documentation/git-reset.txt:63-66` in that\nversion.\n",
+  "children": [],
+  "links_out": [],
+  "links_in": [
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves",
+      "note": "A soft reset that left both files staged, a hard reset that took the uncommitted lines with them, and the default --mixed doing the job."
+    }
+  ],
+  "updated_at": "2026-12-06 10:40:46"
+}

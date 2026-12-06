@@ -26,6 +26,12 @@
       "note": "A merge resolved by hand, a soft reset refused, and the plain reset that ends the merge without losing the resolution."
     }
   ],
-  "links_in": [],
+  "links_in": [
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves",
+      "note": "The two modes that refuse to run while a merge is unfinished, and the check in builtin/reset.c that stops them."
+    }
+  ],
   "updated_at": "2026-12-05 23:08:33"
 }
