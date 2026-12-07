@@ -22,9 +22,19 @@
       "id": 6,
       "title": "Getting the build box back to release 4.2",
       "child_count": 0
+    },
+    {
+      "id": 7,
+      "title": "A TODO line turns up in the feature commit",
+      "child_count": 0
     }
   ],
   "links_out": [
+    {
+      "id": 7,
+      "title": "A TODO line turns up in the feature commit",
+      "note": "A hard reset that discards the work, a mixed reset that loses which file had been committed, and --soft keeping the index that told them apart."
+    },
     {
       "id": 6,
       "title": "Getting the build box back to release 4.2",

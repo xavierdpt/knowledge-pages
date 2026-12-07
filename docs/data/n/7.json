@@ -1,0 +1,29 @@
+{
+  "id": 7,
+  "title": "A TODO line turns up in the feature commit",
+  "path": [
+    {
+      "id": 1,
+      "title": "Git"
+    },
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves"
+    },
+    {
+      "id": 7,
+      "title": "A TODO line turns up in the feature commit"
+    }
+  ],
+  "content": "The commit was meant to be one feature, and Mara's review of it showed two files:\n\n```\n$ git show --stat --oneline HEAD\nfe5bc4e feature: parse, validate, log\n TODO.md   | 1 +\n feature.c | 3 +++\n 2 files changed, 4 insertions(+)\n```\n\nThe line `TODO.md` had gained was `- ask about the staging box`, a note Kwame had written himself\nthat morning and had no intention of committing. He had squashed three WIP commits into one before\npushing, and the shell history of how was still in his terminal.\n\nWhat he had started from was four commits and an unstaged note:\n\n```\n$ git log --oneline\nb197cf5 wip: typo\n834d45f wip 2\na26f4b4 wip\n31084ce base\n$ git status --short\n M TODO.md\n```\n\nHis first attempt took the three commits off the branch and the work with them:\n\n```\n$ git reset --hard HEAD~3\nHEAD is now at 31084ce base\n```\n\n`feature.c` was back to its one line from `base`, and the note was out of `TODO.md`. The commits\nwere recoverable, because `git reset` writes the branch tip to `.git/ORIG_HEAD` before it moves\nthe branch:\n\n```\n$ git reset --hard ORIG_HEAD\nHEAD is now at b197cf5 wip: typo\n```\n\nThe note was in no commit, so no object in the store held it and he typed it again. Then he tried\nthe default mode:\n\n```\n$ git reset HEAD~3\nUnstaged changes after reset:\nM\tTODO.md\nM\tfeature.c\n$ git status --short\n M TODO.md\n M feature.c\n```\n\nThree commits' worth of work was in `feature.c` and nothing was staged, so he staged it with\n`git add -A` and committed, and that is the commit Mara was reading. Both files sat in the same\ncolumn of `git status`, and nothing in the index now recorded which of the two had been inside a\ncommit a minute earlier: `--mixed` had written the target's state into the index, over the state\nthat had told them apart.\n\n`git-reset(1)` tabulates the modes against a file's state in the working tree, the index, `HEAD`\nand the target. For a file at `A` in the working tree and `B` in the index, `--soft` leaves it at\n`A` and `B`; `--mixed` leaves the working tree at `A` and sets the index to the target; `--hard`\nsets both to the target. Kwame's two files differed only in the index, so the mode he needed was\nthe one that does not touch it:\n\n```\n$ git reset --soft HEAD~3\n$ git status\nOn branch master\nChanges to be committed:\n\tmodified:   feature.c\n\nChanges not staged for commit:\n\tmodified:   TODO.md\n```\n\nTwo sections where `--mixed` had produced one. `feature.c` was staged with everything the three\ncommits had put in it, because the index had been holding that since the last of them, and\n`TODO.md` was outside it. The commit then took what the index had:\n\n```\n$ git commit -m \"feature: parse, validate, log\"\n$ git show --stat --oneline HEAD\nccdb452 feature: parse, validate, log\n feature.c | 3 +++\n 1 file changed, 3 insertions(+)\n$ git status --short\n M TODO.md\n```\n\nMara's second look at the diff had one file in it, and the note about the staging box was still\nsitting unstaged in Kwame's tree.\n\n## Sources\n\nMara, Kwame, the feature and the note are invented. Every command, message and hash above comes\nfrom one run of that sequence in git 2.43.0 (Ubuntu `git_2.43.0-1ubuntu7.5`) on a scratch\nrepository on 2026-12-07: the two `git show --stat` outputs, the `HEAD is now at` lines, the\n`Unstaged changes after reset:` listing, the `git status --short` columns after each reset, and\nthe two-section `git status` after the soft reset. The `git status` output is quoted without the\ntwo hint lines git prints with it.\n\nThe mode-by-mode table of working tree, index, `HEAD` and target is\n`Documentation/git-reset.txt:390-410`. In the code, the index is left alone for `--soft` by the\n`if (reset_type != SOFT)` guard around the index-writing branch of `cmd_reset()`\n(`builtin/reset.c:460`), and `--mixed` writes the target tree into the index through\n`read_from_tree()` at `:464-468`.\n",
+  "children": [],
+  "links_out": [],
+  "links_in": [
+    {
+      "id": 4,
+      "title": "What each mode of git reset moves",
+      "note": "A hard reset that discards the work, a mixed reset that loses which file had been committed, and --soft keeping the index that told them apart."
+    }
+  ],
+  "updated_at": "2026-12-07 17:33:21"
+}

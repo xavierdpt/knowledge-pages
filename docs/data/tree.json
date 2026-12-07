@@ -5,7 +5,7 @@
     "repo": "https://github.com/xavierdpt/knowledge-pages"
   },
   "root_id": 1,
-  "nodes": 6,
+  "nodes": 7,
   "outline": {
     "id": 1,
     "title": "Git",
@@ -33,6 +33,11 @@
           {
             "id": 6,
             "title": "Getting the build box back to release 4.2",
+            "children": []
+          },
+          {
+            "id": 7,
+            "title": "A TODO line turns up in the feature commit",
             "children": []
           }
         ]
