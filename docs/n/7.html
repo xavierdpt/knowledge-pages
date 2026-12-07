@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A TODO line turns up in the feature commit – Knowledge Pages</title>
-<meta name="description" content="The commit was meant to be one feature, and Mara&#39;s review of it showed two files: The line TODO.md had gained was ask about the staging box , a note Kwame had written himself that morning and had no intention of committing.">
+<title>Squashing three WIP commits before the demo – Knowledge Pages</title>
+<meta name="description" content="Kwame was demoing the parser in the morning and wanted the branch to read as one commit rather than three, two of which were called wip .">
 <link rel="canonical" href="https://xavierdpt.github.io/knowledge-pages/n/7.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Knowledge Pages">
-<meta property="og:title" content="A TODO line turns up in the feature commit">
-<meta property="og:description" content="The commit was meant to be one feature, and Mara&#39;s review of it showed two files: The line TODO.md had gained was ask about the staging box , a note Kwame had written himself that morning and had no intention of committing.">
+<meta property="og:title" content="Squashing three WIP commits before the demo">
+<meta property="og:description" content="Kwame was demoing the parser in the morning and wanted the branch to read as one commit rather than three, two of which were called wip .">
 <meta property="og:url" content="https://xavierdpt.github.io/knowledge-pages/n/7.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A TODO line turns up in the feature commit","description":"The commit was meant to be one feature, and Mara's review of it showed two files: The line TODO.md had gained was ask about the staging box , a note Kwame had written himself that morning and had no intention of committing.","url":"https://xavierdpt.github.io/knowledge-pages/n/7.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Squashing three WIP commits before the demo","description":"Kwame was demoing the parser in the morning and wanted the branch to read as one commit rather than three, two of which were called wip .","url":"https://xavierdpt.github.io/knowledge-pages/n/7.html","author":{"@type":"Person","name":"Xavier Dupont","url":"https://xavierdpt.github.io/"},"isPartOf":{"@type":"WebSite","name":"Knowledge Pages","url":"https://xavierdpt.github.io/knowledge-pages/"}}</script>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -20,59 +20,25 @@
   <a class="app-link" href="../app/">Browse the tree &rarr;</a>
 </header>
 <main>
-<nav class="crumbs"><a href="../index.html">Git</a><span class="sep">&rsaquo;</span><a href="../n/4.html">What each mode of git reset moves</a><span class="sep">&rsaquo;</span><span aria-current="page">A TODO line turns up in the feature commit</span></nav>
+<nav class="crumbs"><a href="../index.html">Git</a><span class="sep">&rsaquo;</span><a href="../n/4.html">What each mode of git reset moves</a><span class="sep">&rsaquo;</span><span aria-current="page">Squashing three WIP commits before the demo</span></nav>
 
 <article>
-<h1>A TODO line turns up in the feature commit</h1>
-<p>The commit was meant to be one feature, and Mara&#39;s review of it showed two files:</p>
-<pre><code>$ git show --stat --oneline HEAD
-fe5bc4e feature: parse, validate, log
- TODO.md   | 1 +
- feature.c | 3 +++
- 2 files changed, 4 insertions(+)
-</code></pre>
-<p>The line <code>TODO.md</code> had gained was <code>- ask about the staging box</code>, a note Kwame had written himself
-that morning and had no intention of committing. He had squashed three WIP commits into one before
-pushing, and the shell history of how was still in his terminal.</p>
-<p>What he had started from was four commits and an unstaged note:</p>
+<h1>Squashing three WIP commits before the demo</h1>
+<p>Kwame was demoing the parser in the morning and wanted the branch to read as one commit rather
+than three, two of which were called <code>wip</code>. The complication was in the working tree: a note he
+had written himself, <code>- ask about the staging box</code>, sitting unstaged in <code>TODO.md</code>, which had
+nothing to do with the parser and was not going into the commit.</p>
 <pre><code>$ git log --oneline
-b197cf5 wip: typo
-834d45f wip 2
-a26f4b4 wip
-31084ce base
+5593b7f wip: typo
+69bc2ac wip 2
+7feb493 wip
+0808ece base
 $ git status --short
  M TODO.md
 </code></pre>
-<p>His first attempt took the three commits off the branch and the work with them:</p>
-<pre><code>$ git reset --hard HEAD~3
-HEAD is now at 31084ce base
-</code></pre>
-<p><code>feature.c</code> was back to its one line from <code>base</code>, and the note was out of <code>TODO.md</code>. The commits
-were recoverable, because <code>git reset</code> writes the branch tip to <code>.git/ORIG_HEAD</code> before it moves
-the branch:</p>
-<pre><code>$ git reset --hard ORIG_HEAD
-HEAD is now at b197cf5 wip: typo
-</code></pre>
-<p>The note was in no commit, so no object in the store held it and he typed it again. Then he tried
-the default mode:</p>
-<pre><code>$ git reset HEAD~3
-Unstaged changes after reset:
-M	TODO.md
-M	feature.c
-$ git status --short
- M TODO.md
- M feature.c
-</code></pre>
-<p>Three commits&#39; worth of work was in <code>feature.c</code> and nothing was staged, so he staged it with
-<code>git add -A</code> and committed, and that is the commit Mara was reading. Both files sat in the same
-column of <code>git status</code>, and nothing in the index now recorded which of the two had been inside a
-commit a minute earlier: <code>--mixed</code> had written the target&#39;s state into the index, over the state
-that had told them apart.</p>
-<p><code>git-reset(1)</code> tabulates the modes against a file&#39;s state in the working tree, the index, <code>HEAD</code>
-and the target. For a file at <code>A</code> in the working tree and <code>B</code> in the index, <code>--soft</code> leaves it at
-<code>A</code> and <code>B</code>; <code>--mixed</code> leaves the working tree at <code>A</code> and sets the index to the target; <code>--hard</code>
-sets both to the target. Kwame&#39;s two files differed only in the index, so the mode he needed was
-the one that does not touch it:</p>
+<p>The index already knew the difference between the two files: it held <code>feature.c</code> as the three
+commits had left it, and <code>TODO.md</code> as <code>HEAD</code> had it. <code>--soft</code> is the mode that moves the branch
+head and leaves the index alone, so that difference survived the reset:</p>
 <pre><code>$ git reset --soft HEAD~3
 $ git status
 On branch master
@@ -82,38 +48,89 @@ Changes to be committed:
 Changes not staged for commit:
 	modified:   TODO.md
 </code></pre>
-<p>Two sections where <code>--mixed</code> had produced one. <code>feature.c</code> was staged with everything the three
-commits had put in it, because the index had been holding that since the last of them, and
-<code>TODO.md</code> was outside it. The commit then took what the index had:</p>
+<p>Two sections, the same two the index had been carrying. The commit took the staged side:</p>
 <pre><code>$ git commit -m &quot;feature: parse, validate, log&quot;
 $ git show --stat --oneline HEAD
-ccdb452 feature: parse, validate, log
+ea0f307 feature: parse, validate, log
  feature.c | 3 +++
  1 file changed, 3 insertions(+)
+$ git log --oneline
+ea0f307 feature: parse, validate, log
+0808ece base
 $ git status --short
  M TODO.md
 </code></pre>
-<p>Mara&#39;s second look at the diff had one file in it, and the note about the staging box was still
-sitting unstaged in Kwame&#39;s tree.</p>
+<p>One commit, one file in it, and the note still unstaged where he had left it.</p>
+<p><code>git-reset(1)</code> tabulates the modes against a file&#39;s state in the working tree, the index, <code>HEAD</code>
+and the target. For a file at <code>A</code> in the working tree and <code>B</code> in the index, <code>--soft</code> leaves it at
+<code>A</code> and <code>B</code>, <code>--mixed</code> leaves the working tree at <code>A</code> and sets the index to the target, and
+<code>--hard</code> sets both to the target. Kwame&#39;s two files differed only in the index, which is why only
+the first row of that table kept them apart.</p>
+<h2>With <code>--mixed</code>: the note lands in the commit</h2>
+<p><code>git reset HEAD~3</code> resets the index to the tree of <code>base</code>, which empties it of both files&#39; changes
+and prints them as it goes:</p>
+<pre><code>$ git reset HEAD~3
+Unstaged changes after reset:
+M	TODO.md
+M	feature.c
+$ git status --short
+ M TODO.md
+ M feature.c
+</code></pre>
+<p>The three commits&#39; work is still in <code>feature.c</code>, so the squash is one <code>git add</code> away — and both
+files now sit in the same column, with nothing left in the index to say which of them had been
+inside a commit a moment earlier. Staging the lot is the obvious next move and it is wrong:</p>
+<pre><code>$ git add -A
+$ git commit -m &quot;feature: parse, validate, log&quot;
+$ git show --stat --oneline HEAD
+79abc91 feature: parse, validate, log
+ TODO.md   | 1 +
+ feature.c | 3 +++
+ 2 files changed, 4 insertions(+)
+</code></pre>
+<p>The commit carries the note about the staging box into the demo branch. Naming <code>feature.c</code> to
+<code>git add</code> instead of <code>-A</code> gets the right commit out of this state; what <code>--mixed</code> removed is the
+record that made that choice obvious.</p>
+<h2>With <code>--hard</code>: the three commits&#39; work leaves <code>feature.c</code></h2>
+<p><code>git reset --hard HEAD~3</code> resets the index and the working tree to <code>base</code>, so the parsing,
+validation and logging go out of <code>feature.c</code>, and the note goes out of <code>TODO.md</code>:</p>
+<pre><code>$ git reset --hard HEAD~3
+HEAD is now at 0808ece base
+$ cat feature.c
+start
+$ cat TODO.md
+- ship the thing
+$ git status --short
+</code></pre>
+<p>The status prints nothing: the tree is clean, in the sense that it matches <code>base</code> exactly. The
+three commits are still named by <code>.git/ORIG_HEAD</code>, which <code>git reset</code> writes before moving the
+branch:</p>
+<pre><code>$ cat .git/ORIG_HEAD
+5593b7f4a14e70bddf03a977a121b8275c0dd14a
+</code></pre>
+<p>The note is in no commit, so nothing in the object store holds it and <code>ORIG_HEAD</code> does not bring
+it back.</p>
 <h2>Sources</h2>
-<p>Mara, Kwame, the feature and the note are invented. Every command, message and hash above comes
-from one run of that sequence in git 2.43.0 (Ubuntu <code>git_2.43.0-1ubuntu7.5</code>) on a scratch
-repository on 2026-12-07: the two <code>git show --stat</code> outputs, the <code>HEAD is now at</code> lines, the
-<code>Unstaged changes after reset:</code> listing, the <code>git status --short</code> columns after each reset, and
-the two-section <code>git status</code> after the soft reset. The <code>git status</code> output is quoted without the
-two hint lines git prints with it.</p>
+<p>Kwame, the demo, the feature and the note are invented. Every command, message and hash above
+comes from one run of each of the three sequences in git 2.43.0 (Ubuntu
+<code>git_2.43.0-1ubuntu7.5</code>), on 2026-12-07, from the same starting repository copied three times, so
+the four scene commits are the same in all three: the soft reset&#39;s silence with the two-section
+<code>git status</code>, the <code>git show --stat</code> of the commit it leads to, the <code>Unstaged changes after reset:</code>
+listing with the two-file commit that follows <code>git add -A</code>, and the <code>HEAD is now at</code> line with the
+file contents and <code>.git/ORIG_HEAD</code> after the hard reset. The <code>git status</code> output is quoted without
+the hint lines git prints with it.</p>
 <p>The mode-by-mode table of working tree, index, <code>HEAD</code> and target is
 <code>Documentation/git-reset.txt:390-410</code>. In the code, the index is left alone for <code>--soft</code> by the
 <code>if (reset_type != SOFT)</code> guard around the index-writing branch of <code>cmd_reset()</code>
-(<code>builtin/reset.c:460</code>), and <code>--mixed</code> writes the target tree into the index through
-<code>read_from_tree()</code> at <code>:464-468</code>.</p>
+(<code>builtin/reset.c:460</code>), <code>--mixed</code> writes the target tree into the index through
+<code>read_from_tree()</code> at <code>:464-468</code>, and <code>--hard</code> adds <code>opts.update = 1</code> at <code>:85-89</code>.</p>
 </article>
 
 <section class="links">
 <h2>Related</h2>
 <ul class="cards">
   <li><a href="../n/4.html">What each mode of git reset moves</a>
-    <p class="note">A hard reset that discards the work, a mixed reset that loses which file had been committed, and --soft keeping the index that told them apart.</p></li>
+    <p class="note">Squashing three WIP commits with --soft, and how --mixed and --hard treat the unstaged note in the tree.</p></li>
 </ul>
 </section>
 

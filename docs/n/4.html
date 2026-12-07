@@ -87,21 +87,21 @@ recovery of a hard-reset commit through <code>ORIG_HEAD</code>.</p>
 <ul class="cards">
   <li><a href="../n/5.html">The parser fix and the logging rework come apart</a></li>
   <li><a href="../n/6.html">Getting the build box back to release 4.2</a></li>
-  <li><a href="../n/7.html">A TODO line turns up in the feature commit</a></li>
+  <li><a href="../n/7.html">Squashing three WIP commits before the demo</a></li>
 </ul>
 </section>
 
 <section class="links">
 <h2>Related</h2>
 <ul class="cards">
-  <li><a href="../n/7.html">A TODO line turns up in the feature commit</a>
-    <p class="note">A hard reset that discards the work, a mixed reset that loses which file had been committed, and --soft keeping the index that told them apart.</p></li>
   <li><a href="../n/6.html">Getting the build box back to release 4.2</a>
-    <p class="note">A soft reset that changes nothing, a mixed reset that only unstages, and --hard restoring the files the run needs.</p></li>
+    <p class="note">Restoring a build box to its release tag with --hard, and why --soft and --mixed leave the files as they were.</p></li>
   <li><a href="../n/2.html">Resetting out of an unfinished merge</a>
     <p class="note">The two modes that refuse to run while a merge is unfinished, and the check in builtin/reset.c that stops them.</p></li>
+  <li><a href="../n/7.html">Squashing three WIP commits before the demo</a>
+    <p class="note">Squashing three WIP commits with --soft, and how --mixed and --hard treat the unstaged note in the tree.</p></li>
   <li><a href="../n/5.html">The parser fix and the logging rework come apart</a>
-    <p class="note">A soft reset that left both files staged, a hard reset that took the uncommitted lines with them, and the default --mixed doing the job.</p></li>
+    <p class="note">Splitting one bundled commit into two with the default --mixed, and what --soft and --hard do from the same starting point.</p></li>
 </ul>
 </section>
 

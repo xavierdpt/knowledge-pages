@@ -25,20 +25,15 @@
     },
     {
       "id": 7,
-      "title": "A TODO line turns up in the feature commit",
+      "title": "Squashing three WIP commits before the demo",
       "child_count": 0
     }
   ],
   "links_out": [
     {
-      "id": 7,
-      "title": "A TODO line turns up in the feature commit",
-      "note": "A hard reset that discards the work, a mixed reset that loses which file had been committed, and --soft keeping the index that told them apart."
-    },
-    {
       "id": 6,
       "title": "Getting the build box back to release 4.2",
-      "note": "A soft reset that changes nothing, a mixed reset that only unstages, and --hard restoring the files the run needs."
+      "note": "Restoring a build box to its release tag with --hard, and why --soft and --mixed leave the files as they were."
     },
     {
       "id": 2,
@@ -46,9 +41,14 @@
       "note": "The two modes that refuse to run while a merge is unfinished, and the check in builtin/reset.c that stops them."
     },
     {
+      "id": 7,
+      "title": "Squashing three WIP commits before the demo",
+      "note": "Squashing three WIP commits with --soft, and how --mixed and --hard treat the unstaged note in the tree."
+    },
+    {
       "id": 5,
       "title": "The parser fix and the logging rework come apart",
-      "note": "A soft reset that left both files staged, a hard reset that took the uncommitted lines with them, and the default --mixed doing the job."
+      "note": "Splitting one bundled commit into two with the default --mixed, and what --soft and --hard do from the same starting point."
     }
   ],
   "links_in": [],

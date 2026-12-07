@@ -37,7 +37,7 @@
           },
           {
             "id": 7,
-            "title": "A TODO line turns up in the feature commit",
+            "title": "Squashing three WIP commits before the demo",
             "children": []
           }
         ]
